@@ -6,71 +6,86 @@
   <title>토냥이의 스시 접시 쌓기</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background: #1a1c29; font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; display: flex; justify-content: center; align-items: center; }
-    #game-wrap { position: relative; width: 100%; max-width: 460px; height: 100%; max-height: 860px; background: #8fd3f4; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); overflow: hidden; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #3a141c; font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif; display: flex; justify-content: center; align-items: center; }
+    #game-wrap { position: relative; width: 100%; max-width: 460px; height: 100%; max-height: 860px; background: #fbf1dc; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55); overflow: hidden; border: 6px solid #7a1c2e; border-radius: 18px; }
     canvas { display: block; width: 100%; height: 100%; }
-    #hud { position: absolute; top: 0; left: 0; width: 100%; padding: 14px 16px 8px; pointer-events: none; z-index: 10; display: flex; flex-direction: column; gap: 8px; }
-    .hud-top { display: flex; justify-content: space-between; align-items: center; }
-    .badge { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(6px); border-radius: 999px; padding: 6px 14px; font-weight: 800; font-size: 14px; color: #2b2e3d; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12); display: flex; align-items: center; gap: 6px; }
-    .hearts { font-size: 16px; letter-spacing: 2px; }
-    .score-box { text-align: center; }
-    .score-num { font-size: 28px; font-weight: 900; color: #ffffff; text-shadow: 0 3px 0 rgba(36, 40, 58, 0.45), 0 6px 14px rgba(0, 0, 0, 0.25); line-height: 1.1; }
-    .floor-sub { font-size: 12px; font-weight: 800; color: #fff8d6; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.35); }
-    .meters { display: flex; flex-direction: column; gap: 5px; align-items: center; }
-    .balance-wrap { width: 210px; height: 12px; background: rgba(28, 31, 46, 0.55); border-radius: 999px; padding: 2px; position: relative; border: 1.5px solid rgba(255, 255, 255, 0.7); }
-    .balance-safe { position: absolute; left: 32%; width: 36%; top: 1px; bottom: 1px; background: rgba(110, 231, 183, 0.45); border-radius: 999px; }
-    .balance-pin { position: absolute; top: -2px; width: 12px; height: 12px; border-radius: 50%; background: #ffdf5d; border: 2px solid #2b2e3d; transform: translateX(-50%); left: 50%; transition: left 0.08s linear, background 0.15s; }
-    .fever-wrap { width: 160px; height: 7px; background: rgba(28, 31, 46, 0.45); border-radius: 999px; overflow: hidden; }
-    .fever-fill { width: 0%; height: 100%; background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ffecd2, #a1c4fd); transition: width 0.2s ease; }
-    .overlay { position: absolute; inset: 0; background: rgba(23, 26, 38, 0.72); backdrop-filter: blur(6px); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center; z-index: 20; color: #fff; }
+
+    #hud { position: absolute; top: 0; left: 0; width: 100%; padding: 10px 12px 6px; pointer-events: none; z-index: 10; display: flex; flex-direction: column; gap: 8px; }
+    .hud-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+
+    .score-card { background: #ffffff; border: 2px solid #2b2628; border-radius: 14px; padding: 6px 12px; display: flex; align-items: center; gap: 8px; box-shadow: 0 3px 0 rgba(43, 38, 40, 0.18); }
+    .score-num { font-size: 23px; font-weight: 900; color: #1f1d24; line-height: 1; }
+    .best-tag { font-size: 11px; font-weight: 800; color: #e07a16; letter-spacing: -0.3px; }
+    .floor-tag { font-size: 11.5px; font-weight: 800; color: #5c5358; margin-top: 2px; }
+
+    .combo-pill { background: #c9184a; color: #ffffff; border: 2px solid #7a0c2b; border-radius: 12px; padding: 6px 10px; font-size: 12px; font-weight: 900; min-width: 46px; text-align: center; box-shadow: 0 3px 0 rgba(122, 12, 43, 0.25); }
+    .combo-pill.fever { background: #ffb703; color: #241909; border-color: #b57c00; }
+
+    .hearts-card { background: #ffffff; border: 2px solid #2b2628; border-radius: 999px; padding: 5px 10px; font-size: 14px; letter-spacing: 1px; box-shadow: 0 3px 0 rgba(43, 38, 40, 0.18); }
+
+    .sound-btn { pointer-events: auto; width: 34px; height: 34px; border-radius: 50%; background: #2b2628; color: #ffffff; border: 2px solid #ffffff; font-size: 14px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 3px 8px rgba(0,0,0,0.2); }
+
+    .balance-row { display: flex; align-items: center; gap: 6px; padding-left: 2px; }
+    .balance-box { background: #ffffff; border: 2px solid #2b2628; border-radius: 999px; padding: 4px 10px; display: flex; align-items: center; gap: 8px; box-shadow: 0 2px 0 rgba(43, 38, 40, 0.15); }
+    .balance-label { font-size: 11.5px; font-weight: 900; color: #2b2628; white-space: nowrap; }
+    .balance-track { width: 132px; height: 8px; background: #ece6dc; border-radius: 999px; position: relative; }
+    .balance-dot { position: absolute; top: 50%; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: #10b981; transform: translate(-50%, -50%); transition: left 0.08s linear, background 0.15s; }
+
+    .overlay { position: absolute; inset: 0; background: rgba(34, 18, 24, 0.68); backdrop-filter: blur(5px); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 22px; text-align: center; z-index: 20; }
     .hidden { display: none !important; }
-    .card { background: #ffffff; color: #262938; border-radius: 26px; padding: 26px 22px; width: 100%; max-width: 350px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35); }
-    .title-tag { display: inline-block; background: #f0f2f9; color: #464c69; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px; margin-bottom: 10px; }
-    h1 { font-size: 25px; font-weight: 900; margin-bottom: 8px; color: #242736; letter-spacing: -0.5px; }
-    .desc { font-size: 13.5px; color: #5b617a; line-height: 1.55; margin-bottom: 16px; }
-    .guide-list { background: #f7f8fc; border-radius: 16px; padding: 12px 14px; text-align: left; font-size: 12.5px; color: #3d4259; display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
-    .guide-item { display: flex; align-items: center; gap: 8px; line-height: 1.35; }
-    .btn { width: 100%; border: none; border-radius: 16px; padding: 15px 20px; font-size: 17px; font-weight: 900; color: #ffffff; background: linear-gradient(135deg, #434966 0%, #2a2e42 100%); box-shadow: 0 8px 20px rgba(42, 46, 66, 0.35); cursor: pointer; transition: transform 0.1s ease; }
-    .btn:active { transform: scale(0.97); }
-    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 18px; }
-    .result-box { background: #f5f7fc; border-radius: 14px; padding: 10px; }
-    .result-label { font-size: 11.5px; color: #707794; font-weight: 700; }
-    .result-val { font-size: 20px; font-weight: 900; color: #242736; margin-top: 2px; }
+    .card { background: #fffaf0; color: #262226; border: 2.5px solid #2b2628; border-radius: 24px; padding: 24px 20px; width: 100%; max-width: 346px; box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35); }
+    .title-tag { display: inline-block; background: #ffe5ec; color: #b51747; font-size: 11.5px; font-weight: 900; padding: 4px 11px; border-radius: 999px; margin-bottom: 8px; }
+    h1 { font-size: 24px; font-weight: 900; color: #221e24; margin-bottom: 6px; }
+    .desc { font-size: 13px; color: #5e555b; line-height: 1.5; margin-bottom: 14px; }
+    .guide-list { background: #ffffff; border: 1.5px solid #e6ddd0; border-radius: 15px; padding: 11px 13px; text-align: left; font-size: 12px; color: #363036; display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .guide-item { display: flex; align-items: center; gap: 7px; line-height: 1.35; }
+    .btn { width: 100%; border: 2px solid #2b2628; border-radius: 15px; padding: 14px 18px; font-size: 16px; font-weight: 900; color: #ffffff; background: #c9184a; box-shadow: 0 4px 0 #7a0c2b; cursor: pointer; }
+    .btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #7a0c2b; }
+    .result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0 16px; }
+    .result-box { background: #ffffff; border: 1.5px solid #e6ddd0; border-radius: 13px; padding: 9px; }
+    .result-label { font-size: 11px; color: #7a7076; font-weight: 700; }
+    .result-val { font-size: 19px; font-weight: 900; color: #221e24; margin-top: 2px; }
   </style>
 </head>
 <body>
   <div id="game-wrap">
     <canvas id="gameCanvas"></canvas>
+
     <div id="hud">
       <div class="hud-top">
-        <div class="badge"><span class="hearts" id="hearts-el">❤️❤️❤️</span></div>
-        <div class="score-box">
-          <div class="score-num" id="score-el">0</div>
-          <div class="floor-sub" id="floor-el">0층 · 최고 0층</div>
+        <div class="score-card">
+          <div>
+            <div style="display:flex;align-items:baseline;gap:6px;">
+              <span class="score-num" id="score-el">0</span>
+              <span class="best-tag" id="best-inline">BEST 0</span>
+            </div>
+            <div class="floor-tag" id="floor-el">🍣 0층</div>
+          </div>
         </div>
-        <div class="badge" id="combo-el">0 COMBO</div>
+        <div class="combo-pill" id="combo-el">0</div>
+        <div class="hearts-card" id="hearts-el">❤️❤️❤️</div>
+        <button class="sound-btn" id="sound-btn" title="효과음 토글">🔊</button>
       </div>
-      <div class="meters">
-        <div class="balance-wrap" title="탑 균형 게이지">
-          <div class="balance-safe"></div>
-          <div class="balance-pin" id="balance-pin"></div>
-        </div>
-        <div class="fever-wrap" title="피버 게이지">
-          <div class="fever-fill" id="fever-fill"></div>
+      <div class="balance-row">
+        <div class="balance-box">
+          <span class="balance-label">⚖️ 균형</span>
+          <div class="balance-track">
+            <div class="balance-dot" id="balance-dot"></div>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="overlay" id="start-screen">
       <div class="card">
-        <div class="title-tag">🍣 고난이도 스시 밸런스 아케이드</div>
+        <div class="title-tag">🍣 스시 밸런스 아케이드</div>
         <h1>토냥이의 스시 접시 쌓기</h1>
-        <p class="desc">둥글둥글 귀여운 토냥이 머리 위에 스시 접시를 높이 쌓아보세요! 한쪽으로 치우치면 탑이 무너집니다.</p>
+        <p class="desc">둥글둥글 토냥이 머리 위에 스시 접시를 쌓아보세요! 균형이 무너지면 게임 오버!</p>
         <div class="guide-list">
           <div class="guide-item"><span>🍣</span><span><b>스시 접시:</b> 화면 터치·클릭으로 타이밍 맞춰 낙하!</span></div>
           <div class="guide-item"><span>💣</span><span><b>와사비 폭탄:</b> 터치 금지! 잠깐 지나가면 +150점</span></div>
           <div class="guide-item"><span>🐤</span><span><b>노란 오리 아이템:</b> 받으면 하트 회복 + 수직 정렬 + 피버!</span></div>
-          <div class="guide-item"><span>👑</span><span><b>황금 킹크랩:</b> 넓은 황금 발판 제공 &amp; +300 보너스</span></div>
+          <div class="guide-item"><span>👑</span><span><b>황금 킹크랩:</b> 넓은 황금 발판 &amp; +300 보너스</span></div>
         </div>
         <button class="btn" id="start-btn">게임 시작!</button>
       </div>
@@ -96,12 +111,15 @@
       const wrap = document.getElementById('game-wrap');
       const canvas = document.getElementById('gameCanvas');
       const ctx = canvas.getContext('2d');
+
       const scoreEl = document.getElementById('score-el');
+      const bestInlineEl = document.getElementById('best-inline');
       const floorEl = document.getElementById('floor-el');
-      const heartsEl = document.getElementById('hearts-el');
       const comboEl = document.getElementById('combo-el');
-      const balancePin = document.getElementById('balance-pin');
-      const feverFill = document.getElementById('fever-fill');
+      const heartsEl = document.getElementById('hearts-el');
+      const balanceDot = document.getElementById('balance-dot');
+      const soundBtn = document.getElementById('sound-btn');
+
       const startScreen = document.getElementById('start-screen');
       const gameoverScreen = document.getElementById('gameover-screen');
       const gameoverReason = document.getElementById('gameover-reason');
@@ -123,8 +141,10 @@
       window.addEventListener('resize', resize);
       resize();
 
+      let soundOn = true;
       let audioCtx = null;
       function playTone(freq, type = 'sine', duration = 0.12, vol = 0.12, slideTo = null) {
+        if (!soundOn) return;
         try {
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -145,82 +165,83 @@
       let state = 'START', score = 0;
       let bestScore = Number(localStorage.getItem('tonyang_best_score') || 0);
       let bestFloor = Number(localStorage.getItem('tonyang_best_floor') || 0);
-      let hearts = 3, combo = 0, fever = 0, feverTimer = 0;
-      let stack = [], currentItem = null, particles = [], floatingTexts = [], clouds = [];
+      let hearts = 3, combo = 0, feverTimer = 0;
+      let stack = [], currentItem = null, particles = [], floatingTexts = [];
       let cameraY = 0, targetCameraY = 0, tiltAngle = 0, tiltVelocity = 0, balanceRatio = 0;
       let windForce = 0, windTimer = 0, shakeTime = 0, tonyaMood = 'normal', tonyaMoodTimer = 0;
 
+      // 첫 화면 스타일의 사다리꼴 접시 + 컬러 테두리 + 먹음직스러운 스시
       const SUSHI_TYPES = [
-        { name: '연어 스시', plateTop: '#ffffff', plateBottom: '#dfe6e9', rimColor: '#ff7b54', sushiType: 'salmon', width: 100, height: 19 },
-        { name: '참치 스시', plateTop: '#fff8f0', plateBottom: '#e5d4c0', rimColor: '#d62828', sushiType: 'tuna', width: 98, height: 19 },
-        { name: '계란 스시', plateTop: '#ffffff', plateBottom: '#e2e8f0', rimColor: '#f4a261', sushiType: 'egg', width: 102, height: 19 },
-        { name: '새우 스시', plateTop: '#f8fafc', plateBottom: '#cbd5e1', rimColor: '#ff6b6b', sushiType: 'shrimp', width: 96, height: 19 },
-        { name: '연어알 군함', plateTop: '#2b2d42', plateBottom: '#1a1b29', rimColor: '#ffb703', sushiType: 'ikura', width: 94, height: 19 }
+        { rimColor: '#e91e63', sushiType: 'salmon', width: 96, height: 16 },
+        { rimColor: '#10b981', sushiType: 'tuna', width: 94, height: 16 },
+        { rimColor: '#3b4cca', sushiType: 'egg', width: 98, height: 16 },
+        { rimColor: '#f59e0b', sushiType: 'shrimp', width: 92, height: 16 },
+        { rimColor: '#8b5cf6', sushiType: 'ikura', width: 90, height: 16 }
       ];
 
-      function initClouds() {
-        clouds = [];
-        for (let i = 0; i < 6; i++) {
-          clouds.push({ x: Math.random() * W, y: Math.random() * H * 0.7, r: 22 + Math.random() * 24, speed: 0.15 + Math.random() * 0.25 });
-        }
+      function addFloatingText(x, y, text, color = '#221e24', size = 16) {
+        floatingTexts.push({ x, y, text, color, size, life: 1.0, vy: -1.35 });
       }
-      function addFloatingText(x, y, text, color = '#ffffff', size = 18) {
-        floatingTexts.push({ x, y, text, color, size, life: 1.0, vy: -1.4 });
-      }
-      function spawnParticles(x, y, color, count = 14) {
+      function spawnParticles(x, y, color, count = 12) {
         for (let i = 0; i < count; i++) {
           const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-          const spd = 1.8 + Math.random() * 3.6;
-          particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.2, r: 3 + Math.random() * 4, color, life: 1.0 });
+          const spd = 1.6 + Math.random() * 3.4;
+          particles.push({ x, y, vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd - 1.1, r: 3 + Math.random() * 3.5, color, life: 1.0 });
         }
       }
-      function getBaseCharacterY() { return H - 108; }
+      function getBaseCharacterY() { return H - 96; }
       function getTopSurfaceY() { return stack.length === 0 ? getBaseCharacterY() - 56 : stack[stack.length - 1].y - stack[stack.length - 1].height; }
       function getTopCenterX() { return stack.length === 0 ? W / 2 : stack[stack.length - 1].x; }
 
       function spawnNextItem() {
         const floor = stack.length;
-        const spawnY = getTopSurfaceY() - 155;
+        const spawnY = getTopSurfaceY() - 165;
         let kind = 'sushi';
-        if (floor >= 3 && Math.random() < 0.18) kind = 'bomb';
-        else if (floor >= 2 && (hearts < 3 || Math.abs(balanceRatio) > 0.45) && Math.random() < 0.22) kind = 'duck';
+        if (floor >= 3 && Math.random() < 0.2) kind = 'bomb';
+        else if (floor >= 2 && (hearts < 3 || Math.abs(balanceRatio) > 0.38) && Math.random() < 0.22) kind = 'duck';
         else if (floor >= 4 && Math.random() < 0.12) kind = 'duck';
         else if (floor >= 4 && Math.random() < 0.14) kind = 'kingcrab';
 
-        const baseSpeed = Math.min(2.6 + floor * 0.22, 7.6);
+        // 난이도 살짝 상향
+        const baseSpeed = Math.min(3.0 + floor * 0.25, 8.4);
         const dir = Math.random() < 0.5 ? 1 : -1;
 
         if (kind === 'bomb') {
-          currentItem = { kind: 'bomb', x: dir === 1 ? 54 : W - 54, y: spawnY, width: 88, height: 20, vx: dir * Math.min(4.4 + floor * 0.2, 8.2), falling: false, vy: 0, time: 0, bounces: 0, maxBounces: 1 };
+          currentItem = { kind: 'bomb', x: dir === 1 ? 54 : W - 54, y: spawnY, width: 86, height: 17, vx: dir * Math.min(4.9 + floor * 0.22, 8.8), falling: false, vy: 0, time: 0, bounces: 0, maxBounces: 1 };
         } else if (kind === 'duck') {
-          currentItem = { kind: 'duck', x: dir === 1 ? 54 : W - 54, y: spawnY, width: 54, height: 50, vx: dir * (baseSpeed * 0.92), falling: false, vy: 0, time: 0 };
+          currentItem = { kind: 'duck', x: dir === 1 ? 54 : W - 54, y: spawnY, width: 52, height: 48, vx: dir * (baseSpeed * 0.96), falling: false, vy: 0, time: 0 };
         } else if (kind === 'kingcrab') {
-          currentItem = { kind: 'kingcrab', x: dir === 1 ? 65 : W - 65, y: spawnY, width: 128, height: 21, vx: dir * (baseSpeed * 0.88), falling: false, vy: 0, time: 0 };
+          currentItem = { kind: 'kingcrab', x: dir === 1 ? 65 : W - 65, y: spawnY, width: 118, height: 17, vx: dir * (baseSpeed * 0.92), falling: false, vy: 0, time: 0 };
         } else {
           const tpl = SUSHI_TYPES[floor % SUSHI_TYPES.length];
-          currentItem = { kind: 'sushi', ...tpl, width: Math.max(70, tpl.width - Math.min(floor * 0.55, 22)), x: dir === 1 ? 60 : W - 60, y: spawnY, vx: dir * baseSpeed, falling: false, vy: 0, time: 0 };
+          currentItem = { kind: 'sushi', ...tpl, width: Math.max(64, tpl.width - Math.min(floor * 0.7, 28)), x: dir === 1 ? 60 : W - 60, y: spawnY, vx: dir * baseSpeed, falling: false, vy: 0, time: 0 };
         }
       }
-
       function updateHUD() {
+        const displayBest = Math.max(bestScore, score);
         scoreEl.textContent = score.toLocaleString();
-        floorEl.textContent = `${stack.length}층 · 최고 ${bestFloor}층`;
+        bestInlineEl.textContent = `BEST ${displayBest.toLocaleString()}`;
+        floorEl.textContent = `🍣 ${stack.length}층`;
         heartsEl.textContent = '❤️'.repeat(Math.max(0, hearts)) + '🖤'.repeat(Math.max(0, 3 - hearts));
-        comboEl.textContent = feverTimer > 0 ? '🔥 FEVER x2' : `${combo} COMBO`;
-        comboEl.style.background = feverTimer > 0 ? '#ffdf5d' : 'rgba(255,255,255,0.92)';
 
-        const pinPct = Math.max(5, Math.min(95, 50 + balanceRatio * 45));
-        balancePin.style.left = `${pinPct}%`;
-        balancePin.style.background = Math.abs(balanceRatio) > 0.65 ? '#ff4d6d' : '#ffdf5d';
-        feverFill.style.width = `${feverTimer > 0 ? (feverTimer / 360) * 100 : fever}%`;
+        if (feverTimer > 0) {
+          comboEl.textContent = '2x';
+          comboEl.classList.add('fever');
+        } else {
+          comboEl.textContent = `${combo}`;
+          comboEl.classList.remove('fever');
+        }
+
+        const pinPct = Math.max(8, Math.min(92, 50 + balanceRatio * 42));
+        balanceDot.style.left = `${pinPct}%`;
+        balanceDot.style.background = Math.abs(balanceRatio) > 0.62 ? '#ef4444' : '#10b981';
       }
 
       function startGame() {
-        score = 0; hearts = 3; combo = 0; fever = 0; feverTimer = 0;
+        score = 0; hearts = 3; combo = 0; feverTimer = 0;
         stack = []; particles = []; floatingTexts = [];
         cameraY = 0; targetCameraY = 0; tiltAngle = 0; tiltVelocity = 0; balanceRatio = 0;
         windForce = 0; windTimer = 0; tonyaMood = 'normal';
-        initClouds();
         spawnNextItem();
         updateHUD();
         state = 'PLAYING';
@@ -245,7 +266,7 @@
       function dropItem() {
         if (state !== 'PLAYING' || !currentItem || currentItem.falling) return;
         currentItem.falling = true;
-        currentItem.vy = 11.5;
+        currentItem.vy = 12.2;
         playTone(440, 'sine', 0.08, 0.1, 320);
       }
 
@@ -254,55 +275,54 @@
         setTimeout(() => playTone(880, 'triangle', 0.2, 0.16, 1174.66), 90);
         if (hearts < 3) {
           hearts++;
-          addFloatingText(x, y - 36, '❤️ 하트 +1 회복!', '#ff6b8b', 17);
+          addFloatingText(x, y - 34, '❤️ 하트 +1 회복!', '#e11d48', 16);
         }
         tiltAngle = 0; tiltVelocity = 0; balanceRatio = 0; windForce = 0; windTimer = 0;
         stack.forEach((p) => { p.x = W / 2; });
-        feverTimer = 360;
-        fever = 100;
+        feverTimer = 330;
         score += 500;
         tonyaMood = 'happy';
-        tonyaMoodTimer = 70;
-        spawnParticles(x, y, '#ffe047', 24);
-        addFloatingText(x, y - 12, '🐤 오리 파워! 수직정렬 +500', '#ffe047', 18);
+        tonyaMoodTimer = 65;
+        spawnParticles(x, y, '#facc15', 22);
+        addFloatingText(x, y - 12, '🐤 오리 파워! 수직정렬 +500', '#d97706', 16);
       }
 
       function handleLanding() {
         const item = currentItem;
         const targetY = getTopSurfaceY();
         const targetX = getTopCenterX();
-        const targetW = stack.length === 0 ? 92 : stack[stack.length - 1].width;
+        const targetW = stack.length === 0 ? 90 : stack[stack.length - 1].width;
         const dx = item.x - targetX;
         const absDx = Math.abs(dx);
 
         if (item.kind === 'duck') {
           if (absDx <= targetW * 0.72) applyDuckBonus(item.x, targetY - 15);
-          else addFloatingText(item.x, targetY, '오리를 놓쳤어요!', '#cbd5e1', 15);
+          else addFloatingText(item.x, targetY, '오리를 놓쳤어요!', '#64748b', 14);
           currentItem = null; updateHUD(); spawnNextItem(); return;
         }
 
         if (item.kind === 'bomb') {
           if (absDx <= targetW * 0.65) {
             hearts--; combo = 0; shakeTime = 18; tonyaMood = 'panic'; tonyaMoodTimer = 60;
-            spawnParticles(item.x, targetY, '#70e000', 22);
-            addFloatingText(item.x, targetY - 20, '💥 와사비 폭발! 하트 -1', '#aacc00', 18);
+            spawnParticles(item.x, targetY, '#65a30d', 20);
+            addFloatingText(item.x, targetY - 20, '💥 와사비 폭발! 하트 -1', '#4d7c0f', 16);
             playTone(160, 'sawtooth', 0.28, 0.18, 70);
             currentItem = null; updateHUD();
             if (hearts <= 0) { triggerGameOver('와사비 폭탄을 맞아 하트가 모두 소진되었어요!'); return; }
             spawnNextItem();
           } else {
             score += 100;
-            addFloatingText(item.x, targetY, '휴~ 빗나갔다! +100', '#a7f3d0', 15);
+            addFloatingText(item.x, targetY, '휴~ 빗나갔다! +100', '#059669', 14);
             currentItem = null; updateHUD(); spawnNextItem();
           }
           return;
         }
 
-        const maxAllowed = (targetW + item.width) * 0.44;
+        const maxAllowed = (targetW + item.width) * 0.41;
         if (absDx > maxAllowed) {
           hearts--; combo = 0; shakeTime = 14; tonyaMood = 'panic'; tonyaMoodTimer = 50;
-          spawnParticles(item.x, targetY + 10, '#ff6b6b', 14);
-          addFloatingText(item.x, targetY - 10, 'MISS! 하트 -1', '#ff6b6b', 18);
+          spawnParticles(item.x, targetY + 10, '#ef4444', 14);
+          addFloatingText(item.x, targetY - 10, 'MISS! 하트 -1', '#dc2626', 16);
           playTone(210, 'sawtooth', 0.22, 0.14, 120);
           currentItem = null; updateHUD();
           if (hearts <= 0) { triggerGameOver('접시를 놓쳐 하트가 모두 소진되었어요!'); return; }
@@ -313,45 +333,42 @@
         let snappedX = item.x;
         const mult = feverTimer > 0 ? 2 : 1;
 
-        if (absDx <= 9) {
+        if (absDx <= 7.5) {
           snappedX = targetX;
           combo++;
-          fever = Math.min(100, fever + 34);
-          if (fever >= 100 && feverTimer <= 0) {
-            feverTimer = 300;
-            addFloatingText(snappedX, targetY - 42, '🔥 FEVER TIME! 점수 2배!', '#ffdf5d', 18);
+          if (combo > 0 && combo % 4 === 0 && feverTimer <= 0) {
+            feverTimer = 270;
+            addFloatingText(snappedX, targetY - 38, '🔥 4콤보 FEVER 2배!', '#d97706', 16);
           }
-          const bonus = (item.kind === 'kingcrab' ? 300 : 150 + combo * 20) * mult;
+          const bonus = (item.kind === 'kingcrab' ? 300 : 150 + combo * 25) * mult;
           score += bonus;
           tonyaMood = 'happy'; tonyaMoodTimer = 35;
-          spawnParticles(snappedX, targetY, '#ffdf5d', 18);
-          addFloatingText(snappedX, targetY - 22, `✨ PERFECT! +${bonus}`, '#ffdf5d', 18);
+          spawnParticles(snappedX, targetY, '#f59e0b', 16);
+          addFloatingText(snappedX, targetY - 20, `✨ PERFECT! +${bonus}`, '#b45309', 16);
           playTone(659.25, 'sine', 0.12, 0.14, 987.77);
         } else {
           combo = 0;
           const bonus = (item.kind === 'kingcrab' ? 300 : 100) * mult;
           score += bonus;
-          spawnParticles(snappedX, targetY, '#ffffff', 10);
-          addFloatingText(snappedX, targetY - 18, item.kind === 'kingcrab' ? `👑 킹크랩! +${bonus}` : `GOOD +${bonus}`, '#ffffff', 16);
+          spawnParticles(snappedX, targetY, '#ec4899', 10);
+          addFloatingText(snappedX, targetY - 18, item.kind === 'kingcrab' ? `👑 킹크랩! +${bonus}` : `GOOD +${bonus}`, '#334155', 15);
           playTone(523.25, 'sine', 0.1, 0.12, 659.25);
         }
 
         stack.push({
           kind: item.kind,
           sushiType: item.sushiType || 'kingcrab',
-          plateTop: item.plateTop || '#ffe58f',
-          plateBottom: item.plateBottom || '#e09f1f',
-          rimColor: item.rimColor || '#c97a00',
+          rimColor: item.rimColor || '#e09f1f',
           x: snappedX, y: targetY, width: item.width, height: item.height
         });
 
-        const stackHeight = stack.length * 19;
+        const stackHeight = stack.length * 16.5;
         if (stackHeight > H * 0.34) targetCameraY = stackHeight - H * 0.34;
 
-        if (stack.length >= 8 && windTimer <= 0 && Math.random() < 0.28) {
-          windForce = (Math.random() < 0.5 ? -1 : 1) * (0.45 + Math.min(stack.length * 0.02, 0.45));
+        if (stack.length >= 6 && windTimer <= 0 && Math.random() < 0.34) {
+          windForce = (Math.random() < 0.5 ? -1 : 1) * (0.55 + Math.min(stack.length * 0.025, 0.5));
           windTimer = 150;
-          addFloatingText(W / 2, getTopSurfaceY() - 85, windForce > 0 ? '💨 오른쪽 돌풍 주의!' : '💨 왼쪽 돌풍 주의!', '#bae6fd', 16);
+          addFloatingText(W / 2, getTopSurfaceY() - 80, windForce > 0 ? '💨 오른쪽 돌풍 주의!' : '💨 왼쪽 돌풍 주의!', '#0284c7', 15);
         }
 
         currentItem = null;
@@ -359,46 +376,43 @@
         spawnNextItem();
       }
 
+      // 첫 화면 느낌의 따뜻한 크림 베이지 배경 & 점선 낙하 가이드
       function drawBackground() {
-        const floor = stack.length;
-        const grad = ctx.createLinearGradient(0, 0, 0, H);
-        if (floor < 10) { grad.addColorStop(0, '#72c6ef'); grad.addColorStop(1, '#d9f2ff'); }
-        else if (floor < 22) { grad.addColorStop(0, '#ff8e72'); grad.addColorStop(0.55, '#ffc371'); grad.addColorStop(1, '#ffe8b8'); }
-        else { grad.addColorStop(0, '#14192d'); grad.addColorStop(0.6, '#2b3252'); grad.addColorStop(1, '#4b5582'); }
-        ctx.fillStyle = grad;
+        ctx.fillStyle = '#fbf1dc';
         ctx.fillRect(0, 0, W, H);
 
-        clouds.forEach((c) => {
-          c.x += c.speed;
-          if (c.x - c.r * 2 > W) c.x = -c.r * 2;
-          if (floor >= 22) {
-            ctx.fillStyle = 'rgba(255, 255, 230, 0.75)';
-            ctx.beginPath(); ctx.arc(c.x, c.y, 2.2, 0, Math.PI * 2); ctx.fill();
-          } else {
-            ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
+        // 현재 떨어뜨릴 아이템 아래 점선 가이드라인
+        if (state === 'PLAYING' && currentItem && !currentItem.falling && currentItem.kind !== 'bomb') {
+          const startY = currentItem.y + 4;
+          const endY = getTopSurfaceY() - 6;
+          if (endY > startY) {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(180, 140, 110, 0.45)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([4, 6]);
             ctx.beginPath();
-            ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-            ctx.arc(c.x + c.r * 0.8, c.y + 4, c.r * 0.75, 0, Math.PI * 2);
-            ctx.arc(c.x - c.r * 0.75, c.y + 6, c.r * 0.7, 0, Math.PI * 2);
-            ctx.fill();
+            ctx.moveTo(currentItem.x, startY);
+            ctx.lineTo(currentItem.x, endY);
+            ctx.stroke();
+            ctx.restore();
           }
-        });
+        }
 
         if (windTimer > 0) {
           ctx.save();
-          ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+          ctx.strokeStyle = 'rgba(59, 130, 246, 0.28)';
           ctx.lineWidth = 2;
-          const t = Date.now() * 0.015 * Math.sign(windForce);
-          for (let i = 0; i < 5; i++) {
-            const wy = 140 + i * 95;
-            const wx = ((t * 25 + i * 90) % (W + 120) + (W + 120)) % (W + 120) - 60;
-            ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 55 * Math.sign(windForce), wy); ctx.stroke();
+          const t = Date.now() * 0.016 * Math.sign(windForce);
+          for (let i = 0; i < 4; i++) {
+            const wy = 160 + i * 110;
+            const wx = ((t * 26 + i * 95) % (W + 120) + (W + 120)) % (W + 120) - 60;
+            ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + 50 * Math.sign(windForce), wy); ctx.stroke();
           }
           ctx.restore();
         }
       }
 
-      // 둥글고 귀여운 원본 느낌 '토냥' (등 뒤 오리 없음)
+      // 둥글고 귀여운 원본 스타일 '토냥' (등 뒤 오리 없음)
       function drawTonyang(cx, baseY) {
         ctx.save();
         ctx.translate(cx, baseY);
@@ -510,8 +524,8 @@
         ctx.translate(x, y + bob);
 
         const glow = ctx.createRadialGradient(0, 0, 6, 0, 0, 32);
-        glow.addColorStop(0, 'rgba(255, 235, 100, 0.85)');
-        glow.addColorStop(1, 'rgba(255, 235, 100, 0)');
+        glow.addColorStop(0, 'rgba(255, 225, 80, 0.85)');
+        glow.addColorStop(1, 'rgba(255, 225, 80, 0)');
         ctx.fillStyle = glow;
         ctx.beginPath(); ctx.arc(0, 0, 32, 0, Math.PI * 2); ctx.fill();
 
@@ -531,173 +545,138 @@
         ctx.restore();
       }
 
-      // 고디테일 스시 접시 & 특수 접시 그리기
+      // 사다리꼴 스시 접시 & 디테일 초밥 그리기
+      function drawTrapezoidPlate(w, h, fillColor, strokeColor) {
+        const topHalf = w * 0.5;
+        const botHalf = w * 0.36;
+        ctx.fillStyle = fillColor;
+        ctx.strokeStyle = strokeColor;
+        ctx.lineWidth = 2.6;
+        ctx.lineJoin = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-topHalf, -h);
+        ctx.lineTo(topHalf, -h);
+        ctx.lineTo(botHalf, 0);
+        ctx.lineTo(-botHalf, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      }
+
       function drawPlateItem(p) {
         ctx.save();
         ctx.translate(p.x, p.y);
         const w = p.width, h = p.height;
 
         if (p.kind === 'bomb') {
-          const pGrad = ctx.createLinearGradient(0, -h, 0, 0);
-          pGrad.addColorStop(0, '#3a3e5c');
-          pGrad.addColorStop(1, '#1e2030');
-          ctx.fillStyle = pGrad;
-          ctx.beginPath(); ctx.roundRect(-w / 2, -h, w, h, 8); ctx.fill();
-          ctx.strokeStyle = '#9ef01a'; ctx.lineWidth = 2; ctx.stroke();
+          drawTrapezoidPlate(w, h, '#ffffff', '#65a30d');
 
-          ctx.fillStyle = '#55a630';
-          ctx.beginPath(); ctx.roundRect(-w * 0.28, -2, w * 0.56, 3, 2); ctx.fill();
-
-          const bGrad = ctx.createRadialGradient(-4, -h - 12, 2, 0, -h - 8, 16);
-          bGrad.addColorStop(0, '#ccff33');
-          bGrad.addColorStop(0.65, '#70e000');
-          bGrad.addColorStop(1, '#2b9348');
+          const bGrad = ctx.createRadialGradient(-3, -h - 11, 2, 0, -h - 7, 14);
+          bGrad.addColorStop(0, '#bef264');
+          bGrad.addColorStop(1, '#4d7c0f');
           ctx.fillStyle = bGrad;
-          ctx.beginPath(); ctx.arc(0, -h - 8, 15.5, 0, Math.PI * 2); ctx.fill();
-          ctx.strokeStyle = '#2b9348'; ctx.lineWidth = 1.6; ctx.stroke();
+          ctx.beginPath(); ctx.arc(0, -h - 7, 13.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#365314'; ctx.lineWidth = 1.8; ctx.stroke();
 
-          ctx.fillStyle = 'rgba(255,255,255,0.55)';
-          ctx.beginPath(); ctx.ellipse(-6, -h - 13, 4.5, 2.5, -0.5, 0, Math.PI * 2); ctx.fill();
+          ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(0, -h - 20); ctx.lineTo(6, -h - 26); ctx.stroke();
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath(); ctx.arc(7, -h - 27, 3.8, 0, Math.PI * 2); ctx.fill();
 
-          ctx.strokeStyle = '#ffbe0b'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
-          ctx.beginPath(); ctx.moveTo(0, -h - 23); ctx.quadraticCurveTo(4, -h - 28, 7, -h - 31); ctx.stroke();
-          ctx.fillStyle = '#ff006e';
-          ctx.beginPath(); ctx.arc(8, -h - 32, 4.2, 0, Math.PI * 2); ctx.fill();
-
-          ctx.font = '900 13px sans-serif';
+          ctx.font = '900 12.5px sans-serif';
           const label = '⚠️ 와사비 폭탄! 터치 금지';
           const tw = ctx.measureText(label).width;
-          ctx.fillStyle = 'rgba(20, 24, 38, 0.88)';
-          ctx.beginPath(); ctx.roundRect(-tw / 2 - 10, 7, tw + 20, 24, 12); ctx.fill();
-          ctx.strokeStyle = '#aacc00'; ctx.lineWidth = 1.5; ctx.stroke();
-
-          ctx.fillStyle = '#d8f3dc';
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#65a30d';
+          ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.roundRect(-tw / 2 - 9, 6, tw + 18, 22, 11); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#365314';
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-          ctx.fillText(label, 0, 19);
+          ctx.fillText(label, 0, 17);
           ctx.restore();
           return;
         }
 
         if (p.kind === 'kingcrab') {
-          const gGrad = ctx.createLinearGradient(0, -h, 0, 0);
-          gGrad.addColorStop(0, '#ffe58f');
-          gGrad.addColorStop(0.5, '#ffd166');
-          gGrad.addColorStop(1, '#e09f1f');
-          ctx.fillStyle = gGrad;
-          ctx.beginPath(); ctx.roundRect(-w / 2, -h, w, h, 9); ctx.fill();
-          ctx.strokeStyle = '#c97a00'; ctx.lineWidth = 2.2; ctx.stroke();
+          drawTrapezoidPlate(w, h, '#fffbeb', '#d97706');
 
-          ctx.fillStyle = '#b86b00';
-          ctx.beginPath(); ctx.roundRect(-w * 0.3, -2, w * 0.6, 3, 2); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1.4;
+          ctx.beginPath(); ctx.roundRect(-24, -h - 7, 48, 8, 4); ctx.fill(); ctx.stroke();
 
-          ctx.fillStyle = '#fffdf7';
-          ctx.beginPath(); ctx.roundRect(-25, -h - 10, 50, 11, 5); ctx.fill();
-          ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 1; ctx.stroke();
+          ctx.fillStyle = '#f43f5e';
+          ctx.strokeStyle = '#be123c'; ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.roundRect(-28, -h - 14, 56, 8.5, 4.5); ctx.fill(); ctx.stroke();
 
-          const cGrad = ctx.createLinearGradient(0, -h - 19, 0, -h - 9);
-          cGrad.addColorStop(0, '#ff6b6b');
-          cGrad.addColorStop(1, '#c92a2a');
-          ctx.fillStyle = cGrad;
-          ctx.beginPath(); ctx.roundRect(-29, -h - 18, 58, 10, 5); ctx.fill();
-
-          ctx.fillStyle = '#ffe3e3';
-          ctx.fillRect(-15, -h - 17, 7, 8);
-          ctx.fillRect(8, -h - 17, 7, 8);
-          ctx.fillStyle = 'rgba(255,255,255,0.45)';
-          ctx.fillRect(-24, -h - 16.5, 48, 2.2);
+          ctx.fillStyle = '#ffe4e6';
+          ctx.fillRect(-15, -h - 13, 6, 6.5);
+          ctx.fillRect(9, -h - 13, 6, 6.5);
           ctx.restore();
           return;
         }
 
-        const plateGrad = ctx.createLinearGradient(0, -h, 0, 0);
-        plateGrad.addColorStop(0, p.plateTop || '#ffffff');
-        plateGrad.addColorStop(1, p.plateBottom || '#dfe6e9');
-        ctx.fillStyle = plateGrad;
-        ctx.beginPath(); ctx.roundRect(-w / 2, -h, w, h, 8); ctx.fill();
-        ctx.strokeStyle = p.rimColor; ctx.lineWidth = 2.5; ctx.stroke();
+        // 사다리꼴 접시 (흰색 내부 + 컬러 테두리)
+        drawTrapezoidPlate(w, h, '#ffffff', p.rimColor);
 
-        ctx.fillStyle = 'rgba(0, 0, 0, 0.14)';
-        ctx.beginPath(); ctx.roundRect(-w * 0.28, -2, w * 0.56, 3, 2); ctx.fill();
-
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.55)';
-        ctx.beginPath(); ctx.roundRect(-w * 0.42, -h + 2.5, w * 0.84, 3, 2); ctx.fill();
-
+        // 샤리(흰 밥)
         ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.roundRect(-19, -h - 9.5, 38, 10.5, 5); ctx.fill();
-        ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 1; ctx.stroke();
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.roundRect(-19, -h - 7, 38, 8, 4); ctx.fill(); ctx.stroke();
 
-        ctx.fillStyle = '#e2e8f0';
-        for (let rx = -13; rx <= 13; rx += 6.5) {
-          ctx.beginPath(); ctx.arc(rx, -h - 4.5, 1.3, 0, Math.PI * 2); ctx.fill();
-        }
-
+        // 네타(초밥 토핑) + 대각선 결 디테일
         if (p.sushiType === 'salmon') {
-          const sGrad = ctx.createLinearGradient(0, -h - 16, 0, -h - 7);
-          sGrad.addColorStop(0, '#ff926b');
-          sGrad.addColorStop(1, '#f46036');
-          ctx.fillStyle = sGrad;
-          ctx.beginPath(); ctx.roundRect(-23, -h - 16, 46, 8.5, 4.5); ctx.fill();
-
-          ctx.strokeStyle = '#ffe5d9'; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+          ctx.fillStyle = '#fb7185';
+          ctx.strokeStyle = '#e11d48';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.roundRect(-22, -h - 14, 44, 8, 4); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#ffe4e6'; ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.moveTo(-12, -h - 15); ctx.lineTo(-6, -h - 8.5);
-          ctx.moveTo(-1, -h - 15); ctx.lineTo(5, -h - 8.5);
-          ctx.moveTo(10, -h - 15); ctx.lineTo(16, -h - 8.5);
+          ctx.moveTo(-12, -h - 13); ctx.lineTo(-7, -h - 7);
+          ctx.moveTo(-2, -h - 13); ctx.lineTo(3, -h - 7);
+          ctx.moveTo(8, -h - 13); ctx.lineTo(13, -h - 7);
           ctx.stroke();
         } else if (p.sushiType === 'tuna') {
-          const tGrad = ctx.createLinearGradient(0, -h - 16, 0, -h - 7);
-          tGrad.addColorStop(0, '#e63946');
-          tGrad.addColorStop(1, '#9b1b26');
-          ctx.fillStyle = tGrad;
-          ctx.beginPath(); ctx.roundRect(-23, -h - 16, 46, 8.5, 4.5); ctx.fill();
-
-          ctx.fillStyle = 'rgba(255,255,255,0.28)';
-          ctx.beginPath(); ctx.roundRect(-18, -h - 14.5, 36, 2.2, 1.5); ctx.fill();
-        } else if (p.sushiType === 'egg') {
-          const eGrad = ctx.createLinearGradient(0, -h - 16, 0, -h - 7);
-          eGrad.addColorStop(0, '#ffd166');
-          eGrad.addColorStop(1, '#f4a261');
-          ctx.fillStyle = eGrad;
-          ctx.beginPath(); ctx.roundRect(-21, -h - 16, 42, 8.5, 3.5); ctx.fill();
-
-          ctx.fillStyle = '#1d3557';
-          ctx.fillRect(-4.5, -h - 16, 9, 15);
-        } else if (p.sushiType === 'shrimp') {
-          const shGrad = ctx.createLinearGradient(0, -h - 16, 0, -h - 7);
-          shGrad.addColorStop(0, '#ffb5a7');
-          shGrad.addColorStop(1, '#ff758f');
-          ctx.fillStyle = shGrad;
-          ctx.beginPath(); ctx.roundRect(-21, -h - 16, 39, 8.5, 4.5); ctx.fill();
-
-          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.4;
+          ctx.fillStyle = '#ef4444';
+          ctx.strokeStyle = '#991b1b';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.roundRect(-22, -h - 14, 44, 8, 4); ctx.fill(); ctx.stroke();
+          ctx.strokeStyle = '#fecaca'; ctx.lineWidth = 1.4;
           ctx.beginPath();
-          ctx.moveTo(-10, -h - 15.5); ctx.lineTo(-10, -h - 8);
-          ctx.moveTo(2, -h - 15.5); ctx.lineTo(2, -h - 8);
+          ctx.moveTo(-10, -h - 13); ctx.lineTo(-5, -h - 7);
+          ctx.moveTo(4, -h - 13); ctx.lineTo(9, -h - 7);
           ctx.stroke();
-
-          ctx.fillStyle = '#e63946';
+        } else if (p.sushiType === 'egg') {
+          ctx.fillStyle = '#fbbf24';
+          ctx.strokeStyle = '#b45309';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.roundRect(-20, -h - 14, 40, 8, 3.5); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(-4, -h - 14, 8, 15);
+        } else if (p.sushiType === 'shrimp') {
+          ctx.fillStyle = '#fda4af';
+          ctx.strokeStyle = '#e11d48';
+          ctx.lineWidth = 1.6;
+          ctx.beginPath(); ctx.roundRect(-20, -h - 14, 38, 8, 4); ctx.fill(); ctx.stroke();
+          ctx.fillStyle = '#e11d48';
           ctx.beginPath();
-          ctx.moveTo(18, -h - 15.5); ctx.lineTo(26, -h - 19.5); ctx.lineTo(24, -h - 9);
+          ctx.moveTo(18, -h - 14); ctx.lineTo(25, -h - 18); ctx.lineTo(23, -h - 8);
           ctx.closePath(); ctx.fill();
         } else {
-          ctx.fillStyle = '#1b263b';
-          ctx.fillRect(-19, -h - 15, 38, 15);
-          ctx.fillStyle = 'rgba(255,255,255,0.12)';
-          ctx.fillRect(-19, -h - 15, 38, 2);
-
-          for (let i = -13; i <= 13; i += 6.5) {
-            ctx.fillStyle = '#f77f00';
-            ctx.beginPath(); ctx.arc(i, -h - 14.5, 3.8, 0, Math.PI * 2); ctx.fill();
-            ctx.fillStyle = '#fff3b0';
-            ctx.beginPath(); ctx.arc(i - 1.1, -h - 15.6, 1.2, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#1e293b';
+          ctx.fillRect(-18, -h - 13, 36, 13);
+          for (let i = -12; i <= 12; i += 6) {
+            ctx.fillStyle = '#f97316';
+            ctx.beginPath(); ctx.arc(i, -h - 13, 3.4, 0, Math.PI * 2); ctx.fill();
           }
         }
+
         ctx.restore();
       }
 
       function update() {
         if (state !== 'PLAYING') return;
-        if (feverTimer > 0) { feverTimer--; if (feverTimer === 0) fever = 0; }
+        if (feverTimer > 0) feverTimer--;
         if (tonyaMoodTimer > 0) { tonyaMoodTimer--; if (tonyaMoodTimer === 0) tonyaMood = 'normal'; }
 
         cameraY += (targetCameraY - cameraY) * 0.12;
@@ -705,10 +684,10 @@
 
         if (stack.length > 0) {
           let sumOffset = 0;
-          stack.forEach((p, idx) => { sumOffset += (p.x - W / 2) * (1 + idx * 0.08); });
-          balanceRatio = Math.max(-1.2, Math.min(1.2, (sumOffset / stack.length) / 36));
-          const targetTilt = balanceRatio * 0.24 + windForce * 0.06;
-          tiltVelocity += (targetTilt - tiltAngle) * 0.08;
+          stack.forEach((p, idx) => { sumOffset += (p.x - W / 2) * (1 + idx * 0.09); });
+          balanceRatio = Math.max(-1.2, Math.min(1.2, (sumOffset / stack.length) / 34));
+          const targetTilt = balanceRatio * 0.25 + windForce * 0.065;
+          tiltVelocity += (targetTilt - tiltAngle) * 0.085;
           tiltVelocity *= 0.84;
           tiltAngle += tiltVelocity;
           if (Math.abs(balanceRatio) >= 1.0) {
@@ -722,8 +701,8 @@
           item.time++;
           if (!item.falling) {
             const floor = stack.length;
-            const rhythm = floor >= 5 && item.kind !== 'bomb' ? 1 + 0.35 * Math.sin(item.time * 0.09) : 1;
-            item.x += item.vx * rhythm + windForce * 1.1;
+            const rhythm = floor >= 4 && item.kind !== 'bomb' ? 1 + 0.38 * Math.sin(item.time * 0.095) : 1;
+            item.x += item.vx * rhythm + windForce * 1.25;
 
             const margin = item.width * 0.5 + 14;
             if (item.x <= margin) { item.x = margin; item.vx = Math.abs(item.vx); if (item.kind === 'bomb') item.bounces++; }
@@ -732,14 +711,14 @@
             if (item.kind === 'bomb' && item.bounces > item.maxBounces) {
               const dodgePts = 150 * (feverTimer > 0 ? 2 : 1);
               score += dodgePts;
-              addFloatingText(item.x, item.y + 10, `💣 회피 성공! +${dodgePts}`, '#80ed99', 17);
+              addFloatingText(item.x, item.y + 10, `💣 회피 성공! +${dodgePts}`, '#15803d', 16);
               playTone(660, 'triangle', 0.1, 0.12, 880);
               currentItem = null; updateHUD(); spawnNextItem(); return;
             }
           } else {
             item.y += item.vy;
-            item.vy += 0.55;
-            item.x += windForce * 1.4;
+            item.vy += 0.58;
+            item.x += windForce * 1.45;
             const surfaceY = getTopSurfaceY();
             if (item.y >= surfaceY) { item.y = surfaceY; handleLanding(); }
           }
@@ -759,9 +738,16 @@
         if (shakeTime > 0) { shakeTime--; ctx.translate((Math.random() - 0.5) * 8, (Math.random() - 0.5) * 8); }
         ctx.translate(0, cameraY);
 
+        // 첫 화면 느낌의 주황/황금 카운터 라인 + 갈색 테이블
         const baseCharY = getBaseCharacterY();
-        ctx.fillStyle = '#d4a373'; ctx.fillRect(0, baseCharY + 48, W, H + 200);
-        ctx.fillStyle = '#bc8a5f'; ctx.fillRect(0, baseCharY + 48, W, 8);
+        ctx.fillStyle = '#f59e0b';
+        ctx.fillRect(0, baseCharY + 46, W, 10);
+        ctx.fillStyle = '#fde68a';
+        for (let dx = 14; dx < W; dx += 36) {
+          ctx.fillRect(dx, baseCharY + 49, 14, 4);
+        }
+        ctx.fillStyle = '#854d27';
+        ctx.fillRect(0, baseCharY + 56, W, H + 220);
 
         drawTonyang(W / 2, baseCharY);
 
@@ -785,7 +771,7 @@
         floatingTexts.forEach((ft) => {
           ctx.globalAlpha = Math.max(0, ft.life);
           ctx.font = `900 ${ft.size}px sans-serif`; ctx.textAlign = 'center';
-          ctx.strokeStyle = 'rgba(20, 24, 38, 0.85)'; ctx.lineWidth = 4;
+          ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 4;
           ctx.strokeText(ft.text, ft.x, ft.y);
           ctx.fillStyle = ft.color; ctx.fillText(ft.text, ft.x, ft.y);
         });
@@ -807,10 +793,15 @@
         }
       });
 
+      soundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        soundOn = !soundOn;
+        soundBtn.textContent = soundOn ? '🔊' : '🔇';
+      });
+
       document.getElementById('start-btn').addEventListener('click', startGame);
       document.getElementById('restart-btn').addEventListener('click', startGame);
 
-      initClouds();
       updateHUD();
       loop();
     })();

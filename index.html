@@ -201,6 +201,7 @@
           currentItem = { kind: 'sushi', ...tpl, width: Math.max(70, tpl.width - Math.min(floor * 0.55, 22)), x: dir === 1 ? 60 : W - 60, y: spawnY, vx: dir * baseSpeed, falling: false, vy: 0, time: 0 };
         }
       }
+
       function updateHUD() {
         scoreEl.textContent = score.toLocaleString();
         floorEl.textContent = `${stack.length}층 · 최고 ${bestFloor}층`;

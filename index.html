@@ -183,24 +183,7 @@
         const spawnY = getTopSurfaceY() - 155;
         let kind = 'sushi';
         if (floor >= 3 && Math.random() < 0.18) kind = 'bomb';
-        else if (floor >= 2 && (hearts < 3 || Math.abs(balanceRatio) > 0.45) && Math.random() < 0.22) kind = 'duck';
-        else if (floor >= 4 && Math.random() < 0.12) kind = 'duck';
-        else if (floor >= 4 && Math.random() < 0.14) kind = 'kingcrab';
-
-        const baseSpeed = Math.min(2.6 + floor * 0.22, 7.6);
-        const dir = Math.random() < 0.5 ? 1 : -1;
-
-        if (kind === 'bomb') {
-          currentItem = { kind: 'bomb', x: dir === 1 ? 54 : W - 54, y: spawnY, width: 88, height: 20, vx: dir * Math.min(4.4 + floor * 0.2, 8.2), falling: false, vy: 0, time: 0, bounces: 0, maxBounces: 1 };
-        } else if (kind === 'duck') {
-          currentItem = { kind: 'duck', x: dir === 1 ? 54 : W - 54, y: spawnY, width: 54, height: 50, vx: dir * (baseSpeed * 0.92), falling: false, vy: 0, time: 0 };
-        } else if (kind === 'kingcrab') {
-          currentItem = { kind: 'kingcrab', x: dir === 1 ? 65 : W - 65, y: spawnY, width: 128, height: 21, vx: dir * (baseSpeed * 0.88), falling: false, vy: 0, time: 0 };
-        } else {
-          const tpl = SUSHI_TYPES[floor % SUSHI_TYPES.length];
-          currentItem = { kind: 'sushi', ...tpl, width: Math.max(70, tpl.width - Math.min(floor * 0.55, 22)), x: dir === 1 ? 60 : W - 60, y: spawnY, vx: dir * baseSpeed, falling: false, vy: 0, time: 0 };
-        }
-      }
+        else if (floor >= 2 && (hearts < 3 || Math.abs(balance
       function updateHUD() {
         scoreEl.textContent = score.toLocaleString();
         floorEl.textContent = `${stack.length}층 · 최고 ${bestFloor}층`;

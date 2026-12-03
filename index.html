@@ -1,267 +1,792 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>토냥이의 스시 접시 쌓기</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-html,body{width:100%;height:100%;overflow:hidden;background:#2b1118;font-family:'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;display:flex;justify-content:center;align-items:center}
-#game-wrap{position:relative;width:100%;max-width:460px;height:100%;max-height:860px;background:#8fd3f4;box-shadow:0 20px 50px rgba(0,0,0,.55);overflow:hidden;border:6px solid #7a1c2e;border-radius:18px}
-canvas{display:block;width:100%;height:100%}
-#hud{position:absolute;top:0;left:0;width:100%;padding:10px 12px 6px;pointer-events:none;z-index:10;display:flex;flex-direction:column;gap:8px}
-.hud-top{display:flex;justify-content:space-between;align-items:center;gap:6px}
-.score-card{background:rgba(255,255,255,.95);border:2px solid #2b2628;border-radius:14px;padding:6px 12px;display:flex;align-items:center;gap:8px;box-shadow:0 3px 0 rgba(43,38,40,.2)}
-.score-num{font-size:23px;font-weight:900;color:#1f1d24;line-height:1}
-.best-tag{font-size:11px;font-weight:800;color:#e07a16;letter-spacing:-.3px}
-.floor-tag{font-size:11.5px;font-weight:800;color:#5c5358;margin-top:2px}
-.combo-pill{background:#c9184a;color:#fff;border:2px solid #7a0c2b;border-radius:12px;padding:6px 10px;font-size:12px;font-weight:900;min-width:46px;text-align:center;box-shadow:0 3px 0 rgba(122,12,43,.25)}
-.combo-pill.fever{background:#ffb703;color:#241909;border-color:#b57c00}
-.hearts-card{background:rgba(255,255,255,.95);border:2px solid #2b2628;border-radius:999px;padding:5px 10px;font-size:14px;letter-spacing:1px;box-shadow:0 3px 0 rgba(43,38,40,.2)}
-.sound-btn{pointer-events:auto;width:34px;height:34px;border-radius:50%;background:#2b2628;color:#fff;border:2px solid #fff;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.22)}
-.balance-row{display:flex;align-items:center;gap:6px;padding-left:2px}
-.balance-box{background:rgba(255,255,255,.95);border:2px solid #2b2628;border-radius:999px;padding:4px 10px;display:flex;align-items:center;gap:8px;box-shadow:0 2px 0 rgba(43,38,40,.16)}
-.balance-label{font-size:11.5px;font-weight:900;color:#2b2628;white-space:nowrap}
-.balance-track{width:132px;height:8px;background:#ece6dc;border-radius:999px;position:relative}
-.balance-dot{position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;background:#10b981;transform:translate(-50%,-50%);transition:left .08s linear,background .15s}
-.overlay{position:absolute;inset:0;background:rgba(26,15,20,.72);backdrop-filter:blur(5px);display:flex;flex-direction:column;justify-content:center;align-items:center;padding:22px;text-align:center;z-index:20}
-.hidden{display:none!important}
-.card{background:#fffaf0;color:#262226;border:2.5px solid #2b2628;border-radius:24px;padding:24px 20px;width:100%;max-width:346px;box-shadow:0 14px 32px rgba(0,0,0,.35)}
-.title-tag{display:inline-block;background:#ffe5ec;color:#b51747;font-size:11.5px;font-weight:900;padding:4px 11px;border-radius:999px;margin-bottom:8px}
-h1{font-size:24px;font-weight:900;color:#221e24;margin-bottom:6px}
-.desc{font-size:13px;color:#5e555b;line-height:1.5;margin-bottom:14px}
-.guide-list{background:#fff;border:1.5px solid #e6ddd0;border-radius:15px;padding:11px 13px;text-align:left;font-size:12px;color:#363036;display:flex;flex-direction:column;gap:6px;margin-bottom:16px}
-.guide-item{display:flex;align-items:center;gap:7px;line-height:1.35}
-.btn{width:100%;border:2px solid #2b2628;border-radius:15px;padding:14px 18px;font-size:16px;font-weight:900;color:#fff;background:#c9184a;box-shadow:0 4px 0 #7a0c2b;cursor:pointer}
-.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #7a0c2b}
-.result-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0 16px}
-.result-box{background:#fff;border:1.5px solid #e6ddd0;border-radius:13px;padding:9px}
-.result-label{font-size:11px;color:#7a7076;font-weight:700}
-.result-val{font-size:19px;font-weight:900;color:#221e24;margin-top:2px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>또리의 몰래 라면먹기!</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    @font-face {
+      font-family: 'DungGeunMo';
+      src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #181824;
+      background-image: radial-gradient(#2c2c40 2px, transparent 2px), radial-gradient(#2c2c40 2px, #181824 2px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      font-family: 'DungGeunMo', 'Press Start 2P', monospace;
+      color: #23222b; overflow: hidden; height: 100vh; height: 100dvh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #game-wrapper { width: 100%; max-width: 520px; height: 100vh; height: 100dvh; max-height: 900px; display: flex; flex-direction: column; padding: 8px; gap: 10px; }
+    .pixel-box { background: #fffdf7; border: 4px solid #23222b; box-shadow: inset -4px -4px 0 #dedad0, inset 4px 4px 0 #fff, 0 6px 0 rgba(0,0,0,.35); }
+    .pixel-btn { font-family: inherit; color: #14141f; border: 4px solid #23222b; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px; text-decoration: none; font-weight: bold; touch-action: manipulation; }
+    .pixel-btn:active, .pixel-btn.pressed { transform: translateY(4px); box-shadow: none !important; }
+    .red { background: #f44755; color: #fff; box-shadow: inset -4px -4px 0 #b82532, inset 4px 4px 0 #ff7b86, 0 4px 0 #23222b; }
+    .gold { background: #ffca3a; box-shadow: inset -4px -4px 0 #d49b17, inset 4px 4px 0 #ffe699, 0 4px 0 #23222b; }
+    .blue { background: #4cc9f0; box-shadow: inset -4px -4px 0 #2b93b5, inset 4px 4px 0 #90e0ef, 0 4px 0 #23222b; }
+    .green { background: #34d399; box-shadow: inset -4px -4px 0 #059669, inset 4px 4px 0 #a7f3d0, 0 4px 0 #23222b; }
+    .dark { background: #23222b; color: #fff; box-shadow: inset -4px -4px 0 #0f0e14, inset 4px 4px 0 #454354, 0 4px 0 #000; }
+
+    header { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; flex-shrink: 0; }
+    .stat { display: flex; flex-direction: column; align-items: center; }
+    .stat small { font-size: 11px; color: #6b7280; }
+    .stat b { font-size: 18px; letter-spacing: 1px; }
+    #btn-sound { width: 36px; height: 36px; font-size: 14px; }
+
+    main { position: relative; flex: 1; min-height: 0; border: 4px solid #23222b; box-shadow: 0 8px 0 rgba(0,0,0,.45); background: #2b2d52; overflow: hidden; touch-action: none; }
+    canvas#gameCanvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
+
+    .overlay { position: absolute; inset: 0; z-index: 30; background: rgba(24,24,36,.85); display: flex; overflow-y: auto; padding: 12px; touch-action: pan-y; }
+    .overlay.hidden { display: none; }
+    .panel { margin: auto; width: 100%; max-width: 350px; padding: 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+    .tag { background: #23222b; color: #ffca3a; padding: 4px 12px; font-size: 12px; letter-spacing: 3px; }
+    h1 { font-size: 28px; line-height: 1.35; }
+    h1 span { color: #f44755; }
+    h2 { font-size: 22px; }
+    #previewCanvas { width: 192px; height: 80px; background: #e8f4f8; border: 4px solid #23222b; image-rendering: pixelated; flex-shrink: 0; }
+    .info { width: 100%; text-align: left; font-size: 13px; line-height: 1.8; background: #f4f1ea; border: 2px solid #23222b; padding: 10px; color: #374151; }
+    .wide { width: 100%; padding: 13px; font-size: 18px; }
+    .result { width: 100%; background: #f4f1ea; border: 4px solid #23222b; padding: 12px; font-size: 14px; }
+    .result div { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; }
+    .result b { font-size: 17px; }
+    .row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .row .pixel-btn { padding: 10px; font-size: 12px; }
+    #save-status { font-size: 11px; color: #059669; min-height: 16px; }
+    #save-status:empty::before { content: 'Made by @dorydory_kk'; color: #6b7280; }
+
+    footer { flex-shrink: 0; padding-bottom: 8px; }
+    #btn-eat { width: 100%; height: 88px; font-size: 22px; touch-action: none; }
+    #btn-eat, main, canvas { -webkit-touch-callout: none; }
+    #hud-hearts { display: flex; gap: 2px; font-size: 17px; }
+    @media (max-height: 640px) { #btn-eat { height: 64px; font-size: 18px; } h1 { font-size: 22px; } #previewCanvas { display: none; } .panel { gap: 7px; padding: 10px; } .info { line-height: 1.45; font-size: 12px; padding: 7px; } .wide { padding: 9px; } }
+  </style>
 </head>
 <body>
-<div id="game-wrap">
-<canvas id="gameCanvas"></canvas>
-<div id="hud">
-<div class="hud-top">
-<div class="score-card"><div><div style="display:flex;align-items:baseline;gap:6px"><span class="score-num" id="score-el">0</span><span class="best-tag" id="best-inline">BEST 0</span></div><div class="floor-tag" id="floor-el">🍣 0층</div></div></div>
-<div class="combo-pill" id="combo-el">0</div>
-<div class="hearts-card" id="hearts-el">❤️❤️❤️</div>
-<button class="sound-btn" id="sound-btn" title="효과음 토글">🔊</button>
-</div>
-<div class="balance-row"><div class="balance-box"><span class="balance-label">⚖️ 균형</span><div class="balance-track"><div class="balance-dot" id="balance-dot"></div></div></div></div>
-</div>
-<div class="overlay" id="start-screen"><div class="card">
-<div class="title-tag">🍣 일식 장인 토냥의 스시 타워</div>
-<h1>토냥이의 스시 접시 쌓기</h1>
-<p class="desc">하얀 일자 머리띠를 두른 장인 토냥이 위에 스시 접시를 쌓아보세요! 층수가 오를수록 하늘도 변합니다.</p>
-<div class="guide-list">
-<div class="guide-item"><span>🍣</span><span><b>스시 접시:</b> 화면 터치·클릭으로 타이밍 맞춰 낙하!</span></div>
-<div class="guide-item"><span>💣</span><span><b>검정 와사비 폭탄:</b> 터치 금지! 잠깐 지나가면 +150점</span></div>
-<div class="guide-item"><span>🐤</span><span><b>노란 오리 아이템:</b> 받으면 하트 회복 + 수직 정렬 + 피버!</span></div>
-<div class="guide-item"><span>👑</span><span><b>황금 킹크랩:</b> 넓은 황금 발판 &amp; +300 보너스</span></div>
-</div>
-<button class="btn" id="start-btn">게임 시작!</button>
-</div></div>
-<div class="overlay hidden" id="gameover-screen"><div class="card">
-<div class="title-tag" id="gameover-reason">탑이 균형을 잃고 무너졌어요!</div>
-<h1>게임 오버</h1>
-<div class="result-grid">
-<div class="result-box"><div class="result-label">최종 점수</div><div class="result-val" id="final-score">0</div></div>
-<div class="result-box"><div class="result-label">쌓은 층수</div><div class="result-val" id="final-floor">0층</div></div>
-<div class="result-box"><div class="result-label">최고 점수</div><div class="result-val" id="best-score">0</div></div>
-<div class="result-box"><div class="result-label">최고 층수</div><div class="result-val" id="best-floor">0층</div></div>
-</div>
-<button class="btn" id="restart-btn">다시 도전하기</button>
-</div></div>
-</div>
-<script>
-(()=>{
-const wrap=document.getElementById('game-wrap'),canvas=document.getElementById('gameCanvas'),ctx=canvas.getContext('2d');
-const scoreEl=document.getElementById('score-el'),bestInlineEl=document.getElementById('best-inline'),floorEl=document.getElementById('floor-el'),comboEl=document.getElementById('combo-el'),heartsEl=document.getElementById('hearts-el'),balanceDot=document.getElementById('balance-dot'),soundBtn=document.getElementById('sound-btn');
-const startScreen=document.getElementById('start-screen'),gameoverScreen=document.getElementById('gameover-screen'),gameoverReason=document.getElementById('gameover-reason'),finalScoreEl=document.getElementById('final-score'),finalFloorEl=document.getElementById('final-floor'),bestScoreEl=document.getElementById('best-score'),bestFloorEl=document.getElementById('best-floor');
-let W=400,H=720,dpr=Math.min(window.devicePixelRatio||1,2);
-function resize(){const r=wrap.getBoundingClientRect();W=Math.max(300,r.width||400);H=Math.max(500,r.height||720);dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.floor(W*dpr);canvas.height=Math.floor(H*dpr);ctx.setTransform(dpr,0,0,dpr,0,0)}
-window.addEventListener('resize',resize);resize();
-let soundOn=true,audioCtx=null;
-function playTone(f,t='sine',d=.12,v=.12,s=null){if(!soundOn)return;try{if(!audioCtx)audioCtx=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=t;o.frequency.setValueAtTime(f,audioCtx.currentTime);if(s)o.frequency.exponentialRampToValueAtTime(s,audioCtx.currentTime+d);g.gain.setValueAtTime(v,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+d);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}catch(e){}}
-let state='START',score=0,bestScore=Number(localStorage.getItem('tonyang_best_score')||0),bestFloor=Number(localStorage.getItem('tonyang_best_floor')||0),hearts=3,combo=0,feverTimer=0,stack=[],currentItem=null,particles=[],floatingTexts=[],lastSpecialKind=null,bombCooldown=0,cameraY=0,targetCameraY=0,tiltAngle=0,tiltVelocity=0,balanceRatio=0,windForce=0,windTimer=0,shakeTime=0,tonyaMood='normal',tonyaMoodTimer=0;
-const SUSHI_TYPES=[{rimColor:'#e91e63',rimDark:'#9d174d',sushiType:'salmon',width:98,height:17},{rimColor:'#10b981',rimDark:'#047857',sushiType:'tuna',width:96,height:17},{rimColor:'#3b4cca',rimDark:'#1e3a8a',sushiType:'egg',width:100,height:17},{rimColor:'#f59e0b',rimDark:'#b45309',sushiType:'shrimp',width:94,height:17},{rimColor:'#8b5cf6',rimDark:'#5b21b6',sushiType:'ikura',width:92,height:17}];
-function addFloatingText(x,y,text,color='#221e24',size=16){floatingTexts.push({x,y,text,color,size,life:1,vy:-1.35})}
-function spawnParticles(x,y,color,count=12){for(let i=0;i<count;i++){const a=Math.PI*2*i/count+Math.random()*.4,sp=1.6+Math.random()*3.4;particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.1,r:3+Math.random()*3.5,color,life:1})}}
-function getBaseCharacterY(){return H-98}
-function getTopSurfaceY(){return stack.length===0?getBaseCharacterY()-56:stack[stack.length-1].y-stack[stack.length-1].height}
-function getTopCenterX(){return stack.length===0?W/2:stack[stack.length-1].x}
-function spawnNextItem(){
-const floor=stack.length,spawnY=getTopSurfaceY()-165;if(bombCooldown>0)bombCooldown--;
-let kind='sushi';
-if(floor>=4&&bombCooldown===0&&lastSpecialKind!=='bomb'&&Math.random()<.14){kind='bomb';bombCooldown=4}
-else if(floor>=2&&(hearts<3||Math.abs(balanceRatio)>.38)&&lastSpecialKind!=='duck'&&Math.random()<.22)kind='duck';
-else if(floor>=4&&lastSpecialKind!=='duck'&&Math.random()<.11)kind='duck';
-else if(floor>=4&&lastSpecialKind!=='kingcrab'&&Math.random()<.14)kind='kingcrab';
-lastSpecialKind=kind==='sushi'?null:kind;
-const baseSpeed=Math.min(3.1+floor*.25,8.5),dir=Math.random()<.5?1:-1;
-if(kind==='bomb')currentItem={kind:'bomb',x:dir===1?54:W-54,y:spawnY,width:88,height:18,vx:dir*Math.min(5+floor*.22,8.8),falling:false,vy:0,time:0,bounces:0,maxBounces:1};
-else if(kind==='duck')currentItem={kind:'duck',x:dir===1?54:W-54,y:spawnY,width:52,height:48,vx:dir*(baseSpeed*.96),falling:false,vy:0,time:0};
-else if(kind==='kingcrab')currentItem={kind:'kingcrab',x:dir===1?65:W-65,y:spawnY,width:120,height:18,vx:dir*(baseSpeed*.92),falling:false,vy:0,time:0};
-else{const tpl=SUSHI_TYPES[floor%SUSHI_TYPES.length];currentItem={kind:'sushi',...tpl,width:Math.max(64,tpl.width-Math.min(floor*.7,28)),x:dir===1?60:W-60,y:spawnY,vx:dir*baseSpeed,falling:false,vy:0,time:0}}
-}
-function updateHUD(){
-const db=Math.max(bestScore,score);scoreEl.textContent=score.toLocaleString();bestInlineEl.textContent=`BEST ${db.toLocaleString()}`;floorEl.textContent=`🍣 ${stack.length}층`;heartsEl.textContent='❤️'.repeat(Math.max(0,hearts))+'🖤'.repeat(Math.max(0,3-hearts));
-if(feverTimer>0){comboEl.textContent='2x';comboEl.classList.add('fever')}else{comboEl.textContent=`${combo}`;comboEl.classList.remove('fever')}
-const pct=Math.max(8,Math.min(92,50+balanceRatio*42));balanceDot.style.left=`${pct}%`;balanceDot.style.background=Math.abs(balanceRatio)>.62?'#ef4444':'#10b981'
-}
-function startGame(){
-score=0;hearts=3;combo=0;feverTimer=0;stack=[];particles=[];floatingTexts=[];lastSpecialKind=null;bombCooldown=0;cameraY=0;targetCameraY=0;tiltAngle=0;tiltVelocity=0;balanceRatio=0;windForce=0;windTimer=0;tonyaMood='normal';
-spawnNextItem();updateHUD();state='PLAYING';startScreen.classList.add('hidden');gameoverScreen.classList.add('hidden');playTone(523.25,'triangle',.14,.14,783.99)
-}
-function triggerGameOver(reason){
-state='GAMEOVER';if(score>bestScore){bestScore=score;localStorage.setItem('tonyang_best_score',bestScore)}if(stack.length>bestFloor){bestFloor=stack.length;localStorage.setItem('tonyang_best_floor',bestFloor)}
-gameoverReason.textContent=reason;finalScoreEl.textContent=score.toLocaleString();finalFloorEl.textContent=`${stack.length}층`;bestScoreEl.textContent=bestScore.toLocaleString();bestFloorEl.textContent=`${bestFloor}층`;gameoverScreen.classList.remove('hidden');playTone(300,'sawtooth',.35,.15,110)
-}
-function dropItem(){if(state!=='PLAYING'||!currentItem||currentItem.falling)return;currentItem.falling=true;currentItem.vy=12.2;playTone(440,'sine',.08,.1,320)}
-function applyDuckBonus(x,y){
-playTone(587.33,'triangle',.12,.16,880);setTimeout(()=>playTone(880,'triangle',.2,.16,1174.66),90);
-if(hearts<3){hearts++;addFloatingText(x,y-34,'❤️ 하트 +1 회복!','#e11d48',16)}
-tiltAngle=0;tiltVelocity=0;balanceRatio=0;windForce=0;windTimer=0;stack.forEach(p=>{p.x=W/2});feverTimer=330;score+=500;tonyaMood='happy';tonyaMoodTimer=65;spawnParticles(x,y,'#facc15',22);addFloatingText(x,y-12,'🐤 오리 파워! 수직정렬 +500','#d97706',16)
-}
-function handleLanding(){
-const item=currentItem,targetY=getTopSurfaceY(),targetX=getTopCenterX(),targetW=stack.length===0?90:stack[stack.length-1].width,dx=item.x-targetX,absDx=Math.abs(dx);
-if(item.kind==='duck'){if(absDx<=targetW*.72)applyDuckBonus(item.x,targetY-15);else addFloatingText(item.x,targetY,'오리를 놓쳤어요!','#64748b',14);currentItem=null;updateHUD();spawnNextItem();return}
-if(item.kind==='bomb'){
-if(absDx<=targetW*.65){hearts--;combo=0;shakeTime=18;tonyaMood='panic';tonyaMoodTimer=60;spawnParticles(item.x,targetY,'#65a30d',20);addFloatingText(item.x,targetY-20,'💥 와사비 폭발! 하트 -1','#4d7c0f',16);playTone(160,'sawtooth',.28,.18,70);currentItem=null;updateHUD();if(hearts<=0){triggerGameOver('와사비 폭탄을 맞아 하트가 모두 소진되었어요!');return}spawnNextItem()}
-else{score+=100;addFloatingText(item.x,targetY,'휴~ 빗나갔다! +100','#059669',14);currentItem=null;updateHUD();spawnNextItem()}
-return
-}
-const maxAllowed=(targetW+item.width)*.41;
-if(absDx>maxAllowed){hearts--;combo=0;shakeTime=14;tonyaMood='panic';tonyaMoodTimer=50;spawnParticles(item.x,targetY+10,'#ef4444',14);addFloatingText(item.x,targetY-10,'MISS! 하트 -1','#dc2626',16);playTone(210,'sawtooth',.22,.14,120);currentItem=null;updateHUD();if(hearts<=0){triggerGameOver('접시를 놓쳐 하트가 모두 소진되었어요!');return}spawnNextItem();return}
-let snappedX=item.x;const mult=feverTimer>0?2:1;
-if(absDx<=7.5){snappedX=targetX;combo++;if(combo>0&&combo%4===0&&feverTimer<=0){feverTimer=270;addFloatingText(snappedX,targetY-38,'🔥 4콤보 FEVER 2배!','#d97706',16)}const bonus=(item.kind==='kingcrab'?300:150+combo*25)*mult;score+=bonus;tonyaMood='happy';tonyaMoodTimer=35;spawnParticles(snappedX,targetY,'#f59e0b',16);addFloatingText(snappedX,targetY-20,`✨ PERFECT! +${bonus}`,'#b45309',16);playTone(659.25,'sine',.12,.14,987.77)}
-else{combo=0;const bonus=(item.kind==='kingcrab'?300:100)*mult;score+=bonus;spawnParticles(snappedX,targetY,'#ec4899',10);addFloatingText(snappedX,targetY-18,item.kind==='kingcrab'?`👑 킹크랩! +${bonus}`:`GOOD +${bonus}`,'#334155',15);playTone(523.25,'sine',.1,.12,659.25)}
-stack.push({kind:item.kind,sushiType:item.sushiType||'kingcrab',rimColor:item.rimColor||'#e09f1f',rimDark:item.rimDark||'#b45309',x:snappedX,y:targetY,width:item.width,height:item.height});
-const sh=stack.length*17;if(sh>H*.34)targetCameraY=sh-H*.34;
-if(stack.length>=6&&windTimer<=0&&Math.random()<.34){windForce=(Math.random()<.5?-1:1)*(.55+Math.min(stack.length*.025,.5));windTimer=150;addFloatingText(W/2,getTopSurfaceY()-80,windForce>0?'💨 오른쪽 돌풍 주의!':'💨 왼쪽 돌풍 주의!','#0284c7',15)}
-currentItem=null;updateHUD();spawnNextItem()
-}
-function drawBackground(){
-const floor=stack.length,skyGrad=ctx.createLinearGradient(0,0,0,H);
-if(floor<8){skyGrad.addColorStop(0,'#8ad8ff');skyGrad.addColorStop(.55,'#dff4ff');skyGrad.addColorStop(.56,'#fff7e6');skyGrad.addColorStop(1,'#f7e6c4')}
-else if(floor<18){skyGrad.addColorStop(0,'#ff7b54');skyGrad.addColorStop(.32,'#ffb26b');skyGrad.addColorStop(.56,'#ffe5b4');skyGrad.addColorStop(1,'#f5cfa0')}
-else{skyGrad.addColorStop(0,'#0f172a');skyGrad.addColorStop(.35,'#1e293b');skyGrad.addColorStop(.56,'#334155');skyGrad.addColorStop(1,'#1e293b')}
-ctx.fillStyle=skyGrad;ctx.fillRect(0,0,W,H);
-const winTop=88,winH=H*.38;ctx.save();ctx.fillStyle=floor>=18?'rgba(255,255,255,.06)':'rgba(255,255,255,.22)';ctx.fillRect(18,winTop,W-36,winH);
-if(floor<8){ctx.fillStyle='#fde047';ctx.beginPath();ctx.arc(W-68,winTop+44,22,0,Math.PI*2);ctx.fill();const dr=(Date.now()*.012)%(W+120),cx1=((dr+40)%(W+120))-60;ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.arc(cx1,winTop+56,18,0,Math.PI*2);ctx.arc(cx1+15,winTop+58,14,0,Math.PI*2);ctx.arc(cx1-14,winTop+59,13,0,Math.PI*2);ctx.fill()}
-else if(floor<18){const sg=ctx.createRadialGradient(W*.72,winTop+winH-20,4,W*.72,winTop+winH-20,46);sg.addColorStop(0,'#fff7ed');sg.addColorStop(.45,'#fb923c');sg.addColorStop(1,'rgba(251,146,60,0)');ctx.fillStyle=sg;ctx.beginPath();ctx.arc(W*.72,winTop+winH-20,46,0,Math.PI*2);ctx.fill()}
-else{ctx.fillStyle='#fef08a';ctx.beginPath();ctx.arc(W-66,winTop+42,16,0,Math.PI*2);ctx.fill();ctx.fillStyle='#141d33';ctx.beginPath();ctx.arc(W-60,winTop+38,14,0,Math.PI*2);ctx.fill();[[48,122],[95,152],[146,114],[210,142],[268,118],[180,178]].forEach(([sx,sy],i)=>{const tw=.45+.55*Math.abs(Math.sin(Date.now()*.003+i));ctx.fillStyle=`rgba(255,250,210,${tw.toFixed(2)})`;ctx.beginPath();ctx.arc(sx,sy,2.2,0,Math.PI*2);ctx.fill()})}
-ctx.strokeStyle=floor>=18?'rgba(148,163,184,.35)':'rgba(180,130,95,.35)';ctx.lineWidth=3;ctx.strokeRect(18,winTop,W-36,winH);ctx.beginPath();ctx.moveTo(W/2,winTop);ctx.lineTo(W/2,winTop+winH);ctx.stroke();ctx.restore();
-if(state==='PLAYING'&&currentItem&&!currentItem.falling&&currentItem.kind!=='bomb'){const sy=currentItem.y+4,ey=getTopSurfaceY()-6;if(ey>sy){ctx.save();ctx.strokeStyle=floor>=18?'rgba(226,232,240,.45)':'rgba(155,110,80,.45)';ctx.lineWidth=2;ctx.setLineDash([4,6]);ctx.beginPath();ctx.moveTo(currentItem.x,sy);ctx.lineTo(currentItem.x,ey);ctx.stroke();ctx.restore()}}
-if(windTimer>0){ctx.save();ctx.strokeStyle=floor>=18?'rgba(125,211,252,.45)':'rgba(59,130,246,.32)';ctx.lineWidth=2;const t=Date.now()*.016*Math.sign(windForce);for(let i=0;i<4;i++){const wy=160+i*110,wx=((t*26+i*95)%(W+120)+(W+120))%(W+120)-60;ctx.beginPath();ctx.moveTo(wx,wy);ctx.lineTo(wx+50*Math.sign(windForce),wy);ctx.stroke()}ctx.restore()}
-}
-function drawTonyang(cx,baseY){
-ctx.save();ctx.translate(cx,baseY);const bc='#383d52',fs='#2b2f40',pi='#f2a2b8';
-ctx.fillStyle=bc;ctx.strokeStyle=fs;ctx.lineWidth=2.5;ctx.beginPath();ctx.roundRect(-25,34,21,15,8);ctx.fill();ctx.stroke();ctx.beginPath();ctx.roundRect(4,34,21,15,8);ctx.fill();ctx.stroke();ctx.beginPath();ctx.roundRect(-27,-4,54,42,20);ctx.fill();ctx.stroke();
-ctx.fillStyle='#fff';ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.6;ctx.beginPath();ctx.roundRect(-24,-1,48,25,11);ctx.fill();ctx.stroke();
-ctx.strokeStyle='#383d52';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,-1);ctx.lineTo(-7,11);ctx.moveTo(0,-1);ctx.lineTo(7,11);ctx.stroke();
-ctx.fillStyle='#1e3a5f';ctx.beginPath();ctx.roundRect(-19,13,38,22,7);ctx.fill();
-ctx.fillStyle='#3f455c';ctx.strokeStyle=fs;ctx.lineWidth=2.3;ctx.beginPath();ctx.ellipse(-13,14,8,9.5,-.1,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.beginPath();ctx.ellipse(13,14,8,9.5,.1,0,Math.PI*2);ctx.fill();ctx.stroke();
-ctx.strokeStyle='#222533';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-15,9);ctx.lineTo(-15,14);ctx.moveTo(-11,9);ctx.lineTo(-11,14);ctx.moveTo(11,9);ctx.lineTo(11,14);ctx.moveTo(15,9);ctx.lineTo(15,14);ctx.stroke();
-ctx.strokeStyle='#232634';ctx.lineWidth=3;ctx.beginPath();ctx.arc(0,-56,5,Math.PI*.85,Math.PI*2.15);ctx.stroke();
-ctx.fillStyle=bc;ctx.strokeStyle=fs;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-34,-34);ctx.quadraticCurveTo(-33,-64,-25,-67);ctx.quadraticCurveTo(-15,-64,-10,-45);ctx.closePath();ctx.fill();ctx.stroke();
-ctx.fillStyle=pi;ctx.beginPath();ctx.moveTo(-29,-40);ctx.quadraticCurveTo(-28,-56,-24,-58);ctx.quadraticCurveTo(-18,-56,-15,-44);ctx.closePath();ctx.fill();
-ctx.fillStyle=bc;ctx.beginPath();ctx.moveTo(9,-45);ctx.quadraticCurveTo(9,-78,19,-79);ctx.quadraticCurveTo(29,-78,29,-38);ctx.closePath();ctx.fill();ctx.stroke();
-ctx.fillStyle=pi;ctx.beginPath();ctx.moveTo(14,-44);ctx.quadraticCurveTo(14,-69,19,-70);ctx.quadraticCurveTo(24,-69,24,-42);ctx.closePath();ctx.fill();
-ctx.fillStyle=bc;ctx.beginPath();ctx.moveTo(0,-55);ctx.bezierCurveTo(28,-55,44,-42,44,-22);ctx.bezierCurveTo(44,-3,27,7,0,7);ctx.bezierCurveTo(-27,7,-44,-3,-44,-22);ctx.bezierCurveTo(-44,-42,-28,-55,0,-55);ctx.closePath();ctx.fill();ctx.stroke();
-ctx.fillStyle='#fff';ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.4;ctx.beginPath();ctx.roundRect(-41,-43,82,8.5,4);ctx.fill();ctx.stroke();
-ctx.strokeStyle='#fff';ctx.lineWidth=3.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(40,-39);ctx.lineTo(50,-44);ctx.moveTo(40,-37);ctx.lineTo(49,-32);ctx.stroke();
-if(tonyaMood==='panic'){ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-20,-28);ctx.lineTo(-10,-22);ctx.lineTo(-20,-16);ctx.moveTo(20,-28);ctx.lineTo(10,-22);ctx.lineTo(20,-16);ctx.stroke()}
-else if(tonyaMood==='happy'){ctx.strokeStyle='#fff';ctx.lineWidth=3.2;ctx.lineCap='round';ctx.beginPath();ctx.arc(-15,-20,7,Math.PI*1.1,Math.PI*1.9);ctx.stroke();ctx.beginPath();ctx.arc(15,-20,7,Math.PI*1.1,Math.PI*1.9);ctx.stroke()}
-else{ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(-15,-22,9.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#1b1d28';ctx.lineWidth=1.8;ctx.stroke();ctx.fillStyle='#14161f';ctx.beginPath();ctx.arc(-15,-24.5,6.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(15,-22,9.2,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#1b1d28';ctx.lineWidth=1.8;ctx.stroke();ctx.fillStyle='#14161f';ctx.beginPath();ctx.arc(15,-24.5,6.5,0,Math.PI*2);ctx.fill()}
-ctx.fillStyle='#f29cb5';ctx.beginPath();ctx.ellipse(0,-12,3.2,2.3,0,0,Math.PI*2);ctx.fill();
-ctx.strokeStyle='#14161f';ctx.lineWidth=2.3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,-10);ctx.lineTo(0,-7);ctx.arc(-5.5,-7,5.5,0,Math.PI*.85,false);ctx.moveTo(0,-7);ctx.arc(5.5,-7,5.5,Math.PI,Math.PI*.15,true);ctx.stroke();
-ctx.strokeStyle='#e5e7eb';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-29,-18);ctx.lineTo(-42,-21);ctx.moveTo(-30,-13);ctx.lineTo(-43,-13);ctx.moveTo(-29,-8);ctx.lineTo(-41,-5);ctx.moveTo(29,-18);ctx.lineTo(42,-21);ctx.moveTo(30,-13);ctx.lineTo(43,-13);ctx.moveTo(29,-8);ctx.lineTo(41,-5);ctx.stroke();
-ctx.restore()
-}
-function drawDuckItem(x,y,time){
-ctx.save();const bob=Math.sin(time*.12)*3;ctx.translate(x,y+bob);
-const glow=ctx.createRadialGradient(0,0,6,0,0,32);glow.addColorStop(0,'rgba(255,225,80,.85)');glow.addColorStop(1,'rgba(255,225,80,0)');ctx.fillStyle=glow;ctx.beginPath();ctx.arc(0,0,32,0,Math.PI*2);ctx.fill();
-ctx.fillStyle='#fae170';ctx.strokeStyle='#d9b43b';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,21,0,Math.PI*2);ctx.fill();ctx.stroke();
-ctx.strokeStyle='#2d2318';ctx.lineWidth=2.3;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-13,-6);ctx.lineTo(-5,-3.5);ctx.moveTo(13,-6);ctx.lineTo(5,-3.5);ctx.stroke();
-ctx.fillStyle='#e06d3b';ctx.beginPath();ctx.ellipse(0,4.5,8.5,4.5,0,0,Math.PI*2);ctx.fill();
-ctx.strokeStyle='#8c3414';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-7.5,4.5);ctx.lineTo(7.5,4.5);ctx.stroke();ctx.restore()
-}
-function drawDetailedTrapezoidPlate(w,h,tf,bf,sc,da){
-const th=w*.5,bh=w*.35,g=ctx.createLinearGradient(0,-h,0,0);g.addColorStop(0,tf);g.addColorStop(1,bf);
-ctx.fillStyle=da;ctx.beginPath();ctx.roundRect(-bh*.72,-1.5,bh*1.44,3.5,2);ctx.fill();
-ctx.fillStyle=g;ctx.strokeStyle=sc;ctx.lineWidth=2.6;ctx.lineJoin='round';ctx.beginPath();ctx.moveTo(-th,-h);ctx.lineTo(th,-h);ctx.lineTo(bh,0);ctx.lineTo(-bh,0);ctx.closePath();ctx.fill();ctx.stroke();
-ctx.strokeStyle='rgba(255,255,255,.75)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-th+4,-h+2.5);ctx.lineTo(th-4,-h+2.5);ctx.stroke()
-}
-function drawPlateItem(p){
-ctx.save();ctx.translate(p.x,p.y);const w=p.width,h=p.height;
-if(p.kind==='bomb'){
-drawDetailedTrapezoidPlate(w,h,'#27272a','#09090b','#a3e635','#18181b');
-const bg=ctx.createRadialGradient(-3,-h-11,2,0,-h-7,14);bg.addColorStop(0,'#bef264');bg.addColorStop(1,'#4d7c0f');
-ctx.fillStyle=bg;ctx.beginPath();ctx.arc(0,-h-7,13.5,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#365314';ctx.lineWidth=1.8;ctx.stroke();
-ctx.strokeStyle='#f59e0b';ctx.lineWidth=2.4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(0,-h-20);ctx.lineTo(6,-h-26);ctx.stroke();
-ctx.fillStyle='#e11d48';ctx.beginPath();ctx.arc(7,-h-27,3.8,0,Math.PI*2);ctx.fill();
-ctx.font='900 12.5px sans-serif';const label='⚠️ 와사비 폭탄! 터치 금지',tw=ctx.measureText(label).width;
-ctx.fillStyle='#18181b';ctx.strokeStyle='#a3e635';ctx.lineWidth=2;ctx.beginPath();ctx.roundRect(-tw/2-9,6,tw+18,22,11);ctx.fill();ctx.stroke();
-ctx.fillStyle='#ecfccb';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(label,0,17);ctx.restore();return
-}
-if(p.kind==='kingcrab'){
-drawDetailedTrapezoidPlate(w,h,'#fffbeb','#fde68a','#d97706','#b45309');
-ctx.fillStyle='#fff';ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.4;ctx.beginPath();ctx.roundRect(-24,-h-7.5,48,8.5,4);ctx.fill();ctx.stroke();
-ctx.fillStyle='#f43f5e';ctx.strokeStyle='#be123c';ctx.lineWidth=1.6;ctx.beginPath();ctx.roundRect(-28,-h-15,56,9,4.5);ctx.fill();ctx.stroke();
-ctx.fillStyle='#ffe4e6';ctx.fillRect(-15,-h-14,6,7);ctx.fillRect(9,-h-14,6,7);ctx.restore();return
-}
-drawDetailedTrapezoidPlate(w,h,'#ffffff','#e8eef5',p.rimColor,p.rimDark);
-ctx.fillStyle='#fff';ctx.strokeStyle='#cbd5e1';ctx.lineWidth=1.4;ctx.beginPath();ctx.roundRect(-19,-h-7.5,38,8.5,4);ctx.fill();ctx.stroke();
-ctx.fillStyle='#e2e8f0';for(let rx=-13;rx<=13;rx+=6.5){ctx.beginPath();ctx.arc(rx,-h-3.5,1.15,0,Math.PI*2);ctx.fill()}
-if(p.sushiType==='salmon'){ctx.fillStyle='#fb7185';ctx.strokeStyle='#e11d48';ctx.lineWidth=1.6;ctx.beginPath();ctx.roundRect(-22,-h-14.5,44,8.5,4);ctx.fill();ctx.stroke();ctx.strokeStyle='#ffe4e6';ctx.lineWidth=1.6;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-12,-h-13.5);ctx.lineTo(-7,-h-7);ctx.moveTo(-2,-h-13.5);ctx.lineTo(3,-h-7);ctx.moveTo(8,-h-13.5);ctx.lineTo(13,-h-7);ctx.stroke()}
-else if(p.sushiType==='tuna'){ctx.fillStyle='#ef4444';ctx.strokeStyle='#991b1b';ctx.lineWidth=1.6;ctx.beginPath();ctx.roundRect(-22,-h-14.5,44,8.5,4);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(255,255,255,.28)';ctx.beginPath();ctx.roundRect(-17,-h-13,34,2,1);ctx.fill()}
-else if(p.sushiType==='egg'){ctx.fillStyle='#fbbf24';ctx.strokeStyle='#b45309';ctx.lineWidth=1.6;ctx.beginPath();ctx.roundRect(-20,-h-14.5,40,8.5,3.5);ctx.fill();ctx.stroke();ctx.fillStyle='#1e293b';ctx.fillRect(-4,-h-14.5,8,15.5)}
-else if(p.sushiType==='shrimp'){ctx.fillStyle='#fda4af';ctx.strokeStyle='#e11d48';ctx.lineWidth=1.6;ctx.beginPath();ctx.roundRect(-20,-h-14.5,38,8.5,4);ctx.fill();ctx.stroke();ctx.strokeStyle='#fff';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(-9,-h-14);ctx.lineTo(-9,-h-7);ctx.moveTo(2,-h-14);ctx.lineTo(2,-h-7);ctx.stroke();ctx.fillStyle='#e11d48';ctx.beginPath();ctx.moveTo(18,-h-14.5);ctx.lineTo(25,-h-18.5);ctx.lineTo(23,-h-8);ctx.closePath();ctx.fill()}
-else{ctx.fillStyle='#1e293b';ctx.fillRect(-18,-h-13.5,36,14);for(let i=-12;i<=12;i+=6){ctx.fillStyle='#f97316';ctx.beginPath();ctx.arc(i,-h-13.5,3.5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff7ed';ctx.beginPath();ctx.arc(i-1,-h-14.5,1.1,0,Math.PI*2);ctx.fill()}}
-ctx.restore()
-}
-function update(){
-if(state!=='PLAYING')return;
-if(feverTimer>0)feverTimer--;if(tonyaMoodTimer>0){tonyaMoodTimer--;if(tonyaMoodTimer===0)tonyaMood='normal'}
-cameraY+=(targetCameraY-cameraY)*.12;if(windTimer>0){windTimer--;if(windTimer===0)windForce=0}
-if(stack.length>0){let so=0;stack.forEach((p,i)=>{so+=(p.x-W/2)*(1+i*.09)});balanceRatio=Math.max(-1.2,Math.min(1.2,(so/stack.length)/34));const tt=balanceRatio*.25+windForce*.065;tiltVelocity+=(tt-tiltAngle)*.085;tiltVelocity*=.84;tiltAngle+=tiltVelocity;if(Math.abs(balanceRatio)>=1){triggerGameOver('스시 탑이 무게중심을 잃고 와르르 무너졌어요!');return}}
-if(currentItem){
-const it=currentItem;it.time++;
-if(!it.falling){
-const fl=stack.length,rh=fl>=4&&it.kind!=='bomb'?1+.38*Math.sin(it.time*.095):1;
-it.x+=it.vx*rh+windForce*1.25;const mg=it.width*.5+14;
-if(it.x<=mg){it.x=mg;it.vx=Math.abs(it.vx);if(it.kind==='bomb')it.bounces++}else if(it.x>=W-mg){it.x=W-mg;it.vx=-Math.abs(it.vx);if(it.kind==='bomb')it.bounces++}
-if(it.kind==='bomb'&&it.bounces>it.maxBounces){const dp=150*(feverTimer>0?2:1);score+=dp;addFloatingText(it.x,it.y+10,`💣 회피 성공! +${dp}`,'#15803d',16);playTone(660,'triangle',.1,.12,880);currentItem=null;updateHUD();spawnNextItem();return}
-}else{it.y+=it.vy;it.vy+=.58;it.x+=windForce*1.45;const sy=getTopSurfaceY();if(it.y>=sy){it.y=sy;handleLanding()}}
-}
-particles.forEach(pt=>{pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=.15;pt.life-=.03});particles=particles.filter(pt=>pt.life>0);
-floatingTexts.forEach(ft=>{ft.y+=ft.vy;ft.life-=.022});floatingTexts=floatingTexts.filter(ft=>ft.life>0);updateHUD()
-}
-function render(){
-ctx.clearRect(0,0,W,H);drawBackground();ctx.save();
-if(shakeTime>0){shakeTime--;ctx.translate((Math.random()-.5)*8,(Math.random()-.5)*8)}
-ctx.translate(0,cameraY);
-const bcy=getBaseCharacterY();ctx.fillStyle='#f59e0b';ctx.fillRect(0,bcy+46,W,10);ctx.fillStyle='#fde68a';for(let dx=14;dx<W;dx+=36)ctx.fillRect(dx,bcy+49,14,4);ctx.fillStyle='#854d27';ctx.fillRect(0,bcy+56,W,H+220);
-drawTonyang(W/2,bcy);
-ctx.save();const py=bcy-56;ctx.translate(W/2,py);ctx.rotate(tiltAngle);ctx.translate(-W/2,-py);stack.forEach(p=>drawPlateItem(p));ctx.restore();
-if(currentItem){if(currentItem.kind==='duck')drawDuckItem(currentItem.x,currentItem.y-24,currentItem.time);else drawPlateItem(currentItem)}
-particles.forEach(pt=>{ctx.globalAlpha=Math.max(0,pt.life);ctx.fillStyle=pt.color;ctx.beginPath();ctx.arc(pt.x,pt.y,pt.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;
-floatingTexts.forEach(ft=>{ctx.globalAlpha=Math.max(0,ft.life);ctx.font=`900 ${ft.size}px sans-serif`;ctx.textAlign='center';ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.strokeText(ft.text,ft.x,ft.y);ctx.fillStyle=ft.color;ctx.fillText(ft.text,ft.x,ft.y)});ctx.globalAlpha=1;ctx.restore()
-}
-function loop(){update();render();requestAnimationFrame(loop)}
-function onInteract(e){if(e.target.closest('button'))return;if(state==='PLAYING'){e.preventDefault();dropItem()}}
-wrap.addEventListener('pointerdown',onInteract);
-window.addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='ArrowDown')&&state==='PLAYING'){e.preventDefault();dropItem()}});
-soundBtn.addEventListener('click',e=>{e.stopPropagation();soundOn=!soundOn;soundBtn.textContent=soundOn?'🔊':'🔇'});
-document.getElementById('start-btn').addEventListener('click',startGame);
-document.getElementById('restart-btn').addEventListener('click',startGame);
-updateHUD();loop()
-})();
-</script>
+  <div id="game-wrapper">
+    <header class="pixel-box">
+      <div class="stat"><small>SCORE</small><b id="hud-score" style="color:#f44755">00000</b></div>
+      <div class="stat"><small>그릇</small><b id="hud-bowls">0</b></div>
+      <div class="stat"><small>BEST</small><b id="hud-best" style="color:#d49b17">00000</b></div>
+      <div id="hud-hearts" aria-label="남은 목숨"></div>
+      <button id="btn-sound" type="button" class="pixel-btn gold" title="효과음 켜기/끄기">🔊</button>
+    </header>
+
+    <main id="canvas-container">
+      <canvas id="gameCanvas"></canvas>
+
+      <div id="start-overlay" class="overlay">
+        <div class="pixel-box panel">
+          <div class="tag">PIXEL ARCADE</div>
+          <h1>또리의<br><span>몰래 라면먹기!</span></h1>
+          <canvas id="previewCanvas" width="192" height="80"></canvas>
+          <div class="info">
+            <p>🍜 <b>꾹 누르면</b> 후루룩! 오래 먹으면 점수 x3</p>
+            <p>👣 <b>뚜벅뚜벅</b> 소리가 나면 조심!</p>
+            <p>🦆 감시 오리가 볼 땐 <b style="color:#f44755">손 떼기!</b></p>
+            <p>⏱ 라면이 <b>불기 전에</b> 다 먹어요</p>
+          </div>
+          <button id="btn-start" type="button" class="pixel-btn red wide">▶ 게임 시작</button>
+        </div>
+      </div>
+
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="pixel-box panel">
+          <h2>잠깐 멈췄어요</h2>
+          <button id="btn-resume" type="button" class="pixel-btn green wide">▶ 계속하기</button>
+        </div>
+      </div>
+
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="pixel-box panel">
+          <div class="tag" style="background:#f44755;color:#fff;letter-spacing:0">GAME OVER</div>
+          <h2 id="over-title">야식 금지!!</h2>
+          <div class="result">
+            <div><span>최종 점수</span><b id="final-score" style="color:#f44755">0</b></div>
+            <div><span>몰래 먹은 라면</span><b id="final-bowls" style="color:#3b82f6">0 그릇</b></div>
+            <div style="border-top:2px dashed #9ca3af"><span>최고 기록</span><b id="final-best" style="color:#d49b17">0</b></div>
+          </div>
+          <button id="btn-restart" type="button" class="pixel-btn gold wide">↻ 다시 하기</button>
+          <div class="row">
+            <button id="btn-save-score" type="button" class="pixel-btn green">📷 점수 저장</button>
+            <a id="btn-share-x" class="pixel-btn dark" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">𝕏 공유</a>
+          </div>
+          <p id="save-status"></p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <button id="btn-eat" type="button" class="pixel-btn red">🍜 꾹 눌러서 후루룩!</button>
+    </footer>
+  </div>
+
+  <script>
+    class PixelSound {
+      constructor() {
+        this.ctx = null;
+        this.muted = false;
+      }
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+            if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (err) {}
+      }
+
+      toggleMute() {
+        this.muted = !this.muted;
+        return this.muted;
+      }
+
+      playTone(freq, type, duration, startTime = 0, vol = 0.14, slideFreq = null) {
+        if (this.muted) return;
+        this.init();
+        if (!this.ctx) return;
+
+        try {
+          const now = this.ctx.currentTime + startTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (slideFreq) osc.frequency.exponentialRampToValueAtTime(slideFreq, now + duration);
+          gain.gain.setValueAtTime(vol, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration);
+        } catch (err) {}
+      }
+
+      playCapStack(combo = 1, isPerfect = false) {
+        const pitchBoost = Math.min(combo * 22, 340);
+        if (isPerfect) {
+          this.playTone(587.33 + pitchBoost * 0.4, 'square', 0.08, 0, 0.15);
+          this.playTone(880.00 + pitchBoost * 0.4, 'triangle', 0.14, 0.06, 0.17);
+        } else {
+          this.playTone(320 + pitchBoost, 'square', 0.08, 0, 0.13, 520 + pitchBoost);
+          this.playTone(480 + pitchBoost, 'triangle', 0.11, 0.05, 0.15, 680 + pitchBoost);
+        }
+      }
+
+      playGoldCap() {
+        const notes = [659.25, 880.00, 1174.66];
+        notes.forEach((f, idx) => this.playTone(f, 'square', 0.09, idx * 0.055, 0.14));
+      }
+
+      playMilestone() {
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((f, idx) => this.playTone(f, 'triangle', 0.11, idx * 0.07, 0.16));
+      }
+
+      playMicBonus() {
+        const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+        notes.forEach((freq, idx) => this.playTone(freq, 'square', 0.09, idx * 0.065, 0.13));
+      }
+
+      playMiss() {
+        this.playTone(190, 'sawtooth', 0.18, 0, 0.15, 95);
+      }
+
+      playGameOver() {
+        const notes = [392.00, 349.23, 329.63, 261.63];
+        notes.forEach((freq, idx) => this.playTone(freq, 'square', 0.22, idx * 0.18, 0.15));
+      }
+    }
+
+    const sfx = new PixelSound();
+
+    const DUCK_PALETTE = {
+      '.': null,
+      'K': '#26293a',
+      'H': '#3f445c',
+      'D': '#32364a',
+      'L': '#4f5570',
+      'W': '#ffffff',
+      'S': '#e6e4ee',
+      'G': '#c9c5d6',
+      'C': '#4a2511',
+      'B': '#ffb833',
+      'O': '#9a3412',
+      'R': '#ef4444',
+      'M': '#991b1b',
+      'Y': '#fde047',
+      'E': '#3b1c0a'
+    };
+
+    const DUCK_BASE_GRID = [
+          "......KKKKKKKKKKKKKK......",
+      ".....KHHHHHHHHHHHHHHK.....",
+      "....KHHHHHHHHHHHHHHHHK....",
+      "...KHHHHHHHHHHHHHHHHHHK...",
+      "..KHHHHHHHHHHHHHHHHHHHHK..",
+      "..KHHHHHHHHHHHHHHHHHHHHK..",
+      "..KHHHHHHHHHHHHHHHHHHHHK..",
+      "..KHHHHHHHHHHHHHHHHHHHHK..",
+      "..KHHHHHHHHHHHHHHHHHHHHK..",
+      "..KHHHHHHHHHHHHHHHHHHHHK..",
+      "..KHHHHHHHHHHHHHHHHHHHHK..",
+      "..KHHHHHHHHHHHHHHHHHHHHK..",
+      "..KHHHHHHHHHHHHHHHHHHHHK..",
+      "..KHHHHHHHHHHHHHHHHHHHHK..",
+      "..KHHHHHHHHHHHHHHHHHHHHK..",
+      "...CWWWWWWWWWWWWWWWWWWC...",
+      "...CWWEEEEWWWWWWEEEEWWC...", // 14: 반타원 윗눈꺼풀
+      "...CWEWEEWEWWWWEWEEWEWC...", // 15: 반타원 눈동자 + 흰자위
+      "...CWEWEEWEWWWWEWEEWEWC...", // 16: 둥근 반타원 하단 곡선
+      "...CWWEEEEWWWWWWEEEEWWC...", // 17: 반타원 밑단
+      "...CWWWWWWWWBBWWWWWWCWC...", // 18: 부리 윗부분
+      "...CWWWWWWBBBBBBWWCWWWC...", // 19: 볼 점 1
+      "....CWWWBBBBBBBBBBWCWWC...", // 20: 부리 + 볼 점 2, 3
+      "....CWWWOOOOOOOOOOWWWWC...", // 21: 부리 가운데 가로선
+      ".....CWWBBBBBBBBBBWWWC....", // 22: 부리 아랫부분
+      "....CYYCMMMMMMMMMMCYYC....", // 23: 노란 견장 + 빨간 옷 깃
+      "..GGGYYCRRRRRRRRRRCYYGGG..", // 24: 연보라 테두리 날개 + 제복
+      ".GWWWWWSRRRRYYRRRRWWWWWWG.", // 25: 날개 + 첫째 단추
+      "GWWWWWWWRRRRRRRRRRWWWWWWWG", // 26: 날개
+      "GWWWWWWWRRRRYYRRRRWWWWWWWG", // 27: 날개 + 둘째 단추
+      ".GWWSSWSRRRRRRRRRRSWSSWWG.", // 28: 날개 아랫부분
+      "..GGGGG.MRRRYYRRRM.GGGGG..", // 29: 날개 하단 테두리 + 셋째 단추
+      "........MRRRRRRRRM........", // 30: 제복 밑단
+      ".........MMMMMMMM.........", // 31: 제복 어두운 붉은색 밑단
+      ".........OBBO.OBBO........", // 32: 다리
+      "........OBBBO.OBBBO.......", // 33: 발
+      ".........OOO...OOO........"  // 34: 발바닥 테두리
+    ];
+
+    const HAPPY_FACE_PATCH = {
+      16: "...CWWWEEWWWWWWWWEEWWWC...",
+      17: "...CWWEWWEEWWWWEEWWEWWC...",
+      18: "...CWWWWWWWEWWEWWWWWWEC...",
+      19: "...CWWWWWWWWWWWWWWWWWWC...",
+    };
+
+    function drawDuckCharacter(ctx, centerX, bottomY, pixelSize, isHappy = false, walkFrame = 0) {
+      const rows = DUCK_BASE_GRID.length;
+      const cols = DUCK_BASE_GRID[0].length;
+      const startX = Math.round(centerX - (cols * pixelSize) / 2);
+      const startY = Math.round(bottomY - rows * pixelSize);
+
+      for (let r = 0; r < rows; r++) {
+        let rowStr = DUCK_BASE_GRID[r];
+        if (isHappy && HAPPY_FACE_PATCH[r]) rowStr = HAPPY_FACE_PATCH[r];
+
+        for (let c = 0; c < cols; c++) {
+          const ch = rowStr[c];
+          const color = DUCK_PALETTE[ch];
+          if (!color) continue;
+
+          let drawY = startY + r * pixelSize;
+          if (r >= 34 && walkFrame !== 0) {
+            const isLeftFoot = c < cols / 2;
+            if ((walkFrame === 1 && isLeftFoot) || (walkFrame === 2 && !isLeftFoot)) {
+              drawY -= pixelSize;
+            }
+          }
+
+          ctx.fillStyle = color;
+          ctx.fillRect(startX + c * pixelSize, drawY, pixelSize, pixelSize);
+        }
+      }
+    }
+
+    const $ = id => document.getElementById(id);
+    const canvas = $('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const container = $('canvas-container');
+    const W = 180, H = 230;               // 그림 기준 크기
+    const BEST_KEY = 'duck_ramen_best';
+
+    /* ===== 감시 오리 ===== */
+    const WATCH_PAL = { K: '#26293a', Y: '#ffd84a', D: '#e0a91b', W: '#ffffff', O: '#fb8c24', R: '#c2571a', G: '#3b4252', P: '#ff9aa2', N: '#4361ee', S: '#2b3fa8' };
+    const WATCH_GRID = [
+      ".........NN.........",
+      ".......NNNNNN.......",
+      "......NNNNNNNN......",
+      ".....SSSSSSSSSS.....",
+      "....KYYYYYYYYYYK....",
+      "...KYYYYYYYYYYYYK...",
+      "..KYGGGGYYYYGGGGYK..",
+      "..KYGWWGGGGGGWWGYK..",
+      "..KYGWKGYYYYGKWGYK..",
+      "..KYGGGGYYYYGGGGYK..",
+      "..KYPPYOOOOOOYPPYK..",
+      "..KYYYORRRRRROYYYK..",
+      "...KYYYOOOOOOYYYK...",
+      "....KYYYYYYYYYYK....",
+      "...KDYYYYYYYYYYDK...",
+      "..KDDYYYYYYYYYYDDK..",
+      "..KDDYYYYYYYYYYDDK..",
+      "...KDYYYYYYYYYYDK...",
+      "....KKYYYYYYYYKK....",
+      "......OOK..KOO......",
+      ".....OOOK..KOOO....."
+    ];
+    function drawWatcher(c, cx, bottom, p) {
+      const x0 = cx - 10 * p, y0 = bottom - WATCH_GRID.length * p;
+      WATCH_GRID.forEach((row, r) => {
+        for (let i = 0; i < row.length; i++) {
+          if (row[i] === '.') continue;
+          c.fillStyle = WATCH_PAL[row[i]];
+          c.fillRect(x0 + i * p, y0 + r * p, p, p);
+        }
+      });
+    }
+
+    // 먹을 때 >.< 표정 (눈 부분만 교체)
+    const eye = inner => '...C' + inner + 'C...';
+    const YUM_PATCH = {
+      14: eye('WWWWWWWWWWWWWWWWWW'),
+      15: eye('WEEWWWWWWWWWWWWEEW'),
+      16: eye('WWWEEWWWWWWWWEEWWW'),
+      17: eye('WEEWWWWWWWWWWWWEEW')
+    };
+    function drawDdory(c, cx, bottom, p, yum) {
+      drawDuckCharacter(c, cx, bottom, p, false, 0);
+      if (!yum) return;
+      const x0 = Math.round(cx - 13 * p), y0 = Math.round(bottom - DUCK_BASE_GRID.length * p);
+      Object.entries(YUM_PATCH).forEach(([r, row]) => {
+        for (let i = 0; i < row.length; i++) {
+          if (!DUCK_PALETTE[row[i]]) continue;
+          c.fillStyle = DUCK_PALETTE[row[i]];
+          c.fillRect(x0 + i * p, y0 + r * p, p, p);
+        }
+      });
+    }
+
+    let state = 'START';
+    let score = 0, bowls = 0, lives = 3;
+    let noodle = 100, boil = 22, boilMax = 22, topping = null, toppingDone = false;
+    let watch = 'AWAY', watchTime = 2, watchElapsed = 0;
+    let holding = false, needRelease = false, eating = false, streak = 0, scoreFrac = 0;
+    let slurpTimer = 0, stepTimer = 0, clock = 0, lastTime = 0, shake = 0, caughtTimer = 0;
+    let texts = [], view = { w: 0, h: 0, s: 1, x: 0, y: 0 };
+    let best = 0;
+    try { best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) {}
+
+    function resize() {
+      const dpr = window.devicePixelRatio || 1;
+      view.w = container.clientWidth; view.h = container.clientHeight;
+      canvas.width = Math.round(view.w * dpr);
+      canvas.height = Math.round(view.h * dpr);
+      view.dpr = dpr;
+      view.s = Math.min(view.w / W, (view.h - 50) / H);
+      view.x = (view.w - W * view.s) / 2;
+      view.y = 50 + (view.h - 50 - H * view.s) * 0.6;
+    }
+
+    function updateHUD() {
+      if (score > best) {
+        best = score;
+        try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {}
+      }
+      $('hud-score').textContent = String(score).padStart(5, '0');
+      $('hud-bowls').textContent = bowls;
+      $('hud-best').textContent = String(best).padStart(5, '0');
+      $('hud-hearts').innerHTML = [0, 1, 2].map(i => `<span style="color:${i < lives ? '#f44755' : '#cbd5e1'}">♥</span>`).join('');
+    }
+
+    function say(text, x, y, color = '#ffffff', size = 10, life = 1) {
+      texts.push({ text, x, y, color, size, life });
+    }
+
+    function newBowl() {
+      noodle = 100;
+      boilMax = Math.max(16, 22 - bowls * 0.6);
+      boil = boilMax;
+      toppingDone = false;
+      topping = Math.random() < 0.5 ? 'egg' : 'kimchi';
+    }
+
+    function setAway() {
+      watch = 'AWAY';
+      watchElapsed = 0;
+      watchTime = Math.max(0.7, 1.4 - bowls * 0.07) + Math.random() * Math.max(1.2, 2.4 - bowls * 0.1);
+    }
+
+    function startGame() {
+      sfx.init();
+      score = 0; bowls = 0; lives = 3; streak = 0; scoreFrac = 0; texts = [];
+      holding = false; needRelease = false; eating = false; caughtTimer = 0; shake = 0;
+      newBowl();
+      setAway();
+      watchTime = 2.5;
+      updateHUD();
+      ['start-overlay', 'pause-overlay', 'gameover-overlay'].forEach(id => $(id).classList.add('hidden'));
+      if (document.activeElement) document.activeElement.blur();
+      state = 'PLAYING';
+    }
+
+    function loseLife(reason) {
+      lives -= 1;
+      streak = 0;
+      eating = false;
+      needRelease = holding;
+      updateHUD();
+      if (lives <= 0) gameOver(reason);
+    }
+
+    function caught() {
+      watch = 'CAUGHT';
+      caughtTimer = 1.5;
+      shake = 0.4;
+      sfx.playTone(700, 'sawtooth', 0.18, 0, 0.18, 250);
+      sfx.playTone(600, 'sawtooth', 0.25, 0.2, 0.18, 180);
+      texts = [];
+      say('꽥!! 딱 걸렸어!', W / 2, 34, '#ff5765', 14, 1.4);
+      loseLife('야식 금지!!');
+    }
+
+    function gameOver(title) {
+      state = 'OVER';
+      holding = false;
+      sfx.playGameOver();
+      $('over-title').textContent = title;
+      $('final-score').textContent = score.toLocaleString() + ' PTS';
+      $('final-bowls').textContent = bowls + ' 그릇';
+      $('final-best').textContent = best.toLocaleString() + ' PTS';
+      const url = location.origin + location.pathname;
+      $('btn-share-x').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(`🍜 또리의 몰래 라면먹기 🦆\n라면 ${bowls}그릇 몰래 먹고 ${score.toLocaleString()}점 달성!\n\n${url}`);
+      $('save-status').textContent = '';
+      setTimeout(() => { if (state === 'OVER') $('gameover-overlay').classList.remove('hidden'); }, 1100);
+    }
+
+    function updateWatcher(dt) {
+      watchElapsed += dt;
+      if (watch === 'AWAY') {
+        if (watchElapsed >= watchTime) {
+          watch = 'WARN';
+          watchElapsed = 0;
+          watchTime = Math.max(0.45, 0.95 - bowls * 0.05) + Math.random() * 0.25;
+          stepTimer = 0;
+          say('뚜벅뚜벅…', 140, 45, '#ffca3a', 11, watchTime);
+        }
+      } else if (watch === 'WARN') {
+        stepTimer -= dt;
+        if (stepTimer <= 0) { sfx.playTone(110, 'triangle', 0.07, 0, 0.25, 60); stepTimer = 0.22; }
+        if (watchElapsed >= watchTime) {
+          const fake = bowls >= 1 && Math.random() < 0.25;
+          if (fake) {
+            say('…그냥 갔나?', 140, 45, '#cbd5e1', 10, 0.9);
+            setAway();
+          } else {
+            watch = 'LOOK';
+            watchElapsed = 0;
+            watchTime = 0.9 + Math.random() * 1.0;
+            sfx.playTone(420, 'square', 0.1, 0, 0.16, 300);
+            sfx.playTone(380, 'square', 0.12, 0.11, 0.16, 240);
+            texts = [];
+            say('꽥?', 140, 45, '#ffffff', 14, 0.8);
+          }
+        }
+      } else if (watch === 'LOOK') {
+        // 문이 열린 직후 0.18초는 손을 뗄 여유
+        if (holding && watchElapsed > 0.18) caught();
+        else if (watchElapsed >= watchTime) setAway();
+      }
+    }
+
+    function update(dt) {
+      if (state === 'PAUSED') return;
+      clock += dt;
+      shake = Math.max(0, shake - dt);
+      texts.forEach(t => { t.life -= dt; t.y -= 6 * dt; });
+      texts = texts.filter(t => t.life > 0);
+      if (state !== 'PLAYING') return;
+
+      if (watch === 'CAUGHT') {
+        eating = false;
+        caughtTimer -= dt;
+        if (caughtTimer <= 0) setAway();
+        return;               // 혼나는 동안에는 라면도 멈춤
+      }
+
+      updateWatcher(dt);
+      if (state !== 'PLAYING' || watch === 'CAUGHT') return;
+
+      eating = holding && !needRelease && watch !== 'LOOK';
+      if (eating) {
+        streak += dt;
+        const mult = streak > 2.5 ? 3 : streak > 1.2 ? 2 : 1;
+        noodle -= 14 * dt;
+        scoreFrac += 60 * mult * dt;
+        const whole = Math.floor(scoreFrac);
+        score += whole; scoreFrac -= whole;
+        slurpTimer -= dt;
+        if (slurpTimer <= 0) {
+          sfx.playTone(260 + Math.random() * 80, 'sawtooth', 0.08, 0, 0.07, 620);
+          texts = texts.filter(t => !t.slurp);
+          say(mult > 1 ? `후루룩! x${mult}` : '후루룩', 60, 82, mult === 3 ? '#ff5765' : mult === 2 ? '#ffca3a' : '#ffffff', 9 + mult, 0.6);
+          texts[texts.length - 1].slurp = true;
+          slurpTimer = 0.32;
+        }
+        if (!toppingDone && noodle <= 50) {
+          toppingDone = true;
+          score += 300;
+          sfx.playGoldCap();
+          say(topping === 'egg' ? '계란 냠! +300' : '김치 냠! +300', 60, 58, '#34d399', 12, 1.2);
+        }
+        updateHUD();
+      } else {
+        streak = 0;
+        slurpTimer = 0;
+      }
+
+      if (noodle <= 0) {
+        const bonus = 500 + Math.ceil(boil) * 20;
+        score += bonus;
+        bowls += 1;
+        sfx.playMicBonus();
+        say(`${bowls}그릇 클리어! +${bonus}`, W / 2, 56, '#ffca3a', 14, 1.6);
+        newBowl();
+        needRelease = holding;
+        updateHUD();
+        return;
+      }
+
+      boil -= dt;
+      if (boil <= 0) {
+        say('라면이 불었어! ♥-1', W / 2, 56, '#ff5765', 13, 1.6);
+        sfx.playMiss();
+        loseLife('라면이 퉁퉁 불었어요!');
+        if (state === 'PLAYING') newBowl();
+      }
+    }
+
+    function box(x, y, w, h, color) { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); }
+
+    function drawDoor() {
+      const x = 112, y = 56, w = 60, h = 118;
+      box(x - 5, y - 5, w + 10, h + 5, '#23222b');
+      box(x - 3, y - 3, w + 6, h + 3, '#a47148');
+      const open = watch === 'LOOK' || watch === 'CAUGHT';
+      if (open) {
+        box(x, y, w, h, '#ffe9a8');
+        const hop = watch === 'CAUGHT' ? Math.round(Math.abs(Math.sin(clock * 18)) * 4) : 0;
+        drawWatcher(ctx, x + 30, 160 - hop, 3);
+        box(x + w - 8, y, 8, h, '#6f4518');
+        if (watch === 'CAUGHT') { box(x + 28, y + 4, 5, 14, '#f44755'); box(x + 28, y + 21, 5, 5, '#f44755'); }
+      } else {
+        const gap = watch === 'WARN' ? 6 : 0;
+        const jitter = watch === 'WARN' ? Math.round(Math.sin(clock * 40)) : 0;
+        box(x, y, w, h, '#ffe9a8');
+        box(x + gap + jitter, y, w - gap, h, '#8a5a2b');
+        for (const py of [y + 10, y + 64]) {
+          box(x + gap + 10 + jitter, py, w - gap - 20, 42, '#6f4518');
+          box(x + gap + 13 + jitter, py + 3, w - gap - 26, 36, '#9c6a36');
+        }
+        box(x + gap + 5 + jitter, y + 56, 5, 5, '#ffca3a');
+      }
+    }
+
+    function drawBowl() {
+      const cx = 60;
+      // 면과 국물
+      box(cx - 30, 163, 60, 7, '#23222b');
+      box(cx - 28, 165, 56, 5, '#e85d26');
+      const height = Math.ceil(noodle / 100 * 5);
+      for (let i = 0; i < height; i++) {
+        const w = 48 - i * 7;
+        for (let x = 0; x < w; x += 4) box(cx - w / 2 + x, 165 - i * 2 + ((x / 4 + i) % 2), 4, 2, (x / 4 + i) % 3 ? '#ffe066' : '#f4b41a');
+      }
+      if (!toppingDone) {
+        if (topping === 'egg') { box(cx + 8, 157, 16, 9, '#ffffff'); box(cx + 12, 159, 8, 5, '#ffb703'); }
+        else { box(cx + 9, 158, 14, 8, '#d62828'); box(cx + 12, 156, 6, 3, '#f77f00'); box(cx + 14, 161, 4, 3, '#a7c957'); }
+      }
+      // 그릇
+      [[-34, 68], [-33, 66], [-31, 62], [-28, 56], [-23, 46]].forEach(([dx, w], i) => {
+        box(cx + dx - 1, 169 + i * 4, w + 2, 4, '#23222b');
+        box(cx + dx + 1, 169 + i * 4, w - 2, 4, i === 1 ? '#ffffff' : '#e63946');
+      });
+      box(cx - 14, 189, 28, 3, '#23222b');
+      if (!eating) {
+        for (let k = -1; k <= 1; k++) {
+          const rise = (clock * 14 + (k + 1) * 7) % 20;
+          box(cx - 22 + k * 5 + Math.round(Math.sin(clock * 3 + k) * 2), 156 - rise, 2, 4, 'rgba(255,255,255,0.5)');
+        }
+      }
+    }
+
+    function render() {
+      ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+      box(0, 0, view.w, view.h, '#2b2d52');
+      const floorY = view.y + 174 * view.s;
+      box(0, floorY, view.w, view.h - floorY, '#4a3426');
+
+      ctx.save();
+      const sx = shake > 0 ? Math.sin(clock * 70) * 5 : 0;
+      ctx.translate(view.x + sx, view.y);
+      ctx.scale(view.s, view.s);
+
+      // 창문과 달
+      box(14, 22, 52, 40, '#23222b'); box(17, 25, 46, 34, '#101433');
+      box(44, 30, 10, 10, '#ffe58a'); box(48, 28, 9, 9, '#101433');
+      box(23, 33, 2, 2, '#fff'); box(33, 48, 2, 2, '#fff'); box(54, 50, 2, 2, '#fff');
+      box(39, 25, 2, 34, '#23222b'); box(17, 41, 46, 2, '#23222b');
+
+      drawDoor();
+
+      const bob = eating ? Math.round(Math.sin(clock * 22)) * 2 : 0;
+      drawDdory(ctx, 60, 190 + bob, 3, eating);
+
+      // 상
+      box(2, 188, 122, 8, '#23222b'); box(4, 190, 118, 5, '#c98b4b');
+      box(12, 196, 8, 22, '#8a5a2b'); box(106, 196, 8, 22, '#8a5a2b');
+      ctx.save(); ctx.translate(0, -1); drawBowl(); ctx.restore();
+
+      if (eating) {
+        // 부리로 빨려 올라가는 면발
+        for (let k = 0; k < 3; k++) {
+          for (let y = 148; y < 165; y += 2) box(52 + k * 7 + Math.round(Math.sin(y / 3 + clock * 25 + k)), y + bob, 2, 2, '#ffe066');
+        }
+        box(86, 152, 3, 22, '#23222b'); box(91, 150, 3, 22, '#23222b');
+      }
+
+      ctx.textAlign = 'center';
+      const write = (text, x, y, color, size) => {
+        ctx.font = `bold ${size}px "DungGeunMo", "Press Start 2P", monospace`;
+        ctx.fillStyle = '#23222b'; ctx.fillText(text, x + 1, y + 1);
+        ctx.fillStyle = color; ctx.fillText(text, x, y);
+      };
+      if (state === 'PLAYING' && !eating && watch === 'LOOK') write('난 안 먹었어 ♪', 60, 76, '#ffffff', 10);
+      if (state === 'PLAYING' && needRelease && holding && watch !== 'CAUGHT') write('손을 뗐다가 다시!', 60, 214, '#ffffff', 10);
+      texts.forEach(t => {
+        ctx.font = `bold ${t.size}px "DungGeunMo", monospace`;
+        const half = ctx.measureText(t.text).width / 2 + 3;
+        write(t.text, Math.max(half, Math.min(W - half, t.x)), t.y, t.color, t.size);
+      });
+      ctx.restore();
+
+      // 남은 라면 / 불기 전까지 남은 시간
+      const bar = (y, label, ratio, color) => {
+        ctx.textAlign = 'left';
+        ctx.font = 'bold 13px "DungGeunMo", monospace';
+        ctx.fillStyle = '#ffffff'; ctx.fillText(label, 12, y + 11);
+        const x = 82, w = view.w - x - 12;
+        box(x, y, w, 13, '#23222b'); box(x + 3, y + 3, (w - 6) * Math.max(0, ratio), 7, color);
+      };
+      bar(10, '🍜 라면', noodle / 100, '#ffca3a');
+      bar(30, '⏱ 불기까지', boil / boilMax, boil < 6 ? '#f44755' : '#34d399');
+    }
+
+    function loop(ts) {
+      if (!lastTime) lastTime = ts;
+      const dt = Math.min((ts - lastTime) / 1000, 0.05);
+      lastTime = ts;
+      update(dt);
+      render();
+      requestAnimationFrame(loop);
+    }
+
+    /* ===== 조작: 누르고 있는 동안만 먹기 ===== */
+    const pressed = new Set();
+    function press(id) { if (state !== 'PLAYING') return; sfx.init(); pressed.add(id); sync(); }
+    function release(id) { pressed.delete(id); sync(); }
+    function releaseAll() { pressed.clear(); sync(); }
+    function sync() {
+      holding = pressed.size > 0;
+      if (!holding) { needRelease = false; eating = false; }
+      $('btn-eat').classList.toggle('pressed', holding);
+    }
+    [canvas, $('btn-eat')].forEach(el => {
+      el.addEventListener('pointerdown', e => { e.preventDefault(); press(e.pointerId); });
+      el.addEventListener('contextmenu', e => e.preventDefault());
+      el.addEventListener('touchstart', e => e.preventDefault(), { passive: false });
+    });
+    window.addEventListener('pointerup', e => release(e.pointerId));
+    window.addEventListener('pointercancel', e => release(e.pointerId));
+    window.addEventListener('blur', releaseAll);
+
+    function pauseGame() {
+      if (state !== 'PLAYING') return;
+      releaseAll();
+      state = 'PAUSED';
+      $('pause-overlay').classList.remove('hidden');
+    }
+    function resumeGame() {
+      if (state !== 'PAUSED') return;
+      sfx.init();
+      $('pause-overlay').classList.add('hidden');
+      if (document.activeElement) document.activeElement.blur();
+      state = 'PLAYING';
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key !== ' ' && e.key !== 'Enter') return;
+      e.preventDefault();
+      if (e.repeat) return;
+      if (state === 'PLAYING') press('key');
+      else if (state === 'PAUSED') resumeGame();
+      else if (state === 'START' || !$('gameover-overlay').classList.contains('hidden')) startGame();
+    });
+    window.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') release('key'); });
+
+    $('btn-start').addEventListener('click', startGame);
+    $('btn-restart').addEventListener('click', startGame);
+    $('btn-resume').addEventListener('click', resumeGame);
+    $('btn-sound').addEventListener('click', e => {
+      e.currentTarget.textContent = sfx.toggleMute() ? '🔇' : '🔊';
+      e.currentTarget.blur();
+    });
+    document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+    window.addEventListener('resize', resize);
+
+    $('btn-save-score').addEventListener('click', () => {
+      const card = document.createElement('canvas');
+      card.width = 600; card.height = 340;
+      const c = card.getContext('2d');
+      c.fillStyle = '#181824'; c.fillRect(0, 0, 600, 340);
+      c.fillStyle = '#fffdf7'; c.fillRect(24, 24, 552, 292);
+      c.strokeStyle = '#23222b'; c.lineWidth = 6; c.strokeRect(24, 24, 552, 292);
+      const line = (text, y, color, size) => { c.fillStyle = color; c.font = `bold ${size}px "DungGeunMo", monospace`; c.fillText(text, 52, y); };
+      line('또리의 몰래 라면먹기!', 78, '#f44755', 28);
+      line(`최종 점수 : ${score.toLocaleString()} PTS`, 130, '#23222b', 24);
+      line(`몰래 먹은 라면 : ${bowls} 그릇`, 172, '#3b82f6', 24);
+      line(`최고 기록 : ${best.toLocaleString()} PTS`, 214, '#d49b17', 24);
+      line('Made by @dorydory_kk', 262, '#6b7280', 15);
+      line(location.origin + location.pathname, 290, '#6b7280', 13);
+      drawDdory(c, 435, 240, 4, true);
+      drawWatcher(c, 525, 240, 4);
+
+      card.toBlob(async blob => {
+        if (!blob) return;
+        const file = new File([blob], 'ddory_ramen_score.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: '또리의 몰래 라면먹기!' });
+            $('save-status').textContent = '공유 창에서 [이미지 저장]을 눌러주세요!';
+            return;
+          } catch (err) {}
+        }
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'ddory_ramen_score.png';
+        a.click();
+        $('save-status').textContent = '다운로드를 누른 뒤 사진에 저장하세요!';
+      }, 'image/png');
+    });
+
+    (function preview() {
+      const c = $('previewCanvas').getContext('2d');
+      drawDdory(c, 56, 76, 2, true);
+      drawWatcher(c, 142, 74, 3);
+    })();
+
+    newBowl();
+    updateHUD();
+    resize();
+    requestAnimationFrame(loop);
+  </script>
 </body>
 </html>

@@ -803,7 +803,7 @@
         const hop = watch === 'CAUGHT' ? Math.round(Math.abs(Math.sin(clock * 18)) * 4) : 0;
         /* 도트 크기 3으로 설정 (너비 81px 중 핵심 전신 75px가 문틀에 맞춰 큼직하게 들어옴) */
         const peekX = Math.round(x + 54 - 20 * peekProgress);
-        drawWatcher(ctx, peekX, 173 - hop, 3);
+        drawWatcher(ctx, peekX, 173 - hop, 2);
       }
 
       const doorX = x + doorSlide;

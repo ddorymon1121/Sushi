@@ -158,27 +158,22 @@
 <body>
 
   <div id="game-wrapper">
-    <!-- 4, 5, 6. 상단 HUD: 불기까지 남은 초(TIME) + 먹은 그릇 수(BOWLS) + 최고 기록 + 목숨 1개 -->
-    <header class="pixel-box px-3 py-2 flex items-center justify-between gap-2 shrink-0">
-      <div class="flex flex-col min-w-[74px]">
-        <span class="text-[11px] text-gray-500 leading-tight">불기까지</span>
-        <span id="hud-time" class="text-lg sm:text-xl font-bold text-[#34d399] tracking-wider">20.0s</span>
-      </div>
-
-      <div class="flex flex-col items-center">
+    <!-- 상단 HUD: 클리어한 그릇 수(BOWLS) + 최고 기록(BEST) + 목숨 1개 -->
+    <header class="pixel-box px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex flex-col">
         <span class="text-[11px] text-gray-500 leading-tight">BOWLS</span>
         <div class="flex items-center gap-1.5">
           <span class="inline-block w-3.5 h-3.5 bg-[#f44755] border-2 border-[#23222b]"></span>
-          <span id="hud-bowls" class="text-xl sm:text-2xl font-bold text-[#23222b]">0 그릇</span>
+          <span id="hud-bowls" class="text-xl sm:text-2xl font-bold text-[#f44755]">0 그릇</span>
         </div>
       </div>
 
-      <div class="flex flex-col items-end">
+      <div class="flex flex-col items-center">
         <span class="text-[11px] text-gray-500 leading-tight">BEST</span>
-        <span id="hud-best" class="text-sm sm:text-base font-bold text-[#d49b17]">0 그릇</span>
+        <span id="hud-best" class="text-base sm:text-lg font-bold text-[#d49b17]">0 그릇</span>
       </div>
 
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2.5">
         <div id="hud-hearts" class="flex items-center gap-1" aria-label="남은 목숨"></div>
         <button id="btn-sound" type="button" class="pixel-btn pixel-btn-gold w-9 h-9 text-sm" title="소리">
           🔊
@@ -204,10 +199,10 @@
           </div>
 
           <div class="text-xs sm:text-sm text-gray-700 space-y-1.5 bg-[#f4f1ea] border-2 border-[#23222b] p-3 w-full text-left">
-            <p>🍜 <b>꾹 누르기</b> : 제한시간 내 후루룩!</p>
+            <p>🍜 <b>꾹 누르기</b> : 15초 안에 후루룩!</p>
             <p>👣 <b>돌벅돌벅</b> &amp; 문틈 아래 <b>그림자</b> 주시!</p>
             <p>👀 문이 열리면 즉시 <span class="text-[#f44755] font-bold">손 떼기!</span> (목숨 1개)</p>
-            <p>🔥 <b>5그릇 이상</b>부터 난이도 급상승!</p>
+            <p>🔥 그릇이 늘수록 <b>페인트·기습</b> 등장!</p>
           </div>
 
           <button id="btn-start" type="button" class="pixel-btn pixel-btn-red w-full py-3.5 text-lg sm:text-xl font-bold animate-pixel-bounce">
@@ -267,6 +262,7 @@
       </button>
     </footer>
   </div>
+
     <script>
     class PixelSound {
       constructor() {
@@ -515,8 +511,8 @@
 
     let state = 'START';
     let bowls = 0, lives = 1;
-    let noodle = 100, boil = 20, boilMax = 20;
-    let watch = 'AWAY', watchTime = 2, watchElapsed = 0, doubleCheckQueued = false;
+    let noodle = 100, boil = 15, boilMax = 15;
+    let watch = 'AWAY', watchTime = 2, watchElapsed = 0;
     let silentApproach = false, shadowProgress = 0;
     let holding = false, needRelease = false, eating = false, streak = 0;
     let slurpTimer = 0, stepTimer = 0, stepCount = 0, clock = 0, lastTime = 0, shake = 0, caughtTimer = 0;
@@ -524,7 +520,6 @@
     let texts = [], view = { w: 0, h: 0, s: 1, x: 0, y: 0, dpr: 1 };
     let best = 0;
 
-    /* 9. 문 열고 나서 랜덤 대사 3종 */
     const LOOK_QUOTES = ['nice.. ', '흠..', '자?'];
     const randomLookQuote = () => LOOK_QUOTES[Math.floor(Math.random() * LOOK_QUOTES.length)];
 
@@ -537,12 +532,11 @@
       canvas.width = Math.round(view.w * dpr);
       canvas.height = Math.round(view.h * dpr);
       view.dpr = dpr;
-      view.s = Math.max(1, Math.floor(Math.min(view.w / W, (view.h - 46) / H)));
+      view.s = Math.max(1, Math.floor(Math.min(view.w / W, (view.h - 58) / H)));
       view.x = Math.round((view.w - W * view.s) / 2);
-      view.y = Math.round(46 + (view.h - 46 - H * view.s) * 0.6);
+      view.y = Math.round(58 + (view.h - 58 - H * view.s) * 0.65);
     }
 
-    /* 6. 목숨은 1개 */
     function updateHeartsUI() {
       const el = $('hud-hearts');
       el.innerHTML = '';
@@ -555,17 +549,11 @@
       el.appendChild(heart);
     }
 
-    /* 4, 5. HUD 업데이트: 불기까지 남은 초(TIME) + 먹은 그릇 수(BOWLS) */
     function updateHUD() {
       if (bowls > best) {
         best = bowls;
         try { localStorage.setItem(BEST_KEY, String(best)); } catch (e) {}
       }
-      const timeEl = $('hud-time');
-      const sec = Math.max(0, boil);
-      timeEl.textContent = sec.toFixed(1) + 's';
-      timeEl.style.color = sec <= 5 ? '#f44755' : (sec <= 9 ? '#f59e0b' : '#059669');
-
       $('hud-bowls').textContent = bowls + ' 그릇';
       $('hud-best').textContent = best + ' 그릇';
     }
@@ -574,15 +562,10 @@
       texts.push({ text, x, y, color, size, life });
     }
 
-    /* 5, 7. 그릇 초기화 (한 그릇 성공할 때마다 초 제한 리셋, 5그릇 이상부터 난이도 상승) */
+    /* 1. 불기까지 15초로 설정 (한 그릇 성공할 때마다 15초로 리셋) */
     function newBowl() {
       noodle = 100;
-      const isHard = bowls >= 5;
-      if (isHard) {
-        boilMax = Math.max(10.5, 15.0 - (bowls - 5) * 0.5);
-      } else {
-        boilMax = Math.max(16.0, 20.0 - bowls * 0.7);
-      }
+      boilMax = 15.0;
       boil = boilMax;
       updateHUD();
     }
@@ -592,19 +575,19 @@
       silentApproach = false;
       shadowProgress = 0;
       watchElapsed = 0;
-      const isHard = bowls >= 5;
-      const minWait = isHard ? 0.45 : 0.75;
-      const randSpan = isHard ? 1.25 : 2.1;
+      /* 단계가 올라갈수록 대기 시간이 점차적으로 짧아짐 */
+      const level = Math.min(bowls, 10);
+      const minWait = Math.max(0.45, 0.90 - level * 0.045);
+      const randSpan = Math.max(0.95, 2.0 - level * 0.10);
       watchTime = customTime !== null ? customTime : (minWait + Math.random() * randSpan);
     }
 
-    /* 9. 문 열고 나서 'nice.. ', '흠..', '자?' 랜덤 대사 */
     function openLook(duration = null) {
       watch = 'LOOK';
       silentApproach = false;
       watchElapsed = 0;
-      const isHard = bowls >= 5;
-      watchTime = duration !== null ? duration : ((isHard ? 0.85 : 0.95) + Math.random() * (isHard ? 1.15 : 0.95));
+      const level = Math.min(bowls, 10);
+      watchTime = duration !== null ? duration : (0.95 + Math.random() * (0.85 + level * 0.04));
       sfx.playDoorCreak();
       texts = [];
       say(randomLookQuote(), 138, 42, '#ffffff', 12, 1.05);
@@ -614,9 +597,9 @@
       sfx.init();
       bowls = 0; lives = 1; streak = 0; texts = [];
       holding = false; needRelease = false; eating = false; caughtTimer = 0; shake = 0;
-      peekProgress = 0; shadowProgress = 0; doubleCheckQueued = false; silentApproach = false; stepCount = 0;
+      peekProgress = 0; shadowProgress = 0; silentApproach = false; stepCount = 0;
       newBowl();
-      setAway(2.2);
+      setAway(2.0);
       updateHUD();
       updateHeartsUI();
       ['start-overlay', 'pause-overlay', 'gameover-overlay'].forEach(id => $(id).classList.add('hidden'));
@@ -636,7 +619,6 @@
     function caught() {
       watch = 'CAUGHT';
       silentApproach = false;
-      doubleCheckQueued = false;
       caughtTimer = 1.4;
       shake = 0.45;
       sfx.playTone(700, 'sawtooth', 0.18, 0, 0.18, 250);
@@ -658,20 +640,16 @@
       $('save-status').textContent = '';
       setTimeout(() => { if (state === 'OVER') $('gameover-overlay').classList.remove('hidden'); }, 1050);
     }
+
           function updateWatcher(dt) {
       watchElapsed += dt;
-      const isHard = bowls >= 5;
+      const level = Math.min(bowls, 10);
 
       if (watch === 'AWAY') {
         if (watchElapsed >= watchTime) {
-          if (doubleCheckQueued) {
-            doubleCheckQueued = false;
-            openLook(0.85 + Math.random() * 0.55);
-            return;
-          }
-
-          /* 1. 3그릇 이상부터 간헐적으로 발소리 없이 문틈 아래 그림자로만 등장 */
-          const shadowChance = bowls >= 3 ? (isHard ? 0.38 : 0.24) : 0;
+          /* 2. 1그릇(bowls === 0)은 기본 돌벅돌벅만 등장 */
+          /* 3. 단계가 올라갈수록 소리 없이 그림자 방문 확률 점차 상승 (2그릇째부터 해금) */
+          const shadowChance = bowls === 0 ? 0 : Math.min(0.45, 0.12 + (bowls - 1) * 0.06);
           silentApproach = Math.random() < shadowChance;
 
           watch = 'WARN';
@@ -680,12 +658,12 @@
           stepCount = 0;
 
           if (silentApproach) {
-            /* 그림자 기습: 소리도 '돌벅돌벅' 글씨도 없이 문틈 아래 그림자만 스르륵 다가옴 */
-            watchTime = (isHard ? 0.72 : 0.90) + Math.random() * 0.25;
+            /* 그림자 기습: 소리 없이 문틈 아래 그림자만 스르륵 */
+            watchTime = Math.max(0.68, 1.05 - level * 0.035) + Math.random() * 0.20;
             shadowProgress = 0;
           } else {
-            /* 8. 일반 접근: '돌벅돌벅' + 발소리 */
-            watchTime = Math.max(0.50, (isHard ? 0.85 : 1.05) - bowls * 0.04) + Math.random() * 0.25;
+            /* 기본 돌벅돌벅: 단계가 오를수록 접근 속도 점차 빨라짐 */
+            watchTime = Math.max(0.55, 1.15 - level * 0.055) + Math.random() * 0.22;
             say('돌벅돌벅', 138, 44, '#ffca3a', 11, watchTime);
           }
         }
@@ -696,12 +674,13 @@
           stepTimer -= dt;
           if (stepTimer <= 0) {
             sfx.playFootstep(stepCount++);
-            stepTimer = isHard ? 0.20 : 0.24;
+            stepTimer = Math.max(0.18, 0.25 - level * 0.006);
           }
         }
 
         if (watchElapsed >= watchTime) {
-          const fakeStep = !silentApproach && bowls >= 1 && Math.random() < (isHard ? 0.28 : 0.22);
+          /* 1그릇째는 헛걸음 페이크 없이 정직하게 문 열림, 이후부터 간헐적 헛걸음 */
+          const fakeStep = !silentApproach && bowls >= 1 && Math.random() < Math.min(0.28, 0.12 + bowls * 0.02);
           if (fakeStep) {
             say('…갔나?', 138, 44, '#cbd5e1', 10, 0.8);
             setAway();
@@ -713,30 +692,27 @@
         if (holding && watchElapsed > 0.16) {
           caught();
         } else if (watchElapsed >= watchTime) {
-          /* 2. 간헐적으로 문이 닫히는 척 하다가 반쯤에서 다시 열기 */
-          const halfCloseChance = bowls >= 2 ? (isHard ? 0.34 : 0.22) : 0.12;
+          /* 5. 감시자가 2연속 문여는건 제거! */
+          /* 2, 3. 1그릇째는 스킬 미사용, 2그릇째부터 '문 반만 닫혔다가 열리기' 확률 점차 상승 */
+          const halfCloseChance = bowls === 0 ? 0 : Math.min(0.45, 0.16 + (bowls - 1) * 0.05);
           if (Math.random() < halfCloseChance) {
             watch = 'HALF_CLOSE';
             watchElapsed = 0;
-            watchTime = isHard ? 0.42 : 0.52;
+            watchTime = Math.max(0.38, 0.56 - level * 0.018);
             sfx.playDoorCreak();
-          } else if (bowls >= 1 && Math.random() < (isHard ? 0.32 : 0.22)) {
-            doubleCheckQueued = true;
-            say('…갔나?', 138, 44, '#cbd5e1', 10, 0.7);
-            setAway(0.75 + Math.random() * 0.30);
           } else {
             setAway();
           }
         }
       } else if (watch === 'HALF_CLOSE') {
-        /* 문이 반쯤 닫히는 중에도 버튼을 누르면 바로 들킴 */
+        /* 문이 반만 닫혀있는 동안 누르면 즉시 적발 */
         if (holding) {
           caught();
           return;
         }
         if (watchElapsed >= watchTime) {
-          /* 반쯤 닫힌 상태에서 다시 확 열기! */
-          openLook((isHard ? 0.75 : 0.85) + Math.random() * 0.45);
+          /* 반만 닫혔다가 다시 활짝 열림 */
+          openLook(0.80 + Math.random() * 0.45);
         }
       }
     }
@@ -746,7 +722,6 @@
       clock += dt;
       shake = Math.max(0, shake - dt);
 
-      /* 문 열림 목표 비율: HALF_CLOSE일 때는 0.48(반쯤 닫힘)까지 줄어들었다가 다시 1로 열림 */
       let targetPeek = 0;
       if (watch === 'LOOK' || watch === 'CAUGHT') targetPeek = 1;
       else if (watch === 'HALF_CLOSE') targetPeek = 0.48;
@@ -773,13 +748,12 @@
       if (eating) {
         streak += dt;
         const mult = streak > 2.5 ? 3 : streak > 1.2 ? 2 : 1;
-        /* 7. 5그릇 이상부터는 면발이 더 쫄깃/질겨져 먹는 시간도 살짝 긴장감 있게 조정 */
-        const eatRate = bowls >= 5 ? 14.5 : 15.5;
+        /* 15초 제한 시간 내에 감시자를 피해 완식할 수 있도록 균형 잡힌 흡입 속도 */
+        const eatRate = 17.5;
         noodle -= eatRate * dt;
 
         slurpTimer -= dt;
         if (slurpTimer <= 0) {
-          /* 돌벅돌벅 발소리 중에는 후루룩 소리 무음 처리 */
           if (!(watch === 'WARN' && !silentApproach)) {
             sfx.playTone(260 + Math.random() * 80, 'sawtooth', 0.08, 0, 0.07, 620);
           }
@@ -788,18 +762,18 @@
           texts[texts.length - 1].slurp = true;
           slurpTimer = 0.30;
         }
-        /* 10. 중간 김치/계란 보너스 점수 제거됨 */
       } else {
         streak = 0;
         slurpTimer = 0;
       }
 
-      /* 한 그릇 클리어! */
       if (noodle <= 0) {
         bowls += 1;
         sfx.playMicBonus();
-        if (bowls === 5) {
-          say('🔥 5그릇 돌파! 난이도 UP!', W / 2, 54, '#ff5765', 13, 1.8);
+        if (bowls === 1) {
+          say('1그릇 성공! 난이도 UP!', W / 2, 54, '#34d399', 12, 1.6);
+        } else if (bowls === 2) {
+          say('2그릇! 그림자 기습 주의!', W / 2, 54, '#ffca3a', 12, 1.6);
         } else {
           say(`${bowls}그릇 클리어!`, W / 2, 56, '#ffca3a', 14, 1.5);
         }
@@ -809,10 +783,9 @@
         return;
       }
 
-      /* 5. 불기까지 초 제한 차감 및 HUD 실시간 갱신 */
       boil -= dt;
-      updateHUD();
       if (boil <= 0) {
+        boil = 0;
         say('라면 불었음!!', W / 2, 56, '#ff5765', 14, 1.6);
         sfx.playMiss();
         loseLife('라면이 불었어요!');
@@ -864,13 +837,12 @@
       }
       ctx.restore();
 
-      /* 1. 발소리 없는 기습 시 문틈 아래로 어두운 발 그림자만 스르륵 비침 */
+      /* 소리 없이 문틈 아래 그림자 방문 */
       if (watch === 'WARN' && silentApproach && shadowProgress > 0.05) {
-        const shW = Math.round(32 * shadowProgress);
+        const shW = Math.round(34 * shadowProgress);
         const shX = x + Math.round((w - shW) / 2);
-        /* 문 하단 틈새 빛 새어나옴 + 발 그림자 */
-        box(x, y + h - 3, w, 3, 'rgba(255, 233, 168, 0.55)');
-        box(shX, y + h - 3, shW, 4, 'rgba(20, 18, 28, 0.88)');
+        box(x, y + h - 3, w, 3, 'rgba(255, 233, 168, 0.6)');
+        box(shX, y + h - 3, shW, 4, 'rgba(18, 16, 26, 0.92)');
       }
 
       if (watch === 'CAUGHT') {
@@ -890,7 +862,6 @@
           box(cx - w / 2 + x, 165 - i * 2 + ((x / 4 + i) % 2), 4, 2, (x / 4 + i) % 3 ? '#ffe066' : '#f4b41a');
         }
       }
-      /* 장식용 고명 (점수 보너스 없음) */
       if (noodle > 45) {
         box(cx + 8, 157, 16, 9, '#ffffff');
         box(cx + 12, 159, 8, 5, '#ffb703');
@@ -973,23 +944,23 @@
       });
       ctx.restore();
 
-      /* 3. 라면 게이지를 조금 크게 설정 후 상단 중앙 배열 */
+      /* 1. 상단 중앙: 라면 게이지 + 바로 아래 시인성 높은 '불기까지 15.0s' 표시 */
       const ratio = Math.max(0, Math.min(1, noodle / 100));
-      const barW = Math.min(240, Math.max(165, Math.round(view.w * 0.56)));
-      const barH = 18;
+      const barW = Math.min(230, Math.max(160, Math.round(view.w * 0.54)));
+      const barH = 16;
       const label = '🍜 라면';
       ctx.font = 'bold 14px "DungGeunMo", "Press Start 2P", monospace';
       const labelW = ctx.measureText(label).width;
       const gap = 8;
       const totalW = labelW + gap + barW;
       const startX = Math.round((view.w - totalW) / 2);
-      const topY = 13;
+      const topY = 10;
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#23222b';
-      ctx.fillText(label, startX + 1, topY + 15);
+      ctx.fillText(label, startX + 1, topY + 14);
       ctx.fillStyle = '#ffffff';
-      ctx.fillText(label, startX, topY + 14);
+      ctx.fillText(label, startX, topY + 13);
 
       const barX = startX + labelW + gap;
       box(barX, topY, barW, barH, '#23222b');
@@ -999,6 +970,25 @@
         box(barX + 3, topY + 3, fillW, barH - 6, '#ffca3a');
         box(barX + 3, topY + 3, fillW, 3, '#fff3b0');
       }
+
+      /* 시인성 높은 불기까지 카운트다운 배지 (라면 게이지 바로 아래 중앙) */
+      const sec = Math.max(0, boil);
+      const isUrgent = sec <= 5.0;
+      const blinkRed = isUrgent && Math.floor(clock * 8) % 2 === 0;
+      const timerText = `⏱ 불기까지 ${sec.toFixed(1)}s`;
+      ctx.font = 'bold 15px "DungGeunMo", "Press Start 2P", monospace';
+      const tw = ctx.measureText(timerText).width;
+      const badgeW = tw + 18;
+      const badgeH = 22;
+      const badgeX = Math.round((view.w - badgeW) / 2);
+      const badgeY = topY + barH + 6;
+
+      box(badgeX, badgeY, badgeW, badgeH, '#23222b');
+      box(badgeX + 2, badgeY + 2, badgeW - 4, badgeH - 4, blinkRed ? '#7f1d1d' : '#181824');
+
+      ctx.textAlign = 'center';
+      ctx.fillStyle = isUrgent ? '#ff5765' : (sec <= 8.0 ? '#ffca3a' : '#34d399');
+      ctx.fillText(timerText, Math.round(view.w / 2), badgeY + 16);
     }
 
     function loop(ts) {
@@ -1064,7 +1054,6 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
     window.addEventListener('resize', resize);
 
-    /* 4. 결과 이미지 저장 카드도 그릇 수 중심으로 표시 */
     $('btn-save-score').addEventListener('click', () => {
       const card = document.createElement('canvas');
       card.width = 600;
@@ -1131,4 +1120,3 @@
   </script>
 </body>
 </html>
-      

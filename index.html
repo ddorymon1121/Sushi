@@ -184,6 +184,7 @@
     <main id="canvas-container">
       <canvas id="gameCanvas"></canvas>
 
+      <!-- 시작 화면 오버레이 -->
       <div id="start-overlay" class="absolute inset-0 bg-[#181824]/80 flex flex-col items-center justify-center p-4 z-30">
         <div class="pixel-box p-4 sm:p-6 max-w-[350px] w-full flex flex-col items-center text-center gap-3 sm:gap-4">
           <div class="bg-[#23222b] text-[#ffca3a] px-3 py-1 text-xs tracking-widest">
@@ -191,7 +192,7 @@
           </div>
           <h1 class="text-2xl sm:text-3xl font-bold text-[#23222b] leading-snug">
             또리의 <br/>
-            <span class="text-[#f44755]">몰래 라면먹기!</span>
+            <span class="text-[#f44755]">몰래 아부라소바 먹기!</span>
           </h1>
 
           <div class="bg-[#e8f4f8] border-4 border-[#23222b] p-2 flex items-center justify-center">
@@ -199,9 +200,9 @@
           </div>
 
           <div class="text-xs sm:text-sm text-gray-700 space-y-1.5 bg-[#f4f1ea] border-2 border-[#23222b] p-3 w-full text-left">
-            <p>🍜 <b>꾹 누르기</b> : 15초 안에 후루룩!</p>
-            <p>👣 <b>돌벅돌벅</b> &amp; 문틈 아래 <b>그림자</b> 주시!</p>
-            <p>👀 문이 열리면 즉시 <span class="text-[#f44755] font-bold">손 떼기!</span> (목숨 1개)</p>
+            <p>🍜 <b>꾹 누르기</b> : 14초 안에 후루룩!</p>
+            <p>🚪 <b>문 쿵쿵</b> &amp; 문틈 아래 <b>그림자</b> 주시!</p>
+            <p>👀 문이 열리면 즉시 <span class="text-[#f44755] font-bold">손 떼기!</span> (목숨 3개)</p>
             <p>🔥 그릇이 늘수록 <b>페인트·기습</b> 등장!</p>
           </div>
 
@@ -211,6 +212,7 @@
         </div>
       </div>
 
+      <!-- 일시정지 오버레이 -->
       <div id="pause-overlay" class="hidden absolute inset-0 bg-[#181824]/85 flex flex-col items-center justify-center p-4 z-30">
         <div class="pixel-box p-5 max-w-[300px] w-full flex flex-col items-center text-center gap-4">
           <h2 class="text-2xl font-bold text-[#23222b]">일시정지</h2>
@@ -220,6 +222,7 @@
         </div>
       </div>
 
+      <!-- 게임 오버 오버레이 -->
       <div id="gameover-overlay" class="hidden absolute inset-0 bg-[#181824]/85 flex flex-col items-center justify-center p-4 z-30">
         <div class="pixel-box p-5 max-w-[340px] w-full flex flex-col items-center text-center gap-3">
           <div class="bg-[#f44755] text-white border-2 border-[#23222b] px-3 py-1 text-sm font-bold">
@@ -229,7 +232,7 @@
 
           <div class="w-full bg-[#f4f1ea] border-4 border-[#23222b] p-3 space-y-2 text-sm">
             <div class="flex justify-between items-center">
-              <span class="text-gray-600">몰래 먹은 라면</span>
+              <span class="text-gray-600">몰래 먹은 아부라소바</span>
               <span id="final-bowls" class="text-xl font-bold text-[#f44755]">0 그릇</span>
             </div>
             <div class="flex justify-between items-center border-t-2 border-dashed border-gray-400 pt-2">
@@ -263,7 +266,8 @@
     </footer>
   </div>
 
-    <script>
+  <script>
+    /* ===== 8비트 웹 오디오 효과음 매니저 ===== */
     class PixelSound {
       constructor() {
         this.ctx = null;
@@ -306,17 +310,18 @@
         } catch (err) {}
       }
 
-      playFootstep(stepIdx) {
-        const baseFreq = stepIdx % 2 === 0 ? 118 : 94;
-        this.playTone(baseFreq, 'triangle', 0.08, 0, 0.28, 44);
-        this.playTone(baseFreq * 1.4, 'square', 0.03, 0.01, 0.08, 52);
+      /* 문이 쿵쿵 울리는 저음 노크/발걸음 효과음 */
+      playDoorKnock(stepIdx) {
+        const baseFreq = stepIdx % 2 === 0 ? 110 : 88;
+        this.playTone(baseFreq, 'triangle', 0.09, 0, 0.30, 40);
+        this.playTone(baseFreq * 1.4, 'square', 0.035, 0.01, 0.09, 48);
       }
 
       playDoorCreak() {
         this.playTone(180, 'sawtooth', 0.09, 0, 0.08, 240);
       }
 
-      playMicBonus() {
+      playClearFanfare() {
         const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
         notes.forEach((freq, idx) => this.playTone(freq, 'square', 0.09, idx * 0.065, 0.13));
       }
@@ -333,7 +338,7 @@
 
     const sfx = new PixelSound();
 
-    /* ===== 주인공 또리 ===== */
+    /* ===== 주인공 또리 픽셀 스프라이트 ===== */
     const DUCK_PALETTE = {
       '.': null, 'K': '#26293a', 'H': '#3f445c', 'D': '#32364a', 'L': '#4f5570',
       'W': '#ffffff', 'S': '#e6e4ee', 'G': '#c9c5d6', 'C': '#4a2511', 'B': '#ffb833',
@@ -437,7 +442,7 @@
       });
     }
 
-    /* ===== 감시자 캐릭터 ===== */
+    /* ===== 감시자 캐릭터 (전신 스프라이트 & 좌우 반전 지원) ===== */
     const WATCH_PAL = {
       '.': null,
       'K': '#3c3e45',
@@ -485,7 +490,8 @@
       "......KKKKKK...KKKKKK......"
     ];
 
-    function drawWatcher(c, cx, bottom, p) {
+    /* 감시자 전신 그리기 (좌우 반전 옵션 지원) */
+    function drawWatcher(c, cx, bottom, p, flipX = false) {
       const ps = Math.max(1, Math.round(p * 0.85));
       const rows = WATCH_GRID.length;
       const cols = WATCH_GRID[0].length;
@@ -494,7 +500,8 @@
       WATCH_GRID.forEach((row, r) => {
         const py = y0 + r * ps;
         for (let i = 0; i < row.length; i++) {
-          const color = WATCH_PAL[row[i]];
+          const ch = flipX ? row[cols - 1 - i] : row[i];
+          const color = WATCH_PAL[ch];
           if (!color) continue;
           c.fillStyle = color;
           c.fillRect(x0 + i * ps, py, ps, ps);
@@ -507,21 +514,33 @@
     const ctx = canvas.getContext('2d');
     const container = $('canvas-container');
     const W = 180, H = 230;
-    const BEST_KEY = 'duck_ramen_best_bowls';
+    const BEST_KEY = 'duck_abura_best_bowls';
 
     let state = 'START';
-    let bowls = 0, lives = 1;
-    let noodle = 100, boil = 15, boilMax = 15;
+    let bowls = 0, lives = 3;
+    let noodle = 100, boil = 14.0, boilMax = 14.0;
     let watch = 'AWAY', watchTime = 2, watchElapsed = 0;
     let silentApproach = false, shadowProgress = 0;
+    let doorKnockPulse = 0;
+    let doorSlideDance = false, slideDir = 1;
     let holding = false, needRelease = false, eating = false, streak = 0;
     let slurpTimer = 0, stepTimer = 0, stepCount = 0, clock = 0, lastTime = 0, shake = 0, caughtTimer = 0;
     let peekProgress = 0;
-    let texts = [], view = { w: 0, h: 0, s: 1, x: 0, y: 0, dpr: 1 };
+    let notes = [], clearBannerTimer = 0;
+    let watcherQuote = null;
+    let lifeAlert = null;
+    let view = { w: 0, h: 0, s: 1, x: 0, y: 0, dpr: 1 };
     let best = 0;
 
-    const LOOK_QUOTES = ['nice.. ', '흠..', '자?'];
-    const randomLookQuote = () => LOOK_QUOTES[Math.floor(Math.random() * LOOK_QUOTES.length)];
+    const LOOK_QUOTES = ['돌벅돌벅', '캌마!', '흐이야'];
+    const spawnLookQuote = () => {
+      watcherQuote = {
+        text: LOOK_QUOTES[Math.floor(Math.random() * LOOK_QUOTES.length)],
+        x: 138,
+        y: 44,
+        life: 1.05
+      };
+    };
 
     try { best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) {}
 
@@ -540,13 +559,15 @@
     function updateHeartsUI() {
       const el = $('hud-hearts');
       el.innerHTML = '';
-      const active = lives > 0;
-      const heart = document.createElement('span');
-      heart.className = 'inline-block text-lg sm:text-xl leading-none';
-      heart.style.color = active ? '#f44755' : '#cbd5e1';
-      heart.style.textShadow = active ? '2px 2px 0px #23222b' : 'none';
-      heart.textContent = '♥';
-      el.appendChild(heart);
+      for (let i = 0; i < 3; i++) {
+        const active = i < lives;
+        const heart = document.createElement('span');
+        heart.className = 'inline-block text-base sm:text-lg leading-none';
+        heart.style.color = active ? '#f44755' : '#cbd5e1';
+        heart.style.textShadow = active ? '2px 2px 0px #23222b' : 'none';
+        heart.textContent = '♥';
+        el.appendChild(heart);
+      }
     }
 
     function updateHUD() {
@@ -558,14 +579,31 @@
       $('hud-best').textContent = best + ' 그릇';
     }
 
-    function say(text, x, y, color = '#ffffff', size = 10, life = 1) {
-      texts.push({ text, x, y, color, size, life });
+    /* 그릇 클리어 시 음표 3개 + CLEAR 배너 생성 */
+    function spawnClearEffect() {
+      const symbols = ['♪', '♫', '♬'];
+      const colors = ['#ffca3a', '#34d399', '#ff7b86'];
+      const offsets = [-22, 0, 22];
+      notes = [];
+      for (let i = 0; i < 3; i++) {
+        notes.push({
+          symbol: symbols[i],
+          x: 60 + offsets[i],
+          y: 122 - (i % 2) * 8,
+          vx: (i - 1) * 8,
+          vy: -20 - i * 3,
+          color: colors[i],
+          life: 1.35,
+          phase: i * 1.4
+        });
+      }
+      clearBannerTimer = 1.35;
     }
 
-    /* 1. 불기까지 15초로 설정 (한 그릇 성공할 때마다 15초로 리셋) */
+    /* 게임 즐기기에 가장 알맞은 제한 시간 14.0초 설정 */
     function newBowl() {
       noodle = 100;
-      boilMax = 15.0;
+      boilMax = 14.0;
       boil = boilMax;
       updateHUD();
     }
@@ -574,30 +612,33 @@
       watch = 'AWAY';
       silentApproach = false;
       shadowProgress = 0;
+      doorSlideDance = false;
       watchElapsed = 0;
-      /* 단계가 올라갈수록 대기 시간이 점차적으로 짧아짐 */
       const level = Math.min(bowls, 10);
       const minWait = Math.max(0.45, 0.90 - level * 0.045);
       const randSpan = Math.max(0.95, 2.0 - level * 0.10);
       watchTime = customTime !== null ? customTime : (minWait + Math.random() * randSpan);
     }
 
+    /* 문이 열릴 때 랜덤 대사 출력 & 감시자가 전신으로 춤추며 문 안을 슬라이드 통과 */
     function openLook(duration = null) {
       watch = 'LOOK';
       silentApproach = false;
       watchElapsed = 0;
       const level = Math.min(bowls, 10);
       watchTime = duration !== null ? duration : (0.95 + Math.random() * (0.85 + level * 0.04));
+      doorSlideDance = Math.random() < 0.55;
+      slideDir = Math.random() < 0.5 ? 1 : -1;
+      spawnLookQuote();
       sfx.playDoorCreak();
-      texts = [];
-      say(randomLookQuote(), 138, 42, '#ffffff', 12, 1.05);
     }
 
     function startGame() {
       sfx.init();
-      bowls = 0; lives = 1; streak = 0; texts = [];
+      bowls = 0; lives = 3; streak = 0; notes = []; clearBannerTimer = 0; watcherQuote = null; lifeAlert = null;
       holding = false; needRelease = false; eating = false; caughtTimer = 0; shake = 0;
-      peekProgress = 0; shadowProgress = 0; silentApproach = false; stepCount = 0;
+      peekProgress = 0; shadowProgress = 0; doorKnockPulse = 0;
+      silentApproach = false; doorSlideDance = false; stepCount = 0;
       newBowl();
       setAway(2.0);
       updateHUD();
@@ -607,25 +648,26 @@
       state = 'PLAYING';
     }
 
-    function loseLife(reason) {
-      lives = 0;
+    function loseLife(reason, alertMsg = '목숨 -1 ♥') {
+      lives -= 1;
       streak = 0;
       eating = false;
       needRelease = holding;
       updateHeartsUI();
-      gameOver(reason);
+      lifeAlert = { text: alertMsg, life: 1.4 };
+      if (lives <= 0) gameOver(reason);
     }
 
     function caught() {
       watch = 'CAUGHT';
       silentApproach = false;
+      doorSlideDance = false;
+      watcherQuote = null;
       caughtTimer = 1.4;
       shake = 0.45;
       sfx.playTone(700, 'sawtooth', 0.18, 0, 0.18, 250);
       sfx.playTone(600, 'sawtooth', 0.25, 0.2, 0.18, 180);
-      texts = [];
-      say('딱 걸렸다!!', W / 2, 34, '#ff5765', 14, 1.4);
-      loseLife('야식 금지!!');
+      loseLife('야식 금지!!', '딱 걸렸다! ♥-1');
     }
 
     function gameOver(title) {
@@ -636,19 +678,18 @@
       $('final-bowls').textContent = bowls + ' 그릇';
       $('final-best').textContent = best + ' 그릇';
       const url = location.origin + location.pathname;
-      $('btn-share-x').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(`🍜 또리의 몰래 라면먹기 👀\n몰래 라면 ${bowls}그릇 클리어!\n\n${url}`);
+      $('btn-share-x').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(`🍜 또리의 몰래 아부라소바 먹기 👀\n몰래 아부라소바 ${bowls}그릇 클리어!\n\n${url}`);
       $('save-status').textContent = '';
       setTimeout(() => { if (state === 'OVER') $('gameover-overlay').classList.remove('hidden'); }, 1050);
     }
 
-          function updateWatcher(dt) {
+    function updateWatcher(dt) {
       watchElapsed += dt;
       const level = Math.min(bowls, 10);
 
       if (watch === 'AWAY') {
         if (watchElapsed >= watchTime) {
-          /* 2. 1그릇(bowls === 0)은 기본 돌벅돌벅만 등장 */
-          /* 3. 단계가 올라갈수록 소리 없이 그림자 방문 확률 점차 상승 (2그릇째부터 해금) */
+          /* 1그릇째(bowls === 0)는 기본 문 쿵쿵 패턴만, 2그릇째부터 소리 없는 그림자 방문 점진 증가 */
           const shadowChance = bowls === 0 ? 0 : Math.min(0.45, 0.12 + (bowls - 1) * 0.06);
           silentApproach = Math.random() < shadowChance;
 
@@ -658,13 +699,10 @@
           stepCount = 0;
 
           if (silentApproach) {
-            /* 그림자 기습: 소리 없이 문틈 아래 그림자만 스르륵 */
             watchTime = Math.max(0.68, 1.05 - level * 0.035) + Math.random() * 0.20;
             shadowProgress = 0;
           } else {
-            /* 기본 돌벅돌벅: 단계가 오를수록 접근 속도 점차 빨라짐 */
             watchTime = Math.max(0.55, 1.15 - level * 0.055) + Math.random() * 0.22;
-            say('돌벅돌벅', 138, 44, '#ffca3a', 11, watchTime);
           }
         }
       } else if (watch === 'WARN') {
@@ -673,16 +711,15 @@
         } else {
           stepTimer -= dt;
           if (stepTimer <= 0) {
-            sfx.playFootstep(stepCount++);
+            sfx.playDoorKnock(stepCount++);
+            doorKnockPulse = 1.0;
             stepTimer = Math.max(0.18, 0.25 - level * 0.006);
           }
         }
 
         if (watchElapsed >= watchTime) {
-          /* 1그릇째는 헛걸음 페이크 없이 정직하게 문 열림, 이후부터 간헐적 헛걸음 */
           const fakeStep = !silentApproach && bowls >= 1 && Math.random() < Math.min(0.28, 0.12 + bowls * 0.02);
           if (fakeStep) {
-            say('…갔나?', 138, 44, '#cbd5e1', 10, 0.8);
             setAway();
           } else {
             openLook();
@@ -692,11 +729,11 @@
         if (holding && watchElapsed > 0.16) {
           caught();
         } else if (watchElapsed >= watchTime) {
-          /* 5. 감시자가 2연속 문여는건 제거! */
-          /* 2, 3. 1그릇째는 스킬 미사용, 2그릇째부터 '문 반만 닫혔다가 열리기' 확률 점차 상승 */
+          /* 2그릇째부터 문 반만 닫혔다가 다시 열리기 스킬 확률 점진 상승 */
           const halfCloseChance = bowls === 0 ? 0 : Math.min(0.45, 0.16 + (bowls - 1) * 0.05);
           if (Math.random() < halfCloseChance) {
             watch = 'HALF_CLOSE';
+            doorSlideDance = false;
             watchElapsed = 0;
             watchTime = Math.max(0.38, 0.56 - level * 0.018);
             sfx.playDoorCreak();
@@ -705,13 +742,11 @@
           }
         }
       } else if (watch === 'HALF_CLOSE') {
-        /* 문이 반만 닫혀있는 동안 누르면 즉시 적발 */
         if (holding) {
           caught();
           return;
         }
         if (watchElapsed >= watchTime) {
-          /* 반만 닫혔다가 다시 활짝 열림 */
           openLook(0.80 + Math.random() * 0.45);
         }
       }
@@ -721,6 +756,17 @@
       if (state === 'PAUSED') return;
       clock += dt;
       shake = Math.max(0, shake - dt);
+      doorKnockPulse = Math.max(0, doorKnockPulse - dt * 5.5);
+      clearBannerTimer = Math.max(0, clearBannerTimer - dt);
+      if (watcherQuote) {
+        watcherQuote.life -= dt;
+        watcherQuote.y -= 5 * dt;
+        if (watcherQuote.life <= 0) watcherQuote = null;
+      }
+      if (lifeAlert) {
+        lifeAlert.life -= dt;
+        if (lifeAlert.life <= 0) lifeAlert = null;
+      }
 
       let targetPeek = 0;
       if (watch === 'LOOK' || watch === 'CAUGHT') targetPeek = 1;
@@ -729,13 +775,20 @@
 
       peekProgress += (targetPeek - peekProgress) * Math.min(1, dt * 16);
 
-      texts.forEach(t => { t.life -= dt; t.y -= 6 * dt; });
-      texts = texts.filter(t => t.life > 0);
+      /* 음표 3개 파티클 업데이트 */
+      notes.forEach(n => {
+        n.life -= dt;
+        n.x += n.vx * dt + Math.sin(clock * 8 + n.phase) * 5 * dt;
+        n.y += n.vy * dt;
+      });
+      notes = notes.filter(n => n.life > 0);
+
       if (state !== 'PLAYING') return;
 
       if (watch === 'CAUGHT') {
         eating = false;
         caughtTimer -= dt;
+        if (caughtTimer <= 0) setAway();
         return;
       }
 
@@ -747,9 +800,7 @@
 
       if (eating) {
         streak += dt;
-        const mult = streak > 2.5 ? 3 : streak > 1.2 ? 2 : 1;
-        /* 15초 제한 시간 내에 감시자를 피해 완식할 수 있도록 균형 잡힌 흡입 속도 */
-        const eatRate = 17.5;
+        const eatRate = 18.5;
         noodle -= eatRate * dt;
 
         slurpTimer -= dt;
@@ -757,9 +808,6 @@
           if (!(watch === 'WARN' && !silentApproach)) {
             sfx.playTone(260 + Math.random() * 80, 'sawtooth', 0.08, 0, 0.07, 620);
           }
-          texts = texts.filter(t => !t.slurp);
-          say(mult > 1 ? `후루룩 x${mult}` : '후루룩!', 60, 82, mult === 3 ? '#ff5765' : mult === 2 ? '#ffca3a' : '#ffffff', 9 + mult, 0.6);
-          texts[texts.length - 1].slurp = true;
           slurpTimer = 0.30;
         }
       } else {
@@ -767,16 +815,11 @@
         slurpTimer = 0;
       }
 
+      /* 그릇 클리어! 음표 3개 + CLEAR 배너 + 타이머 리셋 */
       if (noodle <= 0) {
         bowls += 1;
-        sfx.playMicBonus();
-        if (bowls === 1) {
-          say('1그릇 성공! 난이도 UP!', W / 2, 54, '#34d399', 12, 1.6);
-        } else if (bowls === 2) {
-          say('2그릇! 그림자 기습 주의!', W / 2, 54, '#ffca3a', 12, 1.6);
-        } else {
-          say(`${bowls}그릇 클리어!`, W / 2, 56, '#ffca3a', 14, 1.5);
-        }
+        sfx.playClearFanfare();
+        spawnClearEffect();
         newBowl();
         needRelease = holding;
         updateHUD();
@@ -786,9 +829,9 @@
       boil -= dt;
       if (boil <= 0) {
         boil = 0;
-        say('라면 불었음!!', W / 2, 56, '#ff5765', 14, 1.6);
         sfx.playMiss();
-        loseLife('라면이 불었어요!');
+        loseLife('면이 다 불었어요!', '면 불었음! ♥-1');
+        if (state === 'PLAYING') newBowl();
       }
     }
 
@@ -802,12 +845,18 @@
     }
 
     function drawDoor() {
-      const x = 112, y = 56, w = 60, h = 118;
+      const baseX = 112, baseY = 56, w = 60, h = 118;
+      /* 문이 쿵쿵 울릴 때 문틀과 문이 좌우·상하로 덜컹거리는 효과 */
+      const knockX = doorKnockPulse > 0 ? Math.round(Math.sin(clock * 65) * 2.5 * doorKnockPulse) : 0;
+      const knockY = doorKnockPulse > 0 ? Math.round(Math.abs(Math.cos(clock * 65)) * 1.5 * doorKnockPulse) : 0;
+      const x = baseX + knockX;
+      const y = baseY + knockY;
+
       box(x - 5, y - 5, w + 10, h + 5, '#23222b');
       box(x - 3, y - 3, w + 6, h + 3, '#a47148');
 
       const open = watch === 'LOOK' || watch === 'HALF_CLOSE' || watch === 'CAUGHT';
-      const jitter = (watch === 'WARN' && !silentApproach) ? Math.round(Math.sin(clock * 40)) : 0;
+      const jitter = (watch === 'WARN' && !silentApproach) ? Math.round(Math.sin(clock * 45)) : 0;
       const doorSlide = open ? Math.round(52 * peekProgress) : ((watch === 'WARN' && !silentApproach) ? 6 + jitter : 0);
 
       box(x, y, w, h, '#ffe9a8');
@@ -818,9 +867,19 @@
       ctx.clip();
 
       if (peekProgress > 0.02 || open) {
-        const hop = watch === 'CAUGHT' ? Math.round(Math.abs(Math.sin(clock * 18)) * 4) : 0;
-        const peekX = Math.round(x + 42 - 15 * peekProgress);
-        drawWatcher(ctx, peekX, 173 - hop, 2.5);
+        if (watch === 'LOOK' && doorSlideDance) {
+          /* 감시자 표정은 그대로 유지한 채 문 안쪽을 리듬감 있게 통과 */
+          const progress = Math.min(1, watchElapsed / Math.max(0.2, watchTime));
+          const startX = slideDir === 1 ? x - 16 : x + w + 16;
+          const endX = slideDir === 1 ? x + w + 16 : x - 16;
+          const danceX = Math.round(startX + (endX - startX) * progress);
+          const danceHop = Math.round(Math.abs(Math.sin(clock * 14)) * 3);
+          drawWatcher(ctx, danceX, 173 - danceHop, 2.5, false);
+        } else {
+          const hop = watch === 'CAUGHT' ? Math.round(Math.abs(Math.sin(clock * 18)) * 4) : 0;
+          const peekX = Math.round(x + 42 - 15 * peekProgress);
+          drawWatcher(ctx, peekX, 173 - hop, 2.5, false);
+        }
       }
 
       const doorX = x + doorSlide;
@@ -837,6 +896,14 @@
       }
       ctx.restore();
 
+      /* 문 쿵쿵 울릴 때 문 주변 진동 파동 라인 표시 */
+      if (doorKnockPulse > 0.15) {
+        const pOff = Math.round((1 - doorKnockPulse) * 4);
+        box(x - 9 - pOff, y + 26, 2, 16, '#ffca3a');
+        box(x - 9 - pOff, y + 72, 2, 16, '#ffca3a');
+        box(x + w + 7 + pOff, y + 48, 2, 18, '#ffca3a');
+      }
+
       /* 소리 없이 문틈 아래 그림자 방문 */
       if (watch === 'WARN' && silentApproach && shadowProgress > 0.05) {
         const shW = Math.round(34 * shadowProgress);
@@ -845,16 +912,20 @@
         box(shX, y + h - 3, shW, 4, 'rgba(18, 16, 26, 0.92)');
       }
 
+      /* 적발 시 느낌표 표시 */
       if (watch === 'CAUGHT') {
         box(x + 8, y + 4, 5, 14, '#f44755');
         box(x + 8, y + 21, 5, 5, '#f44755');
       }
     }
 
+    /* 일본 라멘 스타일 그릇(빨강+흰색 띠) + 밝은 라면 면발 + 반숙 계란 & 차슈 고명 */
     function drawBowl() {
       const cx = 60;
       box(cx - 30, 163, 60, 7, '#23222b');
       box(cx - 28, 165, 56, 5, '#e85d26');
+
+      /* 기존 라면처럼 밝고 탱글한 노란 면발 */
       const height = Math.ceil(noodle / 100 * 5);
       for (let i = 0; i < height; i++) {
         const w = 48 - i * 7;
@@ -862,19 +933,29 @@
           box(cx - w / 2 + x, 165 - i * 2 + ((x / 4 + i) % 2), 4, 2, (x / 4 + i) % 3 ? '#ffe066' : '#f4b41a');
         }
       }
+
+      /* 일본 라멘 고명: 오른쪽 반숙 계란 + 왼쪽 차슈(삼겹살 롤) */
       if (noodle > 45) {
-        box(cx + 8, 157, 16, 9, '#ffffff');
-        box(cx + 12, 159, 8, 5, '#ffb703');
+        /* 반숙 계란 (흰자 + 반숙 노른자) */
+        box(cx + 8, 157, 15, 9, '#ffffff');
+        box(cx + 12, 159, 7, 5, '#ffb703');
+        /* 차슈 고명 (갈색 고기 테두리 + 연분홍 속살) */
+        box(cx - 21, 158, 15, 8, '#7c3f1d');
+        box(cx - 19, 160, 11, 4, '#d99b82');
       }
+
+      /* 기존 라면 그릇 컬러 (빨강 바탕 + 흰색 줄무늬 포인트) */
       [[-34, 68], [-33, 66], [-31, 62], [-28, 56], [-23, 46]].forEach(([dx, w], i) => {
         box(cx + dx - 1, 169 + i * 4, w + 2, 4, '#23222b');
         box(cx + dx + 1, 169 + i * 4, w - 2, 4, i === 1 ? '#ffffff' : '#e63946');
       });
       box(cx - 14, 189, 28, 3, '#23222b');
+
+      /* 모락모락 김 효과 */
       if (!eating) {
         for (let k = -1; k <= 1; k++) {
           const rise = (clock * 14 + (k + 1) * 7) % 20;
-          box(cx - 22 + k * 5 + Math.round(Math.sin(clock * 3 + k) * 2), 156 - rise, 2, 4, 'rgba(255,255,255,0.5)');
+          box(cx - 22 + k * 5 + Math.round(Math.sin(clock * 3 + k) * 2), 156 - rise, 2, 4, 'rgba(255,255,255,0.55)');
         }
       }
     }
@@ -891,13 +972,20 @@
       ctx.translate(view.x + sx, view.y);
       ctx.scale(view.s, view.s);
 
+      /* 창문 & 선명한 초승달 */
       box(14, 22, 52, 40, '#23222b');
       box(17, 25, 46, 34, '#101433');
-      box(44, 30, 10, 10, '#ffe58a');
-      box(48, 28, 9, 9, '#101433');
-      box(23, 33, 2, 2, '#fff');
-      box(33, 48, 2, 2, '#fff');
-      box(54, 50, 2, 2, '#fff');
+      /* 초승달 픽셀 아트 (오른쪽 상단 밤하늘에 뜬 황금빛 초승달) */
+      box(48, 28, 5, 2, '#ffe58a');
+      box(46, 30, 5, 2, '#ffe58a');
+      box(45, 32, 4, 4, '#ffe58a');
+      box(46, 36, 5, 2, '#ffe58a');
+      box(48, 38, 5, 2, '#ffe58a');
+      /* 밤하늘 별 */
+      box(23, 32, 2, 2, '#fff');
+      box(31, 49, 2, 2, '#fff');
+      box(55, 51, 2, 2, '#fff');
+      /* 창틀 십자 프레임 */
       box(39, 25, 2, 34, '#23222b');
       box(17, 41, 46, 2, '#23222b');
 
@@ -908,6 +996,7 @@
       const bob = eating ? Math.round(Math.sin(clock * 22)) * 2 : 0;
       drawDdory(ctx, 60, 190 + bob, 3, ddoryExpr);
 
+      /* 식탁 */
       box(2, 188, 122, 8, '#23222b');
       box(4, 190, 118, 5, '#c98b4b');
       box(12, 196, 8, 22, '#8a5a2b');
@@ -935,32 +1024,42 @@
         ctx.fillStyle = color;
         ctx.fillText(text, x, y);
       };
-      if (isPretending) write('난 안 먹었어 ♪', 60, 76, '#ffffff', 10);
-      if (state === 'PLAYING' && needRelease && holding && watch !== 'CAUGHT') write('손 뗐다가 다시!', 60, 214, '#ffffff', 10);
-      texts.forEach(t => {
-        ctx.font = `bold ${t.size}px "DungGeunMo", "Press Start 2P", monospace`;
-        const half = ctx.measureText(t.text).width / 2 + 3;
-        write(t.text, Math.max(half, Math.min(W - half, t.x)), t.y, t.color, t.size);
+
+      /* 클리어 축하 효과: 음표 3개 + CLEAR 글씨 */
+      notes.forEach(n => {
+        write(n.symbol, Math.round(n.x), Math.round(n.y), n.color, 13);
       });
+      if (clearBannerTimer > 0) {
+        const floatY = Math.round(78 - (1.35 - clearBannerTimer) * 10);
+        write('CLEAR!', 60, floatY, '#ffca3a', 15);
+      }
+      if (watcherQuote) {
+        write(watcherQuote.text, Math.round(watcherQuote.x), Math.round(watcherQuote.y), '#ffca3a', 11);
+      }
+      if (lifeAlert) {
+        const alertY = Math.round(98 - (1.4 - lifeAlert.life) * 8);
+        write(lifeAlert.text, W / 2, alertY, '#ff5765', 14);
+      }
+
       ctx.restore();
 
-      /* 1. 상단 중앙: 라면 게이지 + 바로 아래 시인성 높은 '불기까지 15.0s' 표시 */
+      /* 상단 중앙: 컴팩트한 ABURA 상태 바 + 바로 아래 14.0s 타이머 */
       const ratio = Math.max(0, Math.min(1, noodle / 100));
-      const barW = Math.min(230, Math.max(160, Math.round(view.w * 0.54)));
-      const barH = 16;
-      const label = '🍜 라면';
-      ctx.font = 'bold 14px "DungGeunMo", "Press Start 2P", monospace';
+      const barW = Math.min(145, Math.max(115, Math.round(view.w * 0.36)));
+      const barH = 15;
+      const label = '🍜 ABURA';
+      ctx.font = 'bold 13px "DungGeunMo", "Press Start 2P", monospace';
       const labelW = ctx.measureText(label).width;
-      const gap = 8;
+      const gap = 7;
       const totalW = labelW + gap + barW;
       const startX = Math.round((view.w - totalW) / 2);
       const topY = 10;
 
       ctx.textAlign = 'left';
       ctx.fillStyle = '#23222b';
-      ctx.fillText(label, startX + 1, topY + 14);
+      ctx.fillText(label, startX + 1, topY + 13);
       ctx.fillStyle = '#ffffff';
-      ctx.fillText(label, startX, topY + 13);
+      ctx.fillText(label, startX, topY + 12);
 
       const barX = startX + labelW + gap;
       box(barX, topY, barW, barH, '#23222b');
@@ -971,11 +1070,11 @@
         box(barX + 3, topY + 3, fillW, 3, '#fff3b0');
       }
 
-      /* 시인성 높은 불기까지 카운트다운 배지 (라면 게이지 바로 아래 중앙) */
+      /* 14.0s 제한시간 카운트다운 배지 */
       const sec = Math.max(0, boil);
-      const isUrgent = sec <= 5.0;
+      const isUrgent = sec <= 4.0;
       const blinkRed = isUrgent && Math.floor(clock * 8) % 2 === 0;
-      const timerText = `⏱ 불기까지 ${sec.toFixed(1)}s`;
+      const timerText = `⏱ ${sec.toFixed(1)}s`;
       ctx.font = 'bold 15px "DungGeunMo", "Press Start 2P", monospace';
       const tw = ctx.measureText(timerText).width;
       const badgeW = tw + 18;
@@ -987,7 +1086,7 @@
       box(badgeX + 2, badgeY + 2, badgeW - 4, badgeH - 4, blinkRed ? '#7f1d1d' : '#181824');
 
       ctx.textAlign = 'center';
-      ctx.fillStyle = isUrgent ? '#ff5765' : (sec <= 8.0 ? '#ffca3a' : '#34d399');
+      ctx.fillStyle = isUrgent ? '#ff5765' : (sec <= 7.0 ? '#ffca3a' : '#34d399');
       ctx.fillText(timerText, Math.round(view.w / 2), badgeY + 16);
     }
 
@@ -1070,36 +1169,36 @@
       c.strokeRect(24, 24, 552, 292);
 
       c.fillStyle = '#f44755';
-      c.font = 'bold 28px "DungGeunMo", monospace';
-      c.fillText('또리의 몰래 라면먹기!', 52, 82);
+      c.font = 'bold 26px "DungGeunMo", monospace';
+      c.fillText('또리의 몰래 아부라소바 먹기!', 46, 82);
 
       c.fillStyle = '#23222b';
-      c.font = 'bold 28px "DungGeunMo", monospace';
-      c.fillText(`몰래 먹은 라면 : ${bowls} 그릇`, 52, 152);
+      c.font = 'bold 26px "DungGeunMo", monospace';
+      c.fillText(`몰래 먹은 아부라소바 : ${bowls} 그릇`, 46, 152);
       c.fillStyle = '#d49b17';
-      c.font = 'bold 23px "DungGeunMo", monospace';
-      c.fillText(`최고 기록 : ${best} 그릇`, 52, 204);
+      c.font = 'bold 22px "DungGeunMo", monospace';
+      c.fillText(`최고 기록 : ${best} 그릇`, 46, 204);
 
       c.fillStyle = '#6b7280';
       c.font = '15px "DungGeunMo", monospace';
-      c.fillText(window.location.href, 52, 286);
+      c.fillText(window.location.href, 46, 286);
 
       drawDdory(c, 435, 275, 3.6, 'YUM');
       drawWatcher(c, 532, 275, 3.6);
 
       card.toBlob(async blob => {
         if (!blob) return;
-        const file = new File([blob], 'ddory_ramen_score.png', { type: 'image/png' });
+        const file = new File([blob], 'ddory_aburasoba_score.png', { type: 'image/png' });
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
           try {
-            await navigator.share({ files: [file], title: '또리의 몰래 라면먹기!' });
+            await navigator.share({ files: [file], title: '또리의 몰래 아부라소바 먹기!' });
             $('save-status').textContent = '공유 창에서 [이미지 저장]을 눌러주세요!';
             return;
           } catch (err) {}
         }
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'ddory_ramen_score.png';
+        a.download = 'ddory_aburasoba_score.png';
         a.click();
         $('save-status').textContent = '다운로드 후 사진에 저장하세요!';
       }, 'image/png');

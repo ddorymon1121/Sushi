@@ -7,181 +7,277 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css">
+  <script src="https://cdn.tailwindcss.com"></script>
   <style>
     @font-face {
       font-family: 'DungGeunMo';
       src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+      font-weight: normal;
+      font-style: normal;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+
+    :root {
+      --pixel-bg: #181824;
+      --pixel-panel: #fffdf7;
+      --pixel-border: #23222b;
+      --pixel-accent: #f44755;
+      --pixel-gold: #ffca3a;
+      --pixel-blue: #3b82f6;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-      background-color: #dff2fe;
-      background-image: radial-gradient(#bae6fd 2.5px, transparent 2.5px), radial-gradient(#bae6fd 2.5px, #dff2fe 2.5px);
-      background-size: 28px 28px;
-      background-position: 0 0, 14px 14px;
-      font-family: 'Galmuri11', 'DungGeunMo', sans-serif;
-      color: #26293a; overflow: hidden; height: 100vh; height: 100dvh;
-      display: flex; align-items: center; justify-content: center;
+      margin: 0;
+      padding: 0;
+      background-color: #181824;
+      background-image:
+        radial-gradient(#2c2c40 2px, transparent 2px),
+        radial-gradient(#2c2c40 2px, #181824 2px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      font-family: 'DungGeunMo', 'Press Start 2P', monospace;
+      color: var(--pixel-border);
+      overflow: hidden;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
     }
-    #game-wrapper { width: 100%; max-width: 480px; height: 100vh; height: 100dvh; max-height: 880px; display: flex; flex-direction: column; padding: 12px; gap: 10px; }
-    
-    /* ddorycap 감성의 깔끔하고 입체감 있는 픽셀 카드/버튼 */
+
     .pixel-box {
-      background: #fffef9;
-      border: 3.5px solid #26293a;
-      border-radius: 12px;
-      box-shadow: inset -3px -3px 0 #ede8d8, inset 3px 3px 0 #ffffff, 0 5px 0 #26293a;
+      background-color: var(--pixel-panel);
+      border: 4px solid var(--pixel-border);
+      box-shadow:
+        inset -4px -4px 0px #dedad0,
+        inset 4px 4px 0px #ffffff,
+        0 6px 0px rgba(0, 0, 0, 0.35);
+      image-rendering: pixelated;
     }
+
     .pixel-btn {
-      font-family: 'Galmuri11', 'DungGeunMo', sans-serif;
-      color: #26293a;
-      border: 3.5px solid #26293a;
-      border-radius: 12px;
+      font-family: 'DungGeunMo', 'Press Start 2P', monospace;
+      border: 4px solid var(--pixel-border);
       cursor: pointer;
+      transition: transform 0.06s steps(2);
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      text-decoration: none;
-      font-weight: 700;
-      letter-spacing: -0.3px;
+      text-align: center;
       touch-action: manipulation;
-      transition: transform 0.05s ease;
+      text-decoration: none;
     }
-    .pixel-btn:active, .pixel-btn.pressed { transform: translateY(4px); box-shadow: none !important; }
-    .red { background: #ff5c6c; color: #fff; box-shadow: inset -3px -3px 0 #d63646, inset 3px 3px 0 #ff8fa0, 0 4px 0 #26293a; }
-    .gold { background: #ffd43b; color: #26293a; box-shadow: inset -3px -3px 0 #e0a800, inset 3px 3px 0 #ffec99, 0 4px 0 #26293a; }
-    .blue { background: #4dabf7; color: #fff; box-shadow: inset -3px -3px 0 #228be6, inset 3px 3px 0 #a5d8ff, 0 4px 0 #26293a; }
-    .green { background: #38d9a9; color: #26293a; box-shadow: inset -3px -3px 0 #12b886, inset 3px 3px 0 #96f2d7, 0 4px 0 #26293a; }
-    .dark { background: #343a40; color: #fff; box-shadow: inset -3px -3px 0 #181b1e, inset 3px 3px 0 #5c636a, 0 4px 0 #26293a; }
 
-    /* 상단 HUD */
-    header { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 10px 14px; flex-shrink: 0; }
-    .stat { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .stat small { font-family: 'Press Start 2P', 'Galmuri11', monospace; font-size: 9px; color: #64748b; letter-spacing: 0.5px; }
-    .stat b { font-family: 'Press Start 2P', 'DungGeunMo', monospace; font-size: 14px; letter-spacing: 0.5px; margin-top: 2px; }
-    #btn-sound { width: 38px; height: 38px; font-size: 16px; border-radius: 10px; }
+    .pixel-btn:active,
+    .pixel-btn.pressed {
+      transform: translateY(4px);
+      box-shadow: none !important;
+    }
 
-    /* 메인 캔버스 영역 */
-    main {
-      position: relative; flex: 1; min-height: 0;
-      border: 3.5px solid #26293a;
-      border-radius: 14px;
-      box-shadow: 0 6px 0 #26293a;
-      background: #3b426b;
+    .pixel-btn-red {
+      background-color: #f44755;
+      color: #ffffff;
+      box-shadow: inset -4px -4px 0px #b82532, inset 4px 4px 0px #ff7b86, 0 4px 0px var(--pixel-border);
+    }
+
+    .pixel-btn-gold {
+      background-color: #ffca3a;
+      color: #23222b;
+      box-shadow: inset -4px -4px 0px #d49b17, inset 4px 4px 0px #ffe699, 0 4px 0px var(--pixel-border);
+    }
+
+    .pixel-btn-blue {
+      background-color: #4cc9f0;
+      color: #14141f;
+      box-shadow: inset -4px -4px 0px #2b93b5, inset 4px 4px 0px #90e0ef, 0 4px 0px var(--pixel-border);
+    }
+
+    .pixel-btn-green {
+      background-color: #34d399;
+      color: #14141f;
+      box-shadow: inset -4px -4px 0px #059669, inset 4px 4px 0px #a7f3d0, 0 4px 0px var(--pixel-border);
+    }
+
+    .pixel-btn-dark {
+      background-color: #23222b;
+      color: #ffffff;
+      box-shadow: inset -4px -4px 0px #0f0e14, inset 4px 4px 0px #454354, 0 4px 0px #000000;
+    }
+
+    #game-wrapper {
+      width: 100%;
+      max-width: 520px;
+      height: 100dvh;
+      max-height: 860px;
+      display: flex;
+      flex-direction: column;
+      padding: 8px;
+      gap: 8px;
+    }
+
+    #canvas-container {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      min-height: 0;
+      border: 4px solid var(--pixel-border);
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.45);
+      background: #2b2d52;
       overflow: hidden;
       touch-action: none;
     }
-    canvas#gameCanvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; }
 
-    /* 오버레이 & 팝업 패널 */
-    .overlay { position: absolute; inset: 0; z-index: 30; background: rgba(38, 41, 58, 0.72); backdrop-filter: blur(2px); display: flex; overflow-y: auto; padding: 14px; touch-action: pan-y; }
-    .overlay.hidden { display: none; }
-    .panel { margin: auto; width: 100%; max-width: 360px; padding: 20px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 13px; }
-    .tag {
-      font-family: 'Press Start 2P', monospace;
-      background: #26293a; color: #ffd43b;
-      padding: 6px 12px; font-size: 9px; letter-spacing: 1.5px;
-      border-radius: 6px;
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
     }
-    h1 { font-family: 'DungGeunMo', 'Galmuri11', sans-serif; font-size: 27px; line-height: 1.35; letter-spacing: -0.5px; color: #26293a; }
-    h1 span { color: #ff5c6c; }
-    h2 { font-family: 'DungGeunMo', 'Galmuri11', sans-serif; font-size: 22px; color: #26293a; }
-    #previewCanvas { width: 192px; height: 80px; background: #eef8ff; border: 3px solid #26293a; border-radius: 8px; image-rendering: pixelated; flex-shrink: 0; }
-    .info {
-      width: 100%; text-align: left;
-      font-size: 13.5px; line-height: 1.75;
-      background: #f8f5ec; border: 2.5px solid #26293a; border-radius: 10px;
-      padding: 11px 13px; color: #334155;
-    }
-    .wide { width: 100%; padding: 14px; font-size: 18px; }
-    .result {
-      width: 100%; background: #f8f5ec; border: 3px solid #26293a; border-radius: 10px;
-      padding: 12px 14px; font-size: 14px;
-    }
-    .result div { display: flex; justify-content: space-between; align-items: center; padding: 4px 0; }
-    .result b { font-family: 'Press Start 2P', 'DungGeunMo', monospace; font-size: 13px; }
-    .row { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .row .pixel-btn { padding: 11px 8px; font-size: 13px; }
-    #save-status { font-size: 11.5px; color: #0ca678; min-height: 16px; font-weight: 700; }
-    #save-status:empty::before { content: 'Made by @dorydory_kk'; color: #94a3b8; font-weight: 400; }
 
-    /* 하단 버튼 */
-    footer { flex-shrink: 0; padding-bottom: 4px; }
-    #btn-eat { width: 100%; height: 84px; font-size: 21px; touch-action: none; }
-    #btn-eat, main, canvas { -webkit-touch-callout: none; }
-    #hud-hearts { display: flex; gap: 3px; font-size: 16px; }
-    
-    @media (max-height: 640px) {
-      #btn-eat { height: 64px; font-size: 18px; }
-      h1 { font-size: 22px; }
-      #previewCanvas { display: none; }
-      .panel { gap: 8px; padding: 12px; }
-      .info { line-height: 1.5; font-size: 12.5px; padding: 8px 10px; }
-      .wide { padding: 10px; font-size: 16px; }
+    #btn-eat, main, canvas {
+      -webkit-touch-callout: none;
+    }
+
+    @keyframes pixelBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .animate-pixel-bounce {
+      animation: pixelBounce 0.9s steps(2) infinite;
+    }
+
+    #save-status:empty::before {
+      content: 'Made by @dorydory_kk';
+      color: #6b7280;
     }
   </style>
 </head>
 <body>
+
   <div id="game-wrapper">
-    <header class="pixel-box">
-      <div class="stat"><small>SCORE</small><b id="hud-score" style="color:#ff5c6c">00000</b></div>
-      <div class="stat"><small>BOWLS</small><b id="hud-bowls" style="color:#26293a">0</b></div>
-      <div class="stat"><small>BEST</small><b id="hud-best" style="color:#e0a800">00000</b></div>
-      <div id="hud-hearts" aria-label="남은 목숨"></div>
-      <button id="btn-sound" type="button" class="pixel-btn gold" title="효과음 켜기/끄기">🔊</button>
+    <header class="pixel-box px-3 py-2 flex items-center justify-between gap-2 shrink-0">
+      <div class="flex flex-col">
+        <span class="text-[11px] text-gray-500 leading-tight">SCORE</span>
+        <span id="hud-score" class="text-lg sm:text-xl font-bold text-[#f44755] tracking-wider">00000</span>
+      </div>
+
+      <div class="flex flex-col items-center">
+        <span class="text-[11px] text-gray-500 leading-tight">BOWLS</span>
+        <div class="flex items-center gap-1">
+          <span class="inline-block w-3 h-3 bg-[#f44755] border-2 border-[#23222b]"></span>
+          <span id="hud-bowls" class="text-lg sm:text-xl font-bold text-[#23222b]">0</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-end">
+        <span class="text-[11px] text-gray-500 leading-tight">BEST</span>
+        <span id="hud-best" class="text-sm sm:text-base font-bold text-[#d49b17]">00000</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="hud-hearts" class="flex items-center gap-1" aria-label="남은 목숨"></div>
+        <button id="btn-sound" type="button" class="pixel-btn pixel-btn-gold w-9 h-9 text-sm" title="효과음 켜기/끄기">
+          🔊
+        </button>
+      </div>
     </header>
 
     <main id="canvas-container">
       <canvas id="gameCanvas"></canvas>
 
-      <div id="start-overlay" class="overlay">
-        <div class="pixel-box panel">
-          <div class="tag">PIXEL ARCADE</div>
-          <h1>또리의<br><span>몰래 라면먹기!</span></h1>
-          <canvas id="previewCanvas" width="192" height="80"></canvas>
-          <div class="info">
+      <div id="start-overlay" class="absolute inset-0 bg-[#181824]/80 flex flex-col items-center justify-center p-4 z-30">
+        <div class="pixel-box p-4 sm:p-6 max-w-[360px] w-full flex flex-col items-center text-center gap-3 sm:gap-4">
+          <div class="bg-[#23222b] text-[#ffca3a] px-3 py-1 text-xs tracking-widest">
+            PIXEL ARCADE
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-bold text-[#23222b] leading-snug">
+            또리의 <br/>
+            <span class="text-[#f44755]">몰래 라면먹기!</span>
+          </h1>
+
+          <div class="bg-[#e8f4f8] border-4 border-[#23222b] p-2 flex items-center justify-center">
+            <canvas id="previewCanvas" width="180" height="104" class="w-44 h-24"></canvas>
+          </div>
+
+          <div class="text-xs sm:text-sm text-gray-700 space-y-1.5 bg-[#f4f1ea] border-2 border-[#23222b] p-3 w-full text-left">
             <p>🍜 <b>꾹 누르면</b> 후루룩! 오래 먹으면 점수 x3</p>
-            <p>👣 <b>뚜벅뚜벅</b> 소리가 나면 조심!</p>
-            <p>🦆 감시 오리가 볼 땐 <b style="color:#ff5c6c">손 떼기!</b></p>
+            <p>👣 <b>뚜벅뚜벅</b> 소리와 문틈을 잘 보세요!</p>
+            <p>👀 감시자가 볼 땐 <span class="text-[#f44755] font-bold">손 떼기!</span> (페이크 주의)</p>
             <p>⏱ 라면이 <b>불기 전에</b> 다 먹어요</p>
           </div>
-          <button id="btn-start" type="button" class="pixel-btn red wide">▶ 게임 시작</button>
+
+          <button id="btn-start" type="button" class="pixel-btn pixel-btn-red w-full py-3.5 text-lg sm:text-xl font-bold animate-pixel-bounce">
+            ▶ 게임 시작
+          </button>
         </div>
       </div>
 
-      <div id="pause-overlay" class="overlay hidden">
-        <div class="pixel-box panel">
-          <h2>잠깐 멈췄어요</h2>
-          <button id="btn-resume" type="button" class="pixel-btn green wide">▶ 계속하기</button>
+      <div id="pause-overlay" class="hidden absolute inset-0 bg-[#181824]/85 flex flex-col items-center justify-center p-4 z-30">
+        <div class="pixel-box p-5 sm:p-6 max-w-[320px] w-full flex flex-col items-center text-center gap-4">
+          <h2 class="text-2xl font-bold text-[#23222b]">잠깐 멈췄어요</h2>
+          <button id="btn-resume" type="button" class="pixel-btn pixel-btn-green w-full py-3.5 text-lg font-bold">
+            ▶ 계속하기
+          </button>
         </div>
       </div>
 
-      <div id="gameover-overlay" class="overlay hidden">
-        <div class="pixel-box panel">
-          <div class="tag" style="background:#ff5c6c;color:#fff;">GAME OVER</div>
-          <h2 id="over-title">야식 금지!!</h2>
-          <div class="result">
-            <div><span>최종 점수</span><b id="final-score" style="color:#ff5c6c">0</b></div>
-            <div><span>몰래 먹은 라면</span><b id="final-bowls" style="color:#228be6">0 그릇</b></div>
-            <div style="border-top:2px dashed #cbd5e1; margin-top:4px; padding-top:6px;"><span>최고 기록</span><b id="final-best" style="color:#e0a800">0</b></div>
+      <div id="gameover-overlay" class="hidden absolute inset-0 bg-[#181824]/85 flex flex-col items-center justify-center p-4 z-30">
+        <div class="pixel-box p-5 sm:p-6 max-w-[350px] w-full flex flex-col items-center text-center gap-3">
+          <div class="bg-[#f44755] text-white border-2 border-[#23222b] px-3 py-1 text-sm font-bold">
+            GAME OVER
           </div>
-          <button id="btn-restart" type="button" class="pixel-btn gold wide">↻ 다시 하기</button>
-          <div class="row">
-            <button id="btn-save-score" type="button" class="pixel-btn green">📷 점수 저장</button>
-            <a id="btn-share-x" class="pixel-btn dark" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer">𝕏 공유하기</a>
+          <h2 id="over-title" class="text-2xl font-bold text-[#23222b]">야식 금지!!</h2>
+
+          <div class="w-full bg-[#f4f1ea] border-4 border-[#23222b] p-3 space-y-2 text-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-gray-600">최종 점수</span>
+              <span id="final-score" class="text-lg font-bold text-[#f44755]">0</span>
+            </div>
+            <div class="flex justify-between items-center">
+              <span class="text-gray-600">몰래 먹은 라면</span>
+              <span id="final-bowls" class="text-lg font-bold text-[#3b82f6]">0 그릇</span>
+            </div>
+            <div class="flex justify-between items-center border-t-2 border-dashed border-gray-400 pt-2">
+              <span class="text-gray-600">최고 기록</span>
+              <span id="final-best" class="text-base font-bold text-[#d49b17]">0</span>
+            </div>
           </div>
-          <p id="save-status"></p>
+
+          <button id="btn-restart" type="button" class="pixel-btn pixel-btn-gold w-full py-3.5 text-lg font-bold">
+            ↻ 다시 하기
+          </button>
+
+          <div class="w-full grid grid-cols-2 gap-2 pt-1">
+            <button id="btn-save-score" type="button" class="pixel-btn pixel-btn-green w-full py-2.5 text-xs font-bold">
+              📷 점수 저장
+            </button>
+            <a id="btn-share-x" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-dark w-full py-2.5 text-xs font-bold gap-1">
+              <span>𝕏</span>
+              <span> 공유</span>
+            </a>
+          </div>
+          <p id="save-status" class="text-[11px] text-[#059669] min-h-[16px]"></p>
         </div>
       </div>
     </main>
 
-    <footer>
-      <button id="btn-eat" type="button" class="pixel-btn red">🍜 꾹 눌러서 후루룩!</button>
+    <footer class="shrink-0">
+      <button id="btn-eat" type="button" class="pixel-btn pixel-btn-red w-full py-5 text-xl font-bold touch-none">
+        🍜 꾹 눌러서 후루룩!
+      </button>
     </footer>
   </div>
 
-  <script>
+    <script>
     class PixelSound {
       constructor() {
         this.ctx = null;
@@ -224,25 +320,9 @@
         } catch (err) {}
       }
 
-      playCapStack(combo = 1, isPerfect = false) {
-        const pitchBoost = Math.min(combo * 22, 340);
-        if (isPerfect) {
-          this.playTone(587.33 + pitchBoost * 0.4, 'square', 0.08, 0, 0.15);
-          this.playTone(880.00 + pitchBoost * 0.4, 'triangle', 0.14, 0.06, 0.17);
-        } else {
-          this.playTone(320 + pitchBoost, 'square', 0.08, 0, 0.13, 520 + pitchBoost);
-          this.playTone(480 + pitchBoost, 'triangle', 0.11, 0.05, 0.15, 680 + pitchBoost);
-        }
-      }
-
       playGoldCap() {
         const notes = [659.25, 880.00, 1174.66];
         notes.forEach((f, idx) => this.playTone(f, 'square', 0.09, idx * 0.055, 0.14));
-      }
-
-      playMilestone() {
-        const notes = [523.25, 659.25, 783.99, 1046.50];
-        notes.forEach((f, idx) => this.playTone(f, 'triangle', 0.11, idx * 0.07, 0.16));
       }
 
       playMicBonus() {
@@ -262,22 +342,11 @@
 
     const sfx = new PixelSound();
 
+    /* ===== 주인공 또리 ===== */
     const DUCK_PALETTE = {
-      '.': null,
-      'K': '#26293a',
-      'H': '#3f445c',
-      'D': '#32364a',
-      'L': '#4f5570',
-      'W': '#ffffff',
-      'S': '#e6e4ee',
-      'G': '#c9c5d6',
-      'C': '#4a2511',
-      'B': '#ffb833',
-      'O': '#9a3412',
-      'R': '#ef4444',
-      'M': '#991b1b',
-      'Y': '#fde047',
-      'E': '#3b1c0a'
+      '.': null, 'K': '#26293a', 'H': '#3f445c', 'D': '#32364a', 'L': '#4f5570',
+      'W': '#ffffff', 'S': '#e6e4ee', 'G': '#c9c5d6', 'C': '#4a2511', 'B': '#ffb833',
+      'O': '#9a3412', 'R': '#ef4444', 'M': '#991b1b', 'Y': '#fde047', 'E': '#3b1c0a'
     };
 
     const DUCK_BASE_GRID = [
@@ -320,83 +389,21 @@
       ".........OOO...OOO........"
     ];
 
-    const HAPPY_FACE_PATCH = {
-      16: "...CWWWEEWWWWWWWWEEWWWC...",
-      17: "...CWWEWWEEWWWWEEWWEWWC...",
-      18: "...CWWWWWWWEWWEWWWWWWEC...",
-      19: "...CWWWWWWWWWWWWWWWWWWC...",
-    };
-
-    function drawDuckCharacter(ctx, centerX, bottomY, pixelSize, isHappy = false, walkFrame = 0) {
+    function drawDuckCharacter(ctx, centerX, bottomY, pixelSize) {
       const rows = DUCK_BASE_GRID.length;
       const cols = DUCK_BASE_GRID[0].length;
       const startX = Math.round(centerX - (cols * pixelSize) / 2);
       const startY = Math.round(bottomY - rows * pixelSize);
 
       for (let r = 0; r < rows; r++) {
-        let rowStr = DUCK_BASE_GRID[r];
-        if (isHappy && HAPPY_FACE_PATCH[r]) rowStr = HAPPY_FACE_PATCH[r];
-
+        const rowStr = DUCK_BASE_GRID[r];
         for (let c = 0; c < cols; c++) {
-          const ch = rowStr[c];
-          const color = DUCK_PALETTE[ch];
+          const color = DUCK_PALETTE[rowStr[c]];
           if (!color) continue;
-
-          let drawY = startY + r * pixelSize;
-          if (r >= 34 && walkFrame !== 0) {
-            const isLeftFoot = c < cols / 2;
-            if ((walkFrame === 1 && isLeftFoot) || (walkFrame === 2 && !isLeftFoot)) {
-              drawY -= pixelSize;
-            }
-          }
-
           ctx.fillStyle = color;
-          ctx.fillRect(startX + c * pixelSize, drawY, pixelSize, pixelSize);
+          ctx.fillRect(startX + c * pixelSize, startY + r * pixelSize, pixelSize, pixelSize);
         }
       }
-    }
-
-    const $ = id => document.getElementById(id);
-    const canvas = $('gameCanvas');
-    const ctx = canvas.getContext('2d');
-    const container = $('canvas-container');
-    const W = 180, H = 230;
-    const BEST_KEY = 'duck_ramen_best';
-
-    /* ===== 감시 오리 ===== */
-    const WATCH_PAL = { K: '#26293a', Y: '#ffd84a', D: '#e0a91b', W: '#ffffff', O: '#fb8c24', R: '#c2571a', G: '#3b4252', P: '#ff9aa2', N: '#4361ee', S: '#2b3fa8' };
-    const WATCH_GRID = [
-      ".........NN.........",
-      ".......NNNNNN.......",
-      "......NNNNNNNN......",
-      ".....SSSSSSSSSS.....",
-      "....KYYYYYYYYYYK....",
-      "...KYYYYYYYYYYYYK...",
-      "..KYGGGGYYYYGGGGYK..",
-      "..KYGWWGGGGGGWWGYK..",
-      "..KYGWKGYYYYGKWGYK..",
-      "..KYGGGGYYYYGGGGYK..",
-      "..KYPPYOOOOOOYPPYK..",
-      "..KYYYORRRRRROYYYK..",
-      "...KYYYOOOOOOYYYK...",
-      "....KYYYYYYYYYYK....",
-      "...KDYYYYYYYYYYDK...",
-      "..KDDYYYYYYYYYYDDK..",
-      "..KDDYYYYYYYYYYDDK..",
-      "...KDYYYYYYYYYYDK...",
-      "....KKYYYYYYYYKK....",
-      "......OOK..KOO......",
-      ".....OOOK..KOOO....."
-    ];
-    function drawWatcher(c, cx, bottom, p) {
-      const x0 = cx - 10 * p, y0 = bottom - WATCH_GRID.length * p;
-      WATCH_GRID.forEach((row, r) => {
-        for (let i = 0; i < row.length; i++) {
-          if (row[i] === '.') continue;
-          c.fillStyle = WATCH_PAL[row[i]];
-          c.fillRect(x0 + i * p, y0 + r * p, p, p);
-        }
-      });
     }
 
     const eye = inner => '...C' + inner + 'C...';
@@ -406,8 +413,9 @@
       16: eye('WWWEEWWWWWWWWEEWWW'),
       17: eye('WEEWWWWWWWWWWWWEEW')
     };
+
     function drawDdory(c, cx, bottom, p, yum) {
-      drawDuckCharacter(c, cx, bottom, p, false, 0);
+      drawDuckCharacter(c, cx, bottom, p);
       if (!yum) return;
       const x0 = Math.round(cx - 13 * p), y0 = Math.round(bottom - DUCK_BASE_GRID.length * p);
       Object.entries(YUM_PATCH).forEach(([r, row]) => {
@@ -419,25 +427,107 @@
       });
     }
 
+    /* ===== 감시자 캐릭터 (테두리 제거된 픽셀 아트) ===== */
+    const WATCH_PAL = {
+      '.': null,
+      'B': '#d3dfe4', // 밝은 하늘그레이 몸통/얼굴
+      'D': '#b8c7ce', // 턱/목 그림자
+      'S': '#94a3b0', // 점무늬 반점
+      'E': '#232025', // 눈동자 & 입선
+      'W': '#ffffff', // 눈 반짝임
+      'P': '#ffb7c5', // 핑크 볼터치 & 혀
+      'Y': '#ffeb7a'  // 노란 발
+    };
+
+    const WATCH_GRID = [
+      "......BBBBBBBB......",
+      "....BBBBBBBBBBBB....",
+      "...BBBBBBBBBBBBBB...",
+      "..BBBBBSBBBBBSBBBB..",
+      ".BBBBBBBBBBBBBBBBBB.",
+      ".BBBBBBBBBBBBBBBBBB.",
+      "BBBBEEEEBBBBEEEEBBBB",
+      "BBBBEWWEWBBBEWWEWBBB",
+      "BBBBEWWWEBBBEWWWEBBB",
+      "BBBBEEEEBSBBBEEEBSBB",
+      "BBBPPPBBBBBBBBBBPPPB",
+      "BBPPPPPEBBBBBBBPPPPB",
+      "BBBPPEPPEEEEEEPPBBBB",
+      ".BBBBEEEBBBBBSBBBBB.",
+      ".BBBBBBBBBBBBBBBBBB.",
+      "..BBBBBBBBBBBBBBBB..",
+      "....DDDDDDDDDDDD....",
+      "..BBBBBBBBBBBBBBBB..",
+      ".BBBBBSBBBBBBBBBBBB.",
+      "BBBBBBBBBSBBBBBBBBBB",
+      "BBBBBBBBBBBBBBBBBBBB",
+      ".BBBBBSBBBBBSBBBBBB.",
+      "..BBBBBBBBBBBBBBBB..",
+      "...BBBBBBBBBBBBBB...",
+      "..YYYYYY....YYYYYY..",
+      ".YYYYYYYY..YYYYYYYY.",
+      "..YYYYYY....YYYYYY.."
+    ];
+
+    function drawWatcher(c, cx, bottom, p) {
+      const x0 = Math.round(cx - (WATCH_GRID[0].length / 2) * p);
+      const y0 = Math.round(bottom - WATCH_GRID.length * p);
+      WATCH_GRID.forEach((row, r) => {
+        for (let i = 0; i < row.length; i++) {
+          const color = WATCH_PAL[row[i]];
+          if (!color) continue;
+          c.fillStyle = color;
+          c.fillRect(x0 + i * p, y0 + r * p, p, p);
+        }
+      });
+    }
+
+    const $ = id => document.getElementById(id);
+    const canvas = $('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const container = $('canvas-container');
+    const W = 180, H = 230;
+    const BEST_KEY = 'duck_ramen_best';
+
     let state = 'START';
     let score = 0, bowls = 0, lives = 3;
     let noodle = 100, boil = 22, boilMax = 22, topping = null, toppingDone = false;
-    let watch = 'AWAY', watchTime = 2, watchElapsed = 0;
+    let watch = 'AWAY', watchTime = 2, watchElapsed = 0, doubleCheckQueued = false;
     let holding = false, needRelease = false, eating = false, streak = 0, scoreFrac = 0;
     let slurpTimer = 0, stepTimer = 0, clock = 0, lastTime = 0, shake = 0, caughtTimer = 0;
-    let texts = [], view = { w: 0, h: 0, s: 1, x: 0, y: 0 };
+    let peekProgress = 0;
+    let texts = [], view = { w: 0, h: 0, s: 1, x: 0, y: 0, dpr: 1 };
     let best = 0;
+
+    const PEEK_QUOTES = ['냐하', '먹고싶어?', '나이쓰 ..', '다 그만두자'];
+    const randomQuote = () => PEEK_QUOTES[Math.floor(Math.random() * PEEK_QUOTES.length)];
+
     try { best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) {}
 
     function resize() {
       const dpr = window.devicePixelRatio || 1;
-      view.w = container.clientWidth; view.h = container.clientHeight;
+      view.w = container.clientWidth;
+      view.h = container.clientHeight;
       canvas.width = Math.round(view.w * dpr);
       canvas.height = Math.round(view.h * dpr);
       view.dpr = dpr;
-      view.s = Math.min(view.w / W, (view.h - 54) / H);
+      view.s = Math.min(view.w / W, (view.h - 52) / H);
       view.x = (view.w - W * view.s) / 2;
-      view.y = 54 + (view.h - 54 - H * view.s) * 0.6;
+      view.y = 52 + (view.h - 52 - H * view.s) * 0.6;
+    }
+
+    function updateHeartsUI() {
+      const el = $('hud-hearts');
+      el.innerHTML = '';
+      for (let i = 0; i < 3; i++) {
+        const active = i < lives;
+        const heart = document.createElement('span');
+        heart.className = 'inline-block text-base sm:text-lg leading-none';
+        heart.style.color = active ? '#f44755' : '#cbd5e1';
+        heart.style.textShadow = active ? '2px 2px 0px #23222b' : 'none';
+        heart.textContent = '♥';
+        el.appendChild(heart);
+      }
     }
 
     function updateHUD() {
@@ -448,7 +538,6 @@
       $('hud-score').textContent = String(score).padStart(5, '0');
       $('hud-bowls').textContent = bowls;
       $('hud-best').textContent = String(best).padStart(5, '0');
-      $('hud-hearts').innerHTML = [0, 1, 2].map(i => `<span style="color:${i < lives ? '#ff5c6c' : '#cbd5e1'}">♥</span>`).join('');
     }
 
     function say(text, x, y, color = '#ffffff', size = 10, life = 1) {
@@ -463,20 +552,31 @@
       topping = Math.random() < 0.5 ? 'egg' : 'kimchi';
     }
 
-    function setAway() {
+    function setAway(customTime = null) {
       watch = 'AWAY';
       watchElapsed = 0;
-      watchTime = Math.max(0.7, 1.4 - bowls * 0.07) + Math.random() * Math.max(1.2, 2.4 - bowls * 0.1);
+      watchTime = customTime !== null ? customTime : (Math.max(0.7, 1.4 - bowls * 0.07) + Math.random() * Math.max(1.2, 2.4 - bowls * 0.1));
+    }
+
+    function openLook(duration = null) {
+      watch = 'LOOK';
+      watchElapsed = 0;
+      watchTime = duration !== null ? duration : (0.95 + Math.random() * 1.05);
+      sfx.playTone(420, 'square', 0.1, 0, 0.16, 300);
+      sfx.playTone(380, 'square', 0.12, 0.11, 0.16, 240);
+      texts = [];
+      say(randomQuote(), 134, 42, '#ffffff', 12, 1.0);
     }
 
     function startGame() {
       sfx.init();
       score = 0; bowls = 0; lives = 3; streak = 0; scoreFrac = 0; texts = [];
       holding = false; needRelease = false; eating = false; caughtTimer = 0; shake = 0;
+      peekProgress = 0; doubleCheckQueued = false;
       newBowl();
-      setAway();
-      watchTime = 2.5;
+      setAway(2.4);
       updateHUD();
+      updateHeartsUI();
       ['start-overlay', 'pause-overlay', 'gameover-overlay'].forEach(id => $(id).classList.add('hidden'));
       if (document.activeElement) document.activeElement.blur();
       state = 'PLAYING';
@@ -487,18 +587,19 @@
       streak = 0;
       eating = false;
       needRelease = holding;
-      updateHUD();
+      updateHeartsUI();
       if (lives <= 0) gameOver(reason);
     }
 
     function caught() {
       watch = 'CAUGHT';
+      doubleCheckQueued = false;
       caughtTimer = 1.5;
       shake = 0.4;
       sfx.playTone(700, 'sawtooth', 0.18, 0, 0.18, 250);
       sfx.playTone(600, 'sawtooth', 0.25, 0.2, 0.18, 180);
       texts = [];
-      say('꽥!! 딱 걸렸어!', W / 2, 34, '#ff6b7b', 14, 1.4);
+      say(randomQuote(), W / 2, 34, '#ff5765', 14, 1.4);
       loseLife('야식 금지!!');
     }
 
@@ -511,42 +612,53 @@
       $('final-bowls').textContent = bowls + ' 그릇';
       $('final-best').textContent = best.toLocaleString() + ' PTS';
       const url = location.origin + location.pathname;
-      $('btn-share-x').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(`🍜 또리의 몰래 라면먹기 🦆\n라면 ${bowls}그릇 몰래 먹고 ${score.toLocaleString()}점 달성!\n\n${url}`);
+      $('btn-share-x').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(`🍜 또리의 몰래 라면먹기 👀\n라면 ${bowls}그릇 몰래 먹고 ${score.toLocaleString()}점 달성!\n\n${url}`);
       $('save-status').textContent = '';
-      setTimeout(() => { if (state === 'OVER') $('gameover-overlay').classList.remove('hidden'); }, 1100);
+      setTimeout(() => { if (state === 'OVER') $('gameover-overlay').classList.remove('hidden'); }, 1050);
     }
-
     function updateWatcher(dt) {
       watchElapsed += dt;
+
       if (watch === 'AWAY') {
         if (watchElapsed >= watchTime) {
+          if (doubleCheckQueued) {
+            doubleCheckQueued = false;
+            openLook(0.85 + Math.random() * 0.55);
+            return;
+          }
           watch = 'WARN';
           watchElapsed = 0;
           watchTime = Math.max(0.45, 0.95 - bowls * 0.05) + Math.random() * 0.25;
           stepTimer = 0;
-          say('뚜벅뚜벅…', 140, 45, '#ffd43b', 11, watchTime);
+          say('뚜벅뚜벅…', 138, 44, '#ffca3a', 11, watchTime);
         }
       } else if (watch === 'WARN') {
         stepTimer -= dt;
-        if (stepTimer <= 0) { sfx.playTone(110, 'triangle', 0.07, 0, 0.25, 60); stepTimer = 0.22; }
+        if (stepTimer <= 0) {
+          sfx.playTone(110, 'triangle', 0.07, 0, 0.25, 60);
+          stepTimer = 0.22;
+        }
         if (watchElapsed >= watchTime) {
-          const fake = bowls >= 1 && Math.random() < 0.25;
-          if (fake) {
-            say('…그냥 갔나?', 140, 45, '#e2e8f0', 10, 0.9);
+          const fakeStep = bowls >= 1 && Math.random() < 0.25;
+          if (fakeStep) {
+            say('…그냥 갔나?', 138, 44, '#cbd5e1', 10, 0.9);
             setAway();
           } else {
-            watch = 'LOOK';
-            watchElapsed = 0;
-            watchTime = 0.9 + Math.random() * 1.0;
-            sfx.playTone(420, 'square', 0.1, 0, 0.16, 300);
-            sfx.playTone(380, 'square', 0.12, 0.11, 0.16, 240);
-            texts = [];
-            say('꽥?', 140, 45, '#ffffff', 14, 0.8);
+            openLook();
           }
         }
       } else if (watch === 'LOOK') {
-        if (holding && watchElapsed > 0.18) caught();
-        else if (watchElapsed >= watchTime) setAway();
+        if (holding && watchElapsed > 0.18) {
+          caught();
+        } else if (watchElapsed >= watchTime) {
+          if (bowls >= 1 && Math.random() < 0.30) {
+            doubleCheckQueued = true;
+            say('…갔나?', 138, 44, '#cbd5e1', 10, 0.45);
+            setAway(0.38);
+          } else {
+            setAway();
+          }
+        }
       }
     }
 
@@ -554,6 +666,10 @@
       if (state === 'PAUSED') return;
       clock += dt;
       shake = Math.max(0, shake - dt);
+
+      const targetPeek = (watch === 'LOOK' || watch === 'CAUGHT') ? 1 : (watch === 'WARN' ? 0.22 : 0);
+      peekProgress += (targetPeek - peekProgress) * Math.min(1, dt * 15);
+
       texts.forEach(t => { t.life -= dt; t.y -= 6 * dt; });
       texts = texts.filter(t => t.life > 0);
       if (state !== 'PLAYING') return;
@@ -575,12 +691,13 @@
         noodle -= 14 * dt;
         scoreFrac += 60 * mult * dt;
         const whole = Math.floor(scoreFrac);
-        score += whole; scoreFrac -= whole;
+        score += whole;
+        scoreFrac -= whole;
         slurpTimer -= dt;
         if (slurpTimer <= 0) {
           sfx.playTone(260 + Math.random() * 80, 'sawtooth', 0.08, 0, 0.07, 620);
           texts = texts.filter(t => !t.slurp);
-          say(mult > 1 ? `후루룩! x${mult}` : '후루룩', 60, 82, mult === 3 ? '#ff6b7b' : mult === 2 ? '#ffd43b' : '#ffffff', 9 + mult, 0.6);
+          say(mult > 1 ? `후루룩! x${mult}` : '후루룩', 60, 82, mult === 3 ? '#ff5765' : mult === 2 ? '#ffca3a' : '#ffffff', 9 + mult, 0.6);
           texts[texts.length - 1].slurp = true;
           slurpTimer = 0.32;
         }
@@ -588,7 +705,7 @@
           toppingDone = true;
           score += 300;
           sfx.playGoldCap();
-          say(topping === 'egg' ? '계란 냠! +300' : '김치 냠! +300', 60, 58, '#38d9a9', 12, 1.2);
+          say(topping === 'egg' ? '계란 냠! +300' : '김치 냠! +300', 60, 58, '#34d399', 12, 1.2);
         }
         updateHUD();
       } else {
@@ -601,7 +718,7 @@
         score += bonus;
         bowls += 1;
         sfx.playMicBonus();
-        say(`${bowls}그릇 클리어! +${bonus}`, W / 2, 56, '#ffd43b', 14, 1.6);
+        say(`${bowls}그릇 클리어! +${bonus}`, W / 2, 56, '#ffca3a', 14, 1.6);
         newBowl();
         needRelease = holding;
         updateHUD();
@@ -610,61 +727,90 @@
 
       boil -= dt;
       if (boil <= 0) {
-        say('라면이 불었어! ♥-1', W / 2, 56, '#ff6b7b', 13, 1.6);
+        say('라면이 불었어! ♥-1', W / 2, 56, '#ff5765', 13, 1.6);
         sfx.playMiss();
         loseLife('라면이 퉁퉁 불었어요!');
         if (state === 'PLAYING') newBowl();
       }
     }
 
-    function box(x, y, w, h, color) { ctx.fillStyle = color; ctx.fillRect(x, y, w, h); }
+    function box(x, y, w, h, color) {
+      ctx.fillStyle = color;
+      ctx.fillRect(x, y, w, h);
+    }
 
     function drawDoor() {
       const x = 112, y = 56, w = 60, h = 118;
-      box(x - 5, y - 5, w + 10, h + 5, '#26293a');
-      box(x - 3, y - 3, w + 6, h + 3, '#b07d56');
+      box(x - 5, y - 5, w + 10, h + 5, '#23222b');
+      box(x - 3, y - 3, w + 6, h + 3, '#a47148');
+
       const open = watch === 'LOOK' || watch === 'CAUGHT';
-      if (open) {
-        box(x, y, w, h, '#fff3bf');
+      const jitter = watch === 'WARN' ? Math.round(Math.sin(clock * 40)) : 0;
+      const doorSlide = open ? Math.round(28 * peekProgress) : (watch === 'WARN' ? 8 + jitter : 0);
+
+      box(x, y, w, h, '#ffe9a8');
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+
+      if (peekProgress > 0.02 || open) {
         const hop = watch === 'CAUGHT' ? Math.round(Math.abs(Math.sin(clock * 18)) * 4) : 0;
-        drawWatcher(ctx, x + 30, 160 - hop, 3);
-        box(x + w - 8, y, 8, h, '#7f4f24');
-        if (watch === 'CAUGHT') { box(x + 28, y + 4, 5, 14, '#ff5c6c'); box(x + 28, y + 21, 5, 5, '#ff5c6c'); }
-      } else {
-        const gap = watch === 'WARN' ? 6 : 0;
-        const jitter = watch === 'WARN' ? Math.round(Math.sin(clock * 40)) : 0;
-        box(x, y, w, h, '#fff3bf');
-        box(x + gap + jitter, y, w - gap, h, '#936639');
+        const peekX = Math.round(x + 36 - 21 * peekProgress);
+        drawWatcher(ctx, peekX, 166 - hop, 2.5);
+      }
+
+      const doorX = x + doorSlide;
+      const doorW = w - doorSlide;
+      if (doorW > 0) {
+        box(doorX, y, doorW, h, '#8a5a2b');
         for (const py of [y + 10, y + 64]) {
-          box(x + gap + 10 + jitter, py, w - gap - 20, 42, '#7f4f24');
-          box(x + gap + 13 + jitter, py + 3, w - gap - 26, 36, '#a68a64');
+          if (doorW > 14) {
+            box(doorX + 8, py, doorW - 14, 42, '#6f4518');
+            if (doorW > 20) box(doorX + 11, py + 3, doorW - 20, 36, '#9c6a36');
+          }
         }
-        box(x + gap + 5 + jitter, y + 56, 5, 5, '#ffd43b');
+        if (doorW > 10) box(doorX + 5, y + 56, 5, 5, '#ffca3a');
+      }
+      ctx.restore();
+
+      if (watch === 'CAUGHT') {
+        box(x + 13, y + 4, 5, 14, '#f44755');
+        box(x + 13, y + 21, 5, 5, '#f44755');
       }
     }
 
     function drawBowl() {
       const cx = 60;
-      box(cx - 30, 163, 60, 7, '#26293a');
-      box(cx - 28, 165, 56, 5, '#f76707');
+      box(cx - 30, 163, 60, 7, '#23222b');
+      box(cx - 28, 165, 56, 5, '#e85d26');
       const height = Math.ceil(noodle / 100 * 5);
       for (let i = 0; i < height; i++) {
         const w = 48 - i * 7;
-        for (let x = 0; x < w; x += 4) box(cx - w / 2 + x, 165 - i * 2 + ((x / 4 + i) % 2), 4, 2, (x / 4 + i) % 3 ? '#ffe066' : '#fcc419');
+        for (let x = 0; x < w; x += 4) {
+          box(cx - w / 2 + x, 165 - i * 2 + ((x / 4 + i) % 2), 4, 2, (x / 4 + i) % 3 ? '#ffe066' : '#f4b41a');
+        }
       }
       if (!toppingDone) {
-        if (topping === 'egg') { box(cx + 8, 157, 16, 9, '#ffffff'); box(cx + 12, 159, 8, 5, '#ffb703'); }
-        else { box(cx + 9, 158, 14, 8, '#fa5252'); box(cx + 12, 156, 6, 3, '#fd7e14'); box(cx + 14, 161, 4, 3, '#94d82d'); }
+        if (topping === 'egg') {
+          box(cx + 8, 157, 16, 9, '#ffffff');
+          box(cx + 12, 159, 8, 5, '#ffb703');
+        } else {
+          box(cx + 9, 158, 14, 8, '#d62828');
+          box(cx + 12, 156, 6, 3, '#f77f00');
+          box(cx + 14, 161, 4, 3, '#a7c957');
+        }
       }
       [[-34, 68], [-33, 66], [-31, 62], [-28, 56], [-23, 46]].forEach(([dx, w], i) => {
-        box(cx + dx - 1, 169 + i * 4, w + 2, 4, '#26293a');
-        box(cx + dx + 1, 169 + i * 4, w - 2, 4, i === 1 ? '#ffffff' : '#ff5c6c');
+        box(cx + dx - 1, 169 + i * 4, w + 2, 4, '#23222b');
+        box(cx + dx + 1, 169 + i * 4, w - 2, 4, i === 1 ? '#ffffff' : '#e63946');
       });
-      box(cx - 14, 189, 28, 3, '#26293a');
+      box(cx - 14, 189, 28, 3, '#23222b');
       if (!eating) {
         for (let k = -1; k <= 1; k++) {
           const rise = (clock * 14 + (k + 1) * 7) % 20;
-          box(cx - 22 + k * 5 + Math.round(Math.sin(clock * 3 + k) * 2), 156 - rise, 2, 4, 'rgba(255,255,255,0.6)');
+          box(cx - 22 + k * 5 + Math.round(Math.sin(clock * 3 + k) * 2), 156 - rise, 2, 4, 'rgba(255,255,255,0.5)');
         }
       }
     }
@@ -672,66 +818,81 @@
     function render() {
       ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
       ctx.imageSmoothingEnabled = false;
-      box(0, 0, view.w, view.h, '#3b426b');
+      box(0, 0, view.w, view.h, '#2b2d52');
       const floorY = view.y + 174 * view.s;
-      box(0, floorY, view.w, view.h - floorY, '#5c4033');
+      box(0, floorY, view.w, view.h - floorY, '#4a3426');
 
       ctx.save();
       const sx = shake > 0 ? Math.sin(clock * 70) * 5 : 0;
       ctx.translate(view.x + sx, view.y);
       ctx.scale(view.s, view.s);
 
-      // 창문과 달
-      box(14, 22, 52, 40, '#26293a'); box(17, 25, 46, 34, '#1b2042');
-      box(44, 30, 10, 10, '#ffe066'); box(48, 28, 9, 9, '#1b2042');
-      box(23, 33, 2, 2, '#fff'); box(33, 48, 2, 2, '#fff'); box(54, 50, 2, 2, '#fff');
-      box(39, 25, 2, 34, '#26293a'); box(17, 41, 46, 2, '#26293a');
+      box(14, 22, 52, 40, '#23222b');
+      box(17, 25, 46, 34, '#101433');
+      box(44, 30, 10, 10, '#ffe58a');
+      box(48, 28, 9, 9, '#101433');
+      box(23, 33, 2, 2, '#fff');
+      box(33, 48, 2, 2, '#fff');
+      box(54, 50, 2, 2, '#fff');
+      box(39, 25, 2, 34, '#23222b');
+      box(17, 41, 46, 2, '#23222b');
 
       drawDoor();
 
       const bob = eating ? Math.round(Math.sin(clock * 22)) * 2 : 0;
       drawDdory(ctx, 60, 190 + bob, 3, eating);
 
-      // 상
-      box(2, 188, 122, 8, '#26293a'); box(4, 190, 118, 5, '#d49a6a');
-      box(12, 196, 8, 22, '#936639'); box(106, 196, 8, 22, '#936639');
-      ctx.save(); ctx.translate(0, -1); drawBowl(); ctx.restore();
+      box(2, 188, 122, 8, '#23222b');
+      box(4, 190, 118, 5, '#c98b4b');
+      box(12, 196, 8, 22, '#8a5a2b');
+      box(106, 196, 8, 22, '#8a5a2b');
+      ctx.save();
+      ctx.translate(0, -1);
+      drawBowl();
+      ctx.restore();
 
       if (eating) {
         for (let k = 0; k < 3; k++) {
-          for (let y = 148; y < 165; y += 2) box(52 + k * 7 + Math.round(Math.sin(y / 3 + clock * 25 + k)), y + bob, 2, 2, '#ffe066');
+          for (let y = 148; y < 165; y += 2) {
+            box(52 + k * 7 + Math.round(Math.sin(y / 3 + clock * 25 + k)), y + bob, 2, 2, '#ffe066');
+          }
         }
-        box(86, 152, 3, 22, '#26293a'); box(91, 150, 3, 22, '#26293a');
+        box(86, 152, 3, 22, '#23222b');
+        box(91, 150, 3, 22, '#23222b');
       }
 
       ctx.textAlign = 'center';
       const write = (text, x, y, color, size) => {
-        ctx.font = `bold ${size}px "Galmuri11", "DungGeunMo", sans-serif`;
-        ctx.fillStyle = '#26293a'; ctx.fillText(text, x + 1, y + 1);
-        ctx.fillStyle = color; ctx.fillText(text, x, y);
+        ctx.font = `bold ${size}px "DungGeunMo", "Press Start 2P", monospace`;
+        ctx.fillStyle = '#23222b';
+        ctx.fillText(text, x + 1, y + 1);
+        ctx.fillStyle = color;
+        ctx.fillText(text, x, y);
       };
       if (state === 'PLAYING' && !eating && watch === 'LOOK') write('난 안 먹었어 ♪', 60, 76, '#ffffff', 10);
       if (state === 'PLAYING' && needRelease && holding && watch !== 'CAUGHT') write('손을 뗐다가 다시!', 60, 214, '#ffffff', 10);
       texts.forEach(t => {
-        ctx.font = `bold ${t.size}px "Galmuri11", "DungGeunMo", sans-serif`;
+        ctx.font = `bold ${t.size}px "DungGeunMo", "Press Start 2P", monospace`;
         const half = ctx.measureText(t.text).width / 2 + 3;
         write(t.text, Math.max(half, Math.min(W - half, t.x)), t.y, t.color, t.size);
       });
       ctx.restore();
 
-      // 상단 상태 게이지 바
       const bar = (y, label, ratio, color) => {
         ctx.textAlign = 'left';
-        ctx.font = 'bold 12px "Galmuri11", "DungGeunMo", sans-serif';
-        ctx.fillStyle = '#26293a'; ctx.fillText(label, 13, y + 12);
-        ctx.fillStyle = '#ffffff'; ctx.fillText(label, 12, y + 11);
-        const x = 84, w = view.w - x - 14;
-        box(x, y, w, 14, '#26293a');
-        box(x + 2, y + 2, w - 4, 10, '#1e2238');
-        box(x + 3, y + 3, (w - 6) * Math.max(0, ratio), 8, color);
+        ctx.font = 'bold 12px "DungGeunMo", "Press Start 2P", monospace';
+        ctx.fillStyle = '#23222b';
+        ctx.fillText(label, 13, y + 12);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillText(label, 12, y + 11);
+
+        const x = 80;
+        const w = Math.min(130, Math.max(96, Math.round(view.w * 0.33)));
+        box(x, y, w, 13, '#23222b');
+        box(x + 3, y + 3, (w - 6) * Math.max(0, ratio), 7, color);
       };
-      bar(10, '🍜 라면', noodle / 100, '#ffd43b');
-      bar(31, '⏱ 불기까지', boil / boilMax, boil < 6 ? '#ff5c6c' : '#38d9a9');
+      bar(10, '🍜 라면', noodle / 100, '#ffca3a');
+      bar(29, '⏱ 불기까지', boil / boilMax, boil < 6 ? '#f44755' : '#34d399');
     }
 
     function loop(ts) {
@@ -752,6 +913,7 @@
       if (!holding) { needRelease = false; eating = false; }
       $('btn-eat').classList.toggle('pressed', holding);
     }
+
     [canvas, $('btn-eat')].forEach(el => {
       el.addEventListener('pointerdown', e => { e.preventDefault(); press(e.pointerId); });
       el.addEventListener('contextmenu', e => e.preventDefault());
@@ -767,6 +929,7 @@
       state = 'PAUSED';
       $('pause-overlay').classList.remove('hidden');
     }
+
     function resumeGame() {
       if (state !== 'PAUSED') return;
       sfx.init();
@@ -797,20 +960,37 @@
 
     $('btn-save-score').addEventListener('click', () => {
       const card = document.createElement('canvas');
-      card.width = 600; card.height = 340;
+      card.width = 600;
+      card.height = 340;
       const c = card.getContext('2d');
-      c.fillStyle = '#dff2fe'; c.fillRect(0, 0, 600, 340);
-      c.fillStyle = '#fffef9'; c.fillRect(24, 24, 552, 292);
-      c.strokeStyle = '#26293a'; c.lineWidth = 6; c.strokeRect(24, 24, 552, 292);
-      const line = (text, y, color, size) => { c.fillStyle = color; c.font = `bold ${size}px "DungGeunMo", sans-serif`; c.fillText(text, 52, y); };
-      line('또리의 몰래 라면먹기!', 80, '#ff5c6c', 28);
-      line(`최종 점수 : ${score.toLocaleString()} PTS`, 132, '#26293a', 23);
-      line(`몰래 먹은 라면 : ${bowls} 그릇`, 174, '#228be6', 23);
-      line(`최고 기록 : ${best.toLocaleString()} PTS`, 216, '#e0a800', 23);
-      line('Made by @dorydory_kk', 264, '#64748b', 15);
-      line(location.origin + location.pathname, 290, '#64748b', 13);
-      drawDdory(c, 435, 240, 4, true);
-      drawWatcher(c, 525, 240, 4);
+      c.imageSmoothingEnabled = false;
+
+      c.fillStyle = '#181824';
+      c.fillRect(0, 0, 600, 340);
+      c.fillStyle = '#fffdf7';
+      c.fillRect(24, 24, 552, 292);
+      c.strokeStyle = '#23222b';
+      c.lineWidth = 6;
+      c.strokeRect(24, 24, 552, 292);
+
+      c.fillStyle = '#f44755';
+      c.font = 'bold 28px "DungGeunMo", monospace';
+      c.fillText('또리의 몰래 라면먹기!', 52, 78);
+
+      c.fillStyle = '#23222b';
+      c.font = 'bold 24px "DungGeunMo", monospace';
+      c.fillText(`최종 점수 : ${score.toLocaleString()} PTS`, 52, 138);
+      c.fillStyle = '#3b82f6';
+      c.fillText(`몰래 먹은 라면 : ${bowls} 그릇`, 52, 184);
+      c.fillStyle = '#d49b17';
+      c.fillText(`최고 기록 : ${best.toLocaleString()} PTS`, 52, 230);
+
+      c.fillStyle = '#6b7280';
+      c.font = '15px "DungGeunMo", monospace';
+      c.fillText(window.location.href, 52, 286);
+
+      drawDdory(c, 435, 275, 3.6, true);
+      drawWatcher(c, 525, 272, 3.2);
 
       card.toBlob(async blob => {
         if (!blob) return;
@@ -832,12 +1012,14 @@
 
     (function preview() {
       const c = $('previewCanvas').getContext('2d');
-      drawDdory(c, 56, 76, 2, true);
-      drawWatcher(c, 142, 74, 3);
+      c.imageSmoothingEnabled = false;
+      drawDdory(c, 54, 96, 2.3, true);
+      drawWatcher(c, 132, 92, 2.5);
     })();
 
     newBowl();
     updateHUD();
+    updateHeartsUI();
     resize();
     requestAnimationFrame(loop);
   </script>

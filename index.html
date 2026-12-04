@@ -390,18 +390,20 @@
     ];
 
     function drawDuckCharacter(ctx, centerX, bottomY, pixelSize) {
+      const ps = Math.max(1, Math.round(pixelSize));
       const rows = DUCK_BASE_GRID.length;
       const cols = DUCK_BASE_GRID[0].length;
-      const startX = Math.round(centerX - (cols * pixelSize) / 2);
-      const startY = Math.round(bottomY - rows * pixelSize);
+      const startX = Math.round(centerX - (cols * ps) / 2);
+      const startY = Math.round(bottomY - rows * ps);
 
       for (let r = 0; r < rows; r++) {
         const rowStr = DUCK_BASE_GRID[r];
+        const py = startY + r * ps;
         for (let c = 0; c < cols; c++) {
           const color = DUCK_PALETTE[rowStr[c]];
           if (!color) continue;
           ctx.fillStyle = color;
-          ctx.fillRect(startX + c * pixelSize, startY + r * pixelSize, pixelSize, pixelSize);
+          ctx.fillRect(startX + c * ps, py, ps, ps);
         }
       }
     }
@@ -415,14 +417,20 @@
     };
 
     function drawDdory(c, cx, bottom, p, yum) {
-      drawDuckCharacter(c, cx, bottom, p);
+      const ps = Math.max(1, Math.round(p));
+      drawDuckCharacter(c, cx, bottom, ps);
       if (!yum) return;
-      const x0 = Math.round(cx - 13 * p), y0 = Math.round(bottom - DUCK_BASE_GRID.length * p);
+      const cols = DUCK_BASE_GRID[0].length;
+      const rows = DUCK_BASE_GRID.length;
+      const x0 = Math.round(cx - (cols * ps) / 2);
+      const y0 = Math.round(bottom - rows * ps);
       Object.entries(YUM_PATCH).forEach(([r, row]) => {
+        const rNum = Number(r);
+        const py = y0 + rNum * ps;
         for (let i = 0; i < row.length; i++) {
           if (!DUCK_PALETTE[row[i]]) continue;
           c.fillStyle = DUCK_PALETTE[row[i]];
-          c.fillRect(x0 + i * p, y0 + r * p, p, p);
+          c.fillRect(x0 + i * ps, py, ps, ps);
         }
       });
     }
@@ -468,16 +476,19 @@
       "....OOOOOO....OOOOOO...."
     ];
 
-    function drawWatcher(c, cx, bottom, p) {
-      const ps = Math.max(1, Math.round(p));
-      const x0 = Math.round(cx - (WATCH_GRID[0].length * ps) / 2);
-      const y0 = Math.round(bottom - WATCH_GRID.length * ps);
+        function drawWatcher(c, cx, bottom, p) {
+      const ps = Math.max(1, Math.round(p) + 1);
+      const rows = WATCH_GRID.length;
+      const cols = WATCH_GRID[0].length;
+      const x0 = Math.round(cx - (cols * ps) / 2);
+      const y0 = Math.round(bottom - rows * ps);
       WATCH_GRID.forEach((row, r) => {
+        const py = y0 + r * ps;
         for (let i = 0; i < row.length; i++) {
           const color = WATCH_PAL[row[i]];
           if (!color) continue;
           c.fillStyle = color;
-          c.fillRect(x0 + i * ps, y0 + r * ps, ps, ps);
+          c.fillRect(x0 + i * ps, py, ps, ps);
         }
       });
     }

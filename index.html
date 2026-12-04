@@ -93,12 +93,6 @@
       box-shadow: inset -4px -4px 0px #d49b17, inset 4px 4px 0px #ffe699, 0 4px 0px var(--pixel-border);
     }
 
-    .pixel-btn-blue {
-      background-color: #4cc9f0;
-      color: #14141f;
-      box-shadow: inset -4px -4px 0px #2b93b5, inset 4px 4px 0px #90e0ef, 0 4px 0px var(--pixel-border);
-    }
-
     .pixel-btn-green {
       background-color: #34d399;
       color: #14141f;
@@ -185,7 +179,7 @@
 
       <div class="flex items-center gap-2">
         <div id="hud-hearts" class="flex items-center gap-1" aria-label="남은 목숨"></div>
-        <button id="btn-sound" type="button" class="pixel-btn pixel-btn-gold w-9 h-9 text-sm" title="효과음 켜기/끄기">
+        <button id="btn-sound" type="button" class="pixel-btn pixel-btn-gold w-9 h-9 text-sm" title="소리">
           🔊
         </button>
       </div>
@@ -195,7 +189,7 @@
       <canvas id="gameCanvas"></canvas>
 
       <div id="start-overlay" class="absolute inset-0 bg-[#181824]/80 flex flex-col items-center justify-center p-4 z-30">
-        <div class="pixel-box p-4 sm:p-6 max-w-[360px] w-full flex flex-col items-center text-center gap-3 sm:gap-4">
+        <div class="pixel-box p-4 sm:p-6 max-w-[350px] w-full flex flex-col items-center text-center gap-3 sm:gap-4">
           <div class="bg-[#23222b] text-[#ffca3a] px-3 py-1 text-xs tracking-widest">
             PIXEL ARCADE
           </div>
@@ -209,21 +203,21 @@
           </div>
 
           <div class="text-xs sm:text-sm text-gray-700 space-y-1.5 bg-[#f4f1ea] border-2 border-[#23222b] p-3 w-full text-left">
-            <p>🍜 <b>꾹 누르면</b> 후루룩! 피버 시 <b>점수 x4</b></p>
-            <p>🌶 너무 오래 들이키면 <b>사레(기침)</b> 주의!</p>
-            <p>👣 <b>돌벅돌벅</b> 발소리와 문틈을 보세요!</p>
-            <p>👀 감시자가 볼 땐 <span class="text-[#f44755] font-bold">손 떼기!</span></p>
+            <p>🍜 <b>꾹 누르기</b> : 후루룩! (연속 x3)</p>
+            <p>👣 <b>돌벅돌벅</b> : 문틈 주시!</p>
+            <p>👀 감시자 등장 시 <span class="text-[#f44755] font-bold">손 떼기!</span></p>
+            <p>⏱ 면이 불기 전에 클리어!</p>
           </div>
 
           <button id="btn-start" type="button" class="pixel-btn pixel-btn-red w-full py-3.5 text-lg sm:text-xl font-bold animate-pixel-bounce">
-            ▶ 게임 시작
+            ▶ 시작하기
           </button>
         </div>
       </div>
 
       <div id="pause-overlay" class="hidden absolute inset-0 bg-[#181824]/85 flex flex-col items-center justify-center p-4 z-30">
-        <div class="pixel-box p-5 sm:p-6 max-w-[320px] w-full flex flex-col items-center text-center gap-4">
-          <h2 class="text-2xl font-bold text-[#23222b]">잠깐 멈췄어요</h2>
+        <div class="pixel-box p-5 max-w-[300px] w-full flex flex-col items-center text-center gap-4">
+          <h2 class="text-2xl font-bold text-[#23222b]">일시정지</h2>
           <button id="btn-resume" type="button" class="pixel-btn pixel-btn-green w-full py-3.5 text-lg font-bold">
             ▶ 계속하기
           </button>
@@ -231,7 +225,7 @@
       </div>
 
       <div id="gameover-overlay" class="hidden absolute inset-0 bg-[#181824]/85 flex flex-col items-center justify-center p-4 z-30">
-        <div class="pixel-box p-5 sm:p-6 max-w-[350px] w-full flex flex-col items-center text-center gap-3">
+        <div class="pixel-box p-5 max-w-[340px] w-full flex flex-col items-center text-center gap-3">
           <div class="bg-[#f44755] text-white border-2 border-[#23222b] px-3 py-1 text-sm font-bold">
             GAME OVER
           </div>
@@ -239,11 +233,11 @@
 
           <div class="w-full bg-[#f4f1ea] border-4 border-[#23222b] p-3 space-y-2 text-sm">
             <div class="flex justify-between items-center">
-              <span class="text-gray-600">최종 점수</span>
+              <span class="text-gray-600">점수</span>
               <span id="final-score" class="text-lg font-bold text-[#f44755]">0</span>
             </div>
             <div class="flex justify-between items-center">
-              <span class="text-gray-600">몰래 먹은 라면</span>
+              <span class="text-gray-600">클리어</span>
               <span id="final-bowls" class="text-lg font-bold text-[#3b82f6]">0 그릇</span>
             </div>
             <div class="flex justify-between items-center border-t-2 border-dashed border-gray-400 pt-2">
@@ -258,11 +252,11 @@
 
           <div class="w-full grid grid-cols-2 gap-2 pt-1">
             <button id="btn-save-score" type="button" class="pixel-btn pixel-btn-green w-full py-2.5 text-xs font-bold">
-              📷 점수 저장
+              📷 저장
             </button>
             <a id="btn-share-x" href="https://x.com/intent/tweet" target="_blank" rel="noopener noreferrer" class="pixel-btn pixel-btn-dark w-full py-2.5 text-xs font-bold gap-1">
               <span>𝕏</span>
-              <span> 공유</span>
+              <span>공유</span>
             </a>
           </div>
           <p id="save-status" class="text-[11px] text-[#059669] min-h-[16px]"></p>
@@ -319,15 +313,16 @@
         } catch (err) {}
       }
 
+      /* 3. 돌벅돌벅 발소리 효과음 */
       playFootstep(stepIdx) {
-        const baseFreq = stepIdx % 2 === 0 ? 115 : 92;
-        this.playTone(baseFreq, 'triangle', 0.08, 0, 0.28, 42);
-        this.playTone(baseFreq * 1.5, 'square', 0.03, 0.01, 0.08, 55);
+        const baseFreq = stepIdx % 2 === 0 ? 118 : 94;
+        this.playTone(baseFreq, 'triangle', 0.08, 0, 0.28, 44);
+        this.playTone(baseFreq * 1.4, 'square', 0.03, 0.01, 0.08, 52);
       }
 
-      playChoke() {
-        this.playTone(340, 'sawtooth', 0.08, 0, 0.14, 180);
-        this.playTone(310, 'sawtooth', 0.1, 0.11, 0.14, 150);
+      playGoldCap() {
+        const notes = [659.25, 880.00, 1174.66];
+        notes.forEach((f, idx) => this.playTone(f, 'square', 0.09, idx * 0.055, 0.14));
       }
 
       playMicBonus() {
@@ -415,21 +410,33 @@
 
     const eye = inner => '...C' + inner + 'C...';
     const YUM_PATCH = {
-      14: eye('WWWWWWWWWWWWWWWWWW'),
-      15: eye('WEEWWWWWWWWWWWWEEW'),
-      16: eye('WWWEEWWWWWWWWEEWWW'),
-      17: eye('WEEWWWWWWWWWWWWEEW')
+      15: eye('WWWWWWWWWWWWWWWWWW'),
+      16: eye('WEEWWWWWWWWWWWWEEW'),
+      17: eye('WWWEEWWWWWWWWEEWWW'),
+      18: eye('WEEWWWWWWWWWWWWEEW'),
+      19: eye('WWWWWWWWWWWWWWWWWW')
     };
 
-    function drawDdory(c, cx, bottom, p, yum) {
+    /* 6. "난 안먹었어" 시치미 표정 (눈 안 검은색이 중앙에서 왼쪽으로 이동) */
+    const GLANCE_LEFT_PATCH = {
+      15: eye('WWWWWWWWWWWWWWWWWW'),
+      16: eye('EEEEWWWWWWWWEEEEWW'),
+      17: eye('EEWEEWWWWWWWEEWEEW'),
+      18: eye('EEEEWWWWWWWWEEEEWW'),
+      19: eye('WWWWWWWWWWWWWWWWWW')
+    };
+
+    function drawDdory(c, cx, bottom, p, expr = 'NORMAL') {
       const ps = Math.max(1, Math.round(p));
       drawDuckCharacter(c, cx, bottom, ps);
-      if (!yum) return;
+      const patch = expr === 'YUM' ? YUM_PATCH : (expr === 'GLANCE' ? GLANCE_LEFT_PATCH : null);
+      if (!patch) return;
+
       const cols = DUCK_BASE_GRID[0].length;
       const rows = DUCK_BASE_GRID.length;
       const x0 = Math.round(cx - (cols * ps) / 2);
       const y0 = Math.round(bottom - rows * ps);
-      Object.entries(YUM_PATCH).forEach(([r, row]) => {
+      Object.entries(patch).forEach(([r, row]) => {
         const rNum = Number(r);
         const py = y0 + rNum * ps;
         for (let i = 0; i < row.length; i++) {
@@ -440,11 +447,11 @@
       });
     }
 
-    /* ===== 고정밀 감시자 캐릭터 (27x35 고해상도 픽셀 디테일) ===== */
+    /* ===== 1. 감시자 캐릭터 (사진 오른쪽 캐릭터 픽셀) ===== */
     const WATCH_PAL = {
       '.': null,
       'K': '#3c3e45', // 짙은 차콜 테두리
-      'B': '#cfd9dc', // 연회색 피부
+      'B': '#cfd9dc', // 연회색 몸통/얼굴
       'E': '#252429', // 눈동자 & 입선
       'W': '#ffffff', // 눈 하이라이트
       'P': '#f7a8be', // 분홍 볼터치 & 혀
@@ -488,8 +495,9 @@
       "......KKKKKK...KKKKKK......"
     ];
 
+    /* 2. 또리(37행)보다 조금 작은 비율이 되도록 scaleFactor 0.85 적용 */
     function drawWatcher(c, cx, bottom, p) {
-      const ps = Math.max(1, Math.round(p));
+      const ps = Math.max(1, Math.round(p * 0.85));
       const rows = WATCH_GRID.length;
       const cols = WATCH_GRID[0].length;
       const x0 = Math.round(cx - (cols * ps) / 2);
@@ -514,11 +522,10 @@
 
     let state = 'START';
     let score = 0, bowls = 0, lives = 3;
-    let noodle = 100, boil = 18, boilMax = 18;
+    let noodle = 100, boil = 22, boilMax = 22, topping = null, toppingDone = false;
     let watch = 'AWAY', watchTime = 2, watchElapsed = 0, doubleCheckQueued = false;
     let holding = false, needRelease = false, eating = false, streak = 0, scoreFrac = 0;
-    let chokeTimer = 0, stepCount = 0;
-    let slurpTimer = 0, stepTimer = 0, clock = 0, lastTime = 0, shake = 0, caughtTimer = 0;
+    let slurpTimer = 0, stepTimer = 0, stepCount = 0, clock = 0, lastTime = 0, shake = 0, caughtTimer = 0;
     let peekProgress = 0;
     let texts = [], view = { w: 0, h: 0, s: 1, x: 0, y: 0, dpr: 1 };
     let best = 0;
@@ -567,35 +574,36 @@
 
     function newBowl() {
       noodle = 100;
-      boilMax = Math.max(12, 18 - bowls * 0.7);
+      boilMax = Math.max(16, 22 - bowls * 0.6);
       boil = boilMax;
-      chokeTimer = 0;
+      toppingDone = false;
+      topping = Math.random() < 0.5 ? 'egg' : 'kimchi';
     }
 
     function setAway(customTime = null) {
       watch = 'AWAY';
       watchElapsed = 0;
-      watchTime = customTime !== null ? customTime : (Math.max(0.65, 1.35 - bowls * 0.07) + Math.random() * Math.max(1.1, 2.2 - bowls * 0.1));
+      watchTime = customTime !== null ? customTime : (Math.max(0.7, 1.4 - bowls * 0.07) + Math.random() * Math.max(1.2, 2.4 - bowls * 0.1));
     }
 
+    /* 3. 감시자 등장할 때도 '돌벅돌벅' + 효과음 */
     function openLook(duration = null) {
       watch = 'LOOK';
       watchElapsed = 0;
       watchTime = duration !== null ? duration : (0.95 + Math.random() * 1.05);
-      sfx.playTone(420, 'square', 0.1, 0, 0.16, 300);
-      sfx.playTone(380, 'square', 0.12, 0.11, 0.16, 240);
+      sfx.playFootstep(0);
+      setTimeout(() => { if (watch === 'LOOK') sfx.playFootstep(1); }, 120);
       texts = [];
-      say('nice.. ', 140, 42, '#ffffff', 12, 1.0);
+      say('돌벅돌벅', 138, 42, '#ffca3a', 12, 1.0);
     }
 
     function startGame() {
       sfx.init();
       score = 0; bowls = 0; lives = 3; streak = 0; scoreFrac = 0; texts = [];
       holding = false; needRelease = false; eating = false; caughtTimer = 0; shake = 0;
-      chokeTimer = 0; stepCount = 0;
-      peekProgress = 0; doubleCheckQueued = false;
+      peekProgress = 0; doubleCheckQueued = false; stepCount = 0;
       newBowl();
-      setAway(2.2);
+      setAway(2.4);
       updateHUD();
       updateHeartsUI();
       ['start-overlay', 'pause-overlay', 'gameover-overlay'].forEach(id => $(id).classList.add('hidden'));
@@ -607,7 +615,6 @@
       lives -= 1;
       streak = 0;
       eating = false;
-      chokeTimer = 0;
       needRelease = holding;
       updateHeartsUI();
       if (lives <= 0) gameOver(reason);
@@ -621,7 +628,7 @@
       sfx.playTone(700, 'sawtooth', 0.18, 0, 0.18, 250);
       sfx.playTone(600, 'sawtooth', 0.25, 0.2, 0.18, 180);
       texts = [];
-      say('nice.. ', W / 2, 34, '#ff5765', 14, 1.4);
+      say('딱 걸렸다!!', W / 2, 34, '#ff5765', 14, 1.4);
       loseLife('야식 금지!!');
     }
 
@@ -653,7 +660,7 @@
           watchTime = Math.max(0.55, 1.05 - bowls * 0.05) + Math.random() * 0.25;
           stepTimer = 0;
           stepCount = 0;
-          say('돌벅돌벅', 140, 44, '#ffca3a', 11, watchTime);
+          say('돌벅돌벅', 138, 44, '#ffca3a', 11, watchTime);
         }
       } else if (watch === 'WARN') {
         stepTimer -= dt;
@@ -664,7 +671,7 @@
         if (watchElapsed >= watchTime) {
           const fakeStep = bowls >= 1 && Math.random() < 0.25;
           if (fakeStep) {
-            say('…그냥 갔나?', 140, 44, '#cbd5e1', 10, 0.9);
+            say('…갔나?', 138, 44, '#cbd5e1', 10, 0.8);
             setAway();
           } else {
             openLook();
@@ -674,10 +681,11 @@
         if (holding && watchElapsed > 0.18) {
           caught();
         } else if (watchElapsed >= watchTime) {
-          if (bowls >= 1 && Math.random() < 0.30) {
+          /* 5. 감시자 랜덤 두 번 연속 등장 시 약간의 시간차(0.75~1.05초) 설정 */
+          if (bowls >= 1 && Math.random() < 0.32) {
             doubleCheckQueued = true;
-            say('…갔나?', 140, 44, '#cbd5e1', 10, 0.45);
-            setAway(0.38);
+            say('…갔나?', 138, 44, '#cbd5e1', 10, 0.7);
+            setAway(0.75 + Math.random() * 0.30);
           } else {
             setAway();
           }
@@ -689,10 +697,9 @@
       if (state === 'PAUSED') return;
       clock += dt;
       shake = Math.max(0, shake - dt);
-      if (chokeTimer > 0) chokeTimer = Math.max(0, chokeTimer - dt);
 
-      const targetPeek = (watch === 'LOOK' || watch === 'CAUGHT') ? 1 : (watch === 'WARN' ? 0.18 : 0);
-      peekProgress += (targetPeek - peekProgress) * Math.min(1, dt * 16);
+      const targetPeek = (watch === 'LOOK' || watch === 'CAUGHT') ? 1 : (watch === 'WARN' ? 0.20 : 0);
+      peekProgress += (targetPeek - peekProgress) * Math.min(1, dt * 15);
 
       texts.forEach(t => { t.life -= dt; t.y -= 6 * dt; });
       texts = texts.filter(t => t.life > 0);
@@ -708,42 +715,31 @@
       updateWatcher(dt);
       if (state !== 'PLAYING' || watch === 'CAUGHT') return;
 
-      eating = holding && !needRelease && watch !== 'LOOK' && chokeTimer <= 0;
+      eating = holding && !needRelease && watch !== 'LOOK';
       if (eating) {
         streak += dt;
-
-        if (streak >= 5.2) {
-          chokeTimer = 0.95;
-          streak = 0;
-          eating = false;
-          needRelease = true;
-          shake = 0.25;
-          sfx.playChoke();
-          texts = texts.filter(t => !t.slurp);
-          say('콜록! 매워!!', 60, 72, '#ff5765', 12, 1.0);
-          return;
-        }
-
-        const isFever = streak >= 3.6;
-        const mult = isFever ? 4 : streak > 2.2 ? 3 : streak > 1.1 ? 2 : 1;
-
-        const eatSpeed = isFever ? 24 : 19;
-        noodle -= eatSpeed * dt;
-
-        scoreFrac += 70 * mult * dt;
+        const mult = streak > 2.5 ? 3 : streak > 1.2 ? 2 : 1;
+        noodle -= 14 * dt;
+        scoreFrac += 60 * mult * dt;
         const whole = Math.floor(scoreFrac);
         score += whole;
         scoreFrac -= whole;
-
         slurpTimer -= dt;
         if (slurpTimer <= 0) {
-          sfx.playTone(isFever ? 340 + Math.random() * 100 : 260 + Math.random() * 80, 'sawtooth', 0.08, 0, 0.07, isFever ? 780 : 620);
+          /* 4. 돌벅돌벅(WARN) 효과음이 날 때는 후루룩 소리 무음 처리 */
+          if (watch !== 'WARN') {
+            sfx.playTone(260 + Math.random() * 80, 'sawtooth', 0.08, 0, 0.07, 620);
+          }
           texts = texts.filter(t => !t.slurp);
-          const label = isFever ? '🔥FEVER x4!' : (mult > 1 ? `후루룩! x${mult}` : '후루룩');
-          const col = isFever ? '#ff4d6d' : (mult === 3 ? '#ff5765' : mult === 2 ? '#ffca3a' : '#ffffff');
-          say(label, 60, 82, col, isFever ? 12 : 9 + mult, 0.6);
+          say(mult > 1 ? `후루룩 x${mult}` : '후루룩', 60, 82, mult === 3 ? '#ff5765' : mult === 2 ? '#ffca3a' : '#ffffff', 9 + mult, 0.6);
           texts[texts.length - 1].slurp = true;
-          slurpTimer = isFever ? 0.24 : 0.30;
+          slurpTimer = 0.32;
+        }
+        if (!toppingDone && noodle <= 50) {
+          toppingDone = true;
+          score += 300;
+          sfx.playGoldCap();
+          say(topping === 'egg' ? '계란 +300' : '김치 +300', 60, 58, '#34d399', 12, 1.2);
         }
         updateHUD();
       } else {
@@ -752,7 +748,7 @@
       }
 
       if (noodle <= 0) {
-        const bonus = 500 + Math.ceil(boil) * 25;
+        const bonus = 500 + Math.ceil(boil) * 20;
         score += bonus;
         bowls += 1;
         sfx.playMicBonus();
@@ -765,9 +761,9 @@
 
       boil -= dt;
       if (boil <= 0) {
-        say('라면이 불었어! ♥-1', W / 2, 56, '#ff5765', 13, 1.6);
+        say('라면 불었음! ♥-1', W / 2, 56, '#ff5765', 13, 1.6);
         sfx.playMiss();
-        loseLife('라면이 퉁퉁 불었어요!');
+        loseLife('라면이 불었어요!');
         if (state === 'PLAYING') newBowl();
       }
     }
@@ -781,16 +777,14 @@
       if (rw > 0 && rh > 0) ctx.fillRect(rx, ry, rw, rh);
     }
 
-    /* 문 열릴 때 감시자 전신이 큼직하게(3px 도트) 온전히 노출 */
     function drawDoor() {
-      const x = 106, y = 52, w = 68, h = 122;
-      box(x - 4, y - 4, w + 8, h + 4, '#23222b');
-      box(x - 2, y - 2, w + 4, h + 2, '#a47148');
+      const x = 112, y = 56, w = 60, h = 118;
+      box(x - 5, y - 5, w + 10, h + 5, '#23222b');
+      box(x - 3, y - 3, w + 6, h + 3, '#a47148');
 
       const open = watch === 'LOOK' || watch === 'CAUGHT';
       const jitter = watch === 'WARN' ? Math.round(Math.sin(clock * 40)) : 0;
-      /* 문이 64px까지 활짝 열려 내부가 전부 보임 */
-      const doorSlide = open ? Math.round(64 * peekProgress) : (watch === 'WARN' ? 6 + jitter : 0);
+      const doorSlide = open ? Math.round(52 * peekProgress) : (watch === 'WARN' ? 6 + jitter : 0);
 
       box(x, y, w, h, '#ffe9a8');
 
@@ -801,33 +795,33 @@
 
       if (peekProgress > 0.02 || open) {
         const hop = watch === 'CAUGHT' ? Math.round(Math.abs(Math.sin(clock * 18)) * 4) : 0;
-        /* 도트 크기 3으로 설정 (너비 81px 중 핵심 전신 75px가 문틀에 맞춰 큼직하게 들어옴) */
-        const peekX = Math.round(x + 54 - 20 * peekProgress);
-        drawWatcher(ctx, peekX, 173 - hop, 2);
+        const peekX = Math.round(x + 42 - 15 * peekProgress);
+        /* 2. 또리(p=3)보다 조금 작은 비율로 감시자 출력 (p=2.5 -> ps=2) */
+        drawWatcher(ctx, peekX, 173 - hop, 2.5);
       }
 
       const doorX = x + doorSlide;
       const doorW = w - doorSlide;
       if (doorW > 0) {
         box(doorX, y, doorW, h, '#8a5a2b');
-        for (const py of [y + 10, y + 66]) {
+        for (const py of [y + 10, y + 64]) {
           if (doorW > 14) {
-            box(doorX + 8, py, doorW - 14, 44, '#6f4518');
-            if (doorW > 20) box(doorX + 11, py + 3, doorW - 20, 38, '#9c6a36');
+            box(doorX + 8, py, doorW - 14, 42, '#6f4518');
+            if (doorW > 20) box(doorX + 11, py + 3, doorW - 20, 36, '#9c6a36');
           }
         }
-        if (doorW > 10) box(doorX + 5, y + 58, 5, 5, '#ffca3a');
+        if (doorW > 10) box(doorX + 5, y + 56, 5, 5, '#ffca3a');
       }
       ctx.restore();
 
       if (watch === 'CAUGHT') {
-        box(x + 6, y + 4, 5, 14, '#f44755');
-        box(x + 6, y + 21, 5, 5, '#f44755');
+        box(x + 8, y + 4, 5, 14, '#f44755');
+        box(x + 8, y + 21, 5, 5, '#f44755');
       }
     }
 
     function drawBowl() {
-      const cx = 56;
+      const cx = 60;
       box(cx - 30, 163, 60, 7, '#23222b');
       box(cx - 28, 165, 56, 5, '#e85d26');
       const height = Math.ceil(noodle / 100 * 5);
@@ -837,9 +831,15 @@
           box(cx - w / 2 + x, 165 - i * 2 + ((x / 4 + i) % 2), 4, 2, (x / 4 + i) % 3 ? '#ffe066' : '#f4b41a');
         }
       }
-      if (noodle > 35) {
-        box(cx + 8, 157, 16, 9, '#ffffff');
-        box(cx + 12, 159, 8, 5, '#ffb703');
+      if (!toppingDone) {
+        if (topping === 'egg') {
+          box(cx + 8, 157, 16, 9, '#ffffff');
+          box(cx + 12, 159, 8, 5, '#ffb703');
+        } else {
+          box(cx + 9, 158, 14, 8, '#d62828');
+          box(cx + 12, 156, 6, 3, '#f77f00');
+          box(cx + 14, 161, 4, 3, '#a7c957');
+        }
       }
       [[-34, 68], [-33, 66], [-31, 62], [-28, 56], [-23, 46]].forEach(([dx, w], i) => {
         box(cx + dx - 1, 169 + i * 4, w + 2, 4, '#23222b');
@@ -866,34 +866,28 @@
       ctx.translate(view.x + sx, view.y);
       ctx.scale(view.s, view.s);
 
-      box(12, 22, 52, 40, '#23222b');
-      box(15, 25, 46, 34, '#101433');
-      box(42, 30, 10, 10, '#ffe58a');
-      box(46, 28, 9, 9, '#101433');
-      box(21, 33, 2, 2, '#fff');
-      box(31, 48, 2, 2, '#fff');
-      box(52, 50, 2, 2, '#fff');
-      box(37, 25, 2, 34, '#23222b');
-      box(15, 41, 46, 2, '#23222b');
+      box(14, 22, 52, 40, '#23222b');
+      box(17, 25, 46, 34, '#101433');
+      box(44, 30, 10, 10, '#ffe58a');
+      box(48, 28, 9, 9, '#101433');
+      box(23, 33, 2, 2, '#fff');
+      box(33, 48, 2, 2, '#fff');
+      box(54, 50, 2, 2, '#fff');
+      box(39, 25, 2, 34, '#23222b');
+      box(17, 41, 46, 2, '#23222b');
 
       drawDoor();
 
-      const chokeShake = chokeTimer > 0 ? Math.round(Math.sin(clock * 55)) * 2 : 0;
+      /* 6. "난 안 먹었어 ♪" 상태일 때 또리 표정을 GLANCE(눈 왼쪽으로 보기)로 전환 */
+      const isPretending = state === 'PLAYING' && !eating && watch === 'LOOK';
+      const ddoryExpr = eating ? 'YUM' : (isPretending ? 'GLANCE' : 'NORMAL');
       const bob = eating ? Math.round(Math.sin(clock * 22)) * 2 : 0;
-      drawDdory(ctx, 56 + chokeShake, 190 + bob, 3, eating);
+      drawDdory(ctx, 60, 190 + bob, 3, ddoryExpr);
 
-      if (eating && streak >= 3.6) {
-        for (let f = 0; f < 5; f++) {
-          const fx = 24 + f * 16 + Math.round(Math.sin(clock * 20 + f) * 3);
-          const fy = 100 - ((clock * 45 + f * 13) % 28);
-          box(fx, fy, 4, 4, f % 2 === 0 ? '#ff4d6d' : '#ffca3a');
-        }
-      }
-
-      box(2, 188, 112, 8, '#23222b');
-      box(4, 190, 108, 5, '#c98b4b');
-      box(10, 196, 8, 22, '#8a5a2b');
-      box(98, 196, 8, 22, '#8a5a2b');
+      box(2, 188, 122, 8, '#23222b');
+      box(4, 190, 118, 5, '#c98b4b');
+      box(12, 196, 8, 22, '#8a5a2b');
+      box(106, 196, 8, 22, '#8a5a2b');
       ctx.save();
       ctx.translate(0, -1);
       drawBowl();
@@ -902,11 +896,11 @@
       if (eating) {
         for (let k = 0; k < 3; k++) {
           for (let y = 148; y < 165; y += 2) {
-            box(48 + k * 7 + Math.round(Math.sin(y / 3 + clock * 25 + k)), y + bob, 2, 2, '#ffe066');
+            box(52 + k * 7 + Math.round(Math.sin(y / 3 + clock * 25 + k)), y + bob, 2, 2, '#ffe066');
           }
         }
-        box(82, 152, 3, 22, '#23222b');
-        box(87, 150, 3, 22, '#23222b');
+        box(86, 152, 3, 22, '#23222b');
+        box(91, 150, 3, 22, '#23222b');
       }
 
       ctx.textAlign = 'center';
@@ -917,10 +911,8 @@
         ctx.fillStyle = color;
         ctx.fillText(text, x, y);
       };
-      if (state === 'PLAYING' && !eating && watch === 'LOOK') write('난 안 먹었어 ♪', 56, 76, '#ffffff', 10);
-      if (state === 'PLAYING' && chokeTimer > 0) write('쿨럭쿨럭! (손 떼기!)', 56, 214, '#ffca3a', 10);
-      else if (state === 'PLAYING' && needRelease && holding && watch !== 'CAUGHT') write('손을 뗐다가 다시!', 56, 214, '#ffffff', 10);
-
+      if (isPretending) write('난 안 먹었어 ♪', 60, 76, '#ffffff', 10);
+      if (state === 'PLAYING' && needRelease && holding && watch !== 'CAUGHT') write('손 뗐다가 다시!', 60, 214, '#ffffff', 10);
       texts.forEach(t => {
         ctx.font = `bold ${t.size}px "DungGeunMo", "Press Start 2P", monospace`;
         const half = ctx.measureText(t.text).width / 2 + 3;
@@ -943,7 +935,7 @@
         if (fillW > 0) box(x + 3, y + 3, fillW, 7, color);
       };
       bar(10, '🍜 라면', noodle / 100, '#ffca3a');
-      bar(29, '⏱ 불기까지', boil / boilMax, boil < 5 ? '#f44755' : '#34d399');
+      bar(29, '⏱ 불기까지', boil / boilMax, boil < 6 ? '#f44755' : '#34d399');
     }
 
     function loop(ts) {
@@ -1011,37 +1003,38 @@
 
     $('btn-save-score').addEventListener('click', () => {
       const card = document.createElement('canvas');
-      card.width = 640;
-      card.height = 380;
+      card.width = 600;
+      card.height = 340;
       const c = card.getContext('2d');
       c.imageSmoothingEnabled = false;
 
       c.fillStyle = '#181824';
-      c.fillRect(0, 0, 640, 380);
+      c.fillRect(0, 0, 600, 340);
       c.fillStyle = '#fffdf7';
-      c.fillRect(24, 24, 592, 332);
+      c.fillRect(24, 24, 552, 292);
       c.strokeStyle = '#23222b';
       c.lineWidth = 6;
-      c.strokeRect(24, 24, 592, 332);
+      c.strokeRect(24, 24, 552, 292);
 
       c.fillStyle = '#f44755';
-      c.font = 'bold 30px "DungGeunMo", monospace';
-      c.fillText('또리의 몰래 라면먹기!', 50, 82);
+      c.font = 'bold 28px "DungGeunMo", monospace';
+      c.fillText('또리의 몰래 라면먹기!', 52, 78);
 
       c.fillStyle = '#23222b';
-      c.font = 'bold 25px "DungGeunMo", monospace';
-      c.fillText(`최종 점수 : ${score.toLocaleString()} PTS`, 50, 148);
+      c.font = 'bold 24px "DungGeunMo", monospace';
+      c.fillText(`최종 점수 : ${score.toLocaleString()} PTS`, 52, 138);
       c.fillStyle = '#3b82f6';
-      c.fillText(`몰래 먹은 라면 : ${bowls} 그릇`, 50, 198);
+      c.fillText(`클리어 : ${bowls} 그릇`, 52, 184);
       c.fillStyle = '#d49b17';
-      c.fillText(`최고 기록 : ${best.toLocaleString()} PTS`, 50, 248);
+      c.fillText(`최고 기록 : ${best.toLocaleString()} PTS`, 52, 230);
 
       c.fillStyle = '#6b7280';
       c.font = '15px "DungGeunMo", monospace';
-      c.fillText(window.location.href, 50, 318);
+      c.fillText(window.location.href, 52, 286);
 
-      drawDdory(c, 445, 316, 4, true);
-      drawWatcher(c, 550, 316, 4);
+      /* 또리(p=3.6)보다 조금 작은 비율로 감시자 배치 */
+      drawDdory(c, 435, 275, 3.6, 'YUM');
+      drawWatcher(c, 532, 275, 3.6);
 
       card.toBlob(async blob => {
         if (!blob) return;
@@ -1057,15 +1050,15 @@
         a.href = URL.createObjectURL(blob);
         a.download = 'ddory_ramen_score.png';
         a.click();
-        $('save-status').textContent = '다운로드를 누른 뒤 사진에 저장하세요!';
+        $('save-status').textContent = '다운로드 후 사진에 저장하세요!';
       }, 'image/png');
     });
 
     (function preview() {
       const c = $('previewCanvas').getContext('2d');
       c.imageSmoothingEnabled = false;
-      drawDdory(c, 54, 96, 2.3, true);
-      drawWatcher(c, 132, 95, 2.3);
+      drawDdory(c, 54, 96, 2.3, 'YUM');
+      drawWatcher(c, 132, 96, 2.3);
     })();
 
     newBowl();
@@ -1076,3 +1069,4 @@
   </script>
 </body>
 </html>
+      

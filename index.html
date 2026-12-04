@@ -428,45 +428,44 @@
     }
 
     /* ===== 감시자 캐릭터 (테두리 제거된 픽셀 아트) ===== */
-    const WATCH_PAL = {
+        const WATCH_PAL = {
       '.': null,
-      'B': '#d3dfe4', // 밝은 하늘그레이 몸통/얼굴
-      'D': '#b8c7ce', // 턱/목 그림자
-      'S': '#94a3b0', // 점무늬 반점
-      'E': '#232025', // 눈동자 & 입선
-      'W': '#ffffff', // 눈 반짝임
-      'P': '#ffb7c5', // 핑크 볼터치 & 혀
-      'Y': '#ffeb7a'  // 노란 발
+      'K': '#7d8c98',
+      'B': '#d5e0e5',
+      'L': '#c2d0d8',
+      'S': '#96a5b2',
+      'E': '#242126',
+      'W': '#ffffff',
+      'P': '#ffb7c5',
+      'Y': '#ffea79',
+      'O': '#c8a238'
     };
 
     const WATCH_GRID = [
-      "......BBBBBBBB......",
-      "....BBBBBBBBBBBB....",
-      "...BBBBBBBBBBBBBB...",
-      "..BBBBBSBBBBBSBBBB..",
-      ".BBBBBBBBBBBBBBBBBB.",
-      ".BBBBBBBBBBBBBBBBBB.",
-      "BBBBEEEEBBBBEEEEBBBB",
-      "BBBBEWWEWBBBEWWEWBBB",
-      "BBBBEWWWEBBBEWWWEBBB",
-      "BBBBEEEEBSBBBEEEBSBB",
-      "BBBPPPBBBBBBBBBBPPPB",
-      "BBPPPPPEBBBBBBBPPPPB",
-      "BBBPPEPPEEEEEEPPBBBB",
-      ".BBBBEEEBBBBBSBBBBB.",
-      ".BBBBBBBBBBBBBBBBBB.",
-      "..BBBBBBBBBBBBBBBB..",
-      "....DDDDDDDDDDDD....",
-      "..BBBBBBBBBBBBBBBB..",
-      ".BBBBBSBBBBBBBBBBBB.",
-      "BBBBBBBBBSBBBBBBBBBB",
-      "BBBBBBBBBBBBBBBBBBBB",
-      ".BBBBBSBBBBBSBBBBBB.",
-      "..BBBBBBBBBBBBBBBB..",
-      "...BBBBBBBBBBBBBB...",
-      "..YYYYYY....YYYYYY..",
-      ".YYYYYYYY..YYYYYYYY.",
-      "..YYYYYY....YYYYYY.."
+      ".......KKKKKKKKKK.......",
+      ".....KKBBBBBBBBBBKK.....",
+      "...KKBBBBBBBBBBBBBBKK...",
+      "..KBBBBBBBBBBBBBBBBBBK..",
+      ".KBBBBBBBSBBBBBSBBBBBBK.",
+      ".KBBBBBBBBBBBBBBBBBBBBK.",
+      "KBBBBBBEEEEBBBBEEEEBBBBK",
+      "KBBBBBEWWEWBBBBEWWEWBBBK",
+      "KBBBBBEWWWEBBBBEWWWEBBBK",
+      "KBBBBBBEEEEBSBBBEEEBSBBK",
+      "KBBBBPPPPBBBBBBBBPPPPBBK",
+      "KBBBPPPPPPKEBBBBPPPPPPBK",
+      "KBBBBPPPPKPPKEEEEEPPPBBK",
+      ".KBBBBBBBBKKKBBBBBSBBBK.",
+      ".KLLLLBBBBBBBBBBBBLLLLK.",
+      "..KKKKKKKKKKKKKKKKKKKK..",
+      "...KKBBBBBBBBBBBBBBKK...",
+      "..KBBBBBBBSBBBBBBBBBBK..",
+      "..KBBBBBBBBBBBBBBBBBBK..",
+      "..KBBBBBBBSBBBBBSBBBBK..",
+      "...KLLLLBBBBBBBBBBLLLK..",
+      "....OOYYYYO..OYYYYOO....",
+      "...OYYYYYYO..OYYYYYYO...",
+      "....OOOOOO....OOOOOO...."
     ];
 
     function drawWatcher(c, cx, bottom, p) {

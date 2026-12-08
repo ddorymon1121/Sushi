@@ -161,16 +161,16 @@
     <!-- 상단 HUD: 클리어한 그릇 수(BOWLS) + 최고 기록(BEST) + 목숨 3개 -->
     <header class="pixel-box px-3.5 py-2 flex items-center justify-between gap-2 shrink-0">
       <div class="flex flex-col">
-        <span class="text-[11px] text-gray-500 leading-tight">BOWLS</span>
+        <span class="text-xs text-gray-500 leading-tight">BOWLS</span>
         <div class="flex items-center gap-1.5">
           <span class="inline-block w-3.5 h-3.5 bg-[#f44755] border-2 border-[#23222b]"></span>
-          <span id="hud-bowls" class="text-xl sm:text-2xl font-bold text-[#f44755]">0 그릇</span>
+          <span id="hud-bowls" class="text-lg sm:text-xl font-bold text-[#f44755]">0 그릇</span>
         </div>
       </div>
 
       <div class="flex flex-col items-center">
-        <span class="text-[11px] text-gray-500 leading-tight">BEST</span>
-        <span id="hud-best" class="text-base sm:text-lg font-bold text-[#d49b17]">0 그릇</span>
+        <span class="text-xs text-gray-500 leading-tight">BEST</span>
+        <span id="hud-best" class="text-lg sm:text-xl font-bold text-[#d49b17]">0 그릇</span>
       </div>
 
       <div class="flex items-center gap-2.5">
@@ -195,12 +195,12 @@
             <span class="text-[#f44755]">몰래 아부라소바 먹기!</span>
           </h1>
 
-          <div class="bg-[#e8f4f8] border-4 border-[#23222b] p-2 flex items-center justify-center">
-            <canvas id="previewCanvas" width="180" height="104" class="w-44 h-24"></canvas>
+          <div class="bg-[#e8f4f8] border-4 border-[#23222b] w-full flex items-center justify-center">
+            <canvas id="previewCanvas" width="160" height="132" class="w-full max-w-[220px] h-auto"></canvas>
           </div>
 
           <div class="text-xs sm:text-sm text-gray-700 space-y-1.5 bg-[#f4f1ea] border-2 border-[#23222b] p-3 w-full text-left">
-            <p>🍜 <b>꾹 누르기</b> : 14초 안에 후루룩!</p>
+            <p>🍜 <b>꾹 누르기</b> : 11.21초 안에 후루룩!</p>
             <p>🚪 <b>문 쿵쿵</b> &amp; 문틈 아래 <b>그림자</b> 주시!</p>
             <p>👀 문이 열리면 즉시 <span class="text-[#f44755] font-bold">손 떼기!</span> (목숨 3개)</p>
             <p>🌅 5그릇 이상부터 <b>새벽</b>이 밝아와요!</p>
@@ -384,14 +384,14 @@
       ".........OOO...OOO........"
     ];
 
-    function drawDuckCharacter(ctx, centerX, bottomY, pixelSize) {
+    function drawDuckCharacter(ctx, centerX, bottomY, pixelSize, maxRows = DUCK_BASE_GRID.length) {
       const ps = Math.max(1, Math.round(pixelSize));
       const rows = DUCK_BASE_GRID.length;
       const cols = DUCK_BASE_GRID[0].length;
       const startX = Math.round(centerX - (cols * ps) / 2);
       const startY = Math.round(bottomY - rows * ps);
 
-      for (let r = 0; r < rows; r++) {
+      for (let r = 0; r < Math.min(rows, maxRows); r++) {
         const rowStr = DUCK_BASE_GRID[r];
         const py = startY + r * ps;
         for (let c = 0; c < cols; c++) {
@@ -420,9 +420,9 @@
       19: eye('WWEEEEWWWWWWEEEEWW')
     };
 
-    function drawDdory(c, cx, bottom, p, expr = 'NORMAL') {
+    function drawDdory(c, cx, bottom, p, expr = 'NORMAL', maxRows) {
       const ps = Math.max(1, Math.round(p));
-      drawDuckCharacter(c, cx, bottom, ps);
+      drawDuckCharacter(c, cx, bottom, ps, maxRows);
       const patch = expr === 'YUM' ? YUM_PATCH : (expr === 'GLANCE' ? GLANCE_LEFT_PATCH : null);
       if (!patch) return;
 
@@ -515,7 +515,7 @@
 
     let state = 'START';
     let bowls = 0, lives = 3;
-    let noodle = 100, boil = 14.0, boilMax = 14.0;
+    let noodle = 100, boil = 11.21, boilMax = 11.21;
     let watch = 'AWAY', watchTime = 2, watchElapsed = 0;
     let silentApproach = false, shadowProgress = 0;
     let doorKnockPulse = 0;
@@ -561,7 +561,7 @@
       for (let i = 0; i < 3; i++) {
         const active = i < lives;
         const heart = document.createElement('span');
-        heart.className = 'inline-block text-base sm:text-lg leading-none';
+        heart.className = 'inline-block text-[28px] sm:text-[32px] leading-none';
         heart.style.color = active ? '#f44755' : '#cbd5e1';
         heart.style.textShadow = active ? '2px 2px 0px #23222b' : 'none';
         heart.textContent = '♥';
@@ -600,7 +600,7 @@
 
     function newBowl() {
       noodle = 100;
-      boilMax = 14.0;
+      boilMax = 11.21;
       boil = boilMax;
       stealProgress = 0;
       updateHUD();
@@ -674,7 +674,7 @@
       };
       sfx.playTone(700, 'sawtooth', 0.18, 0, 0.18, 250);
       sfx.playTone(600, 'sawtooth', 0.25, 0.2, 0.18, 180);
-      loseLife('야식 금지!!', '들켰다! ♥ -1');
+      loseLife('야식 금지!!', '들켰다!');
     }
 
     function gameOver(title) {
@@ -682,6 +682,22 @@
       holding = false;
       sfx.playGameOver();
       $('over-title').textContent = title;
+      if (title === '타임 오버') {
+        const icon = document.createElement('canvas');
+        icon.width = 26;
+        icon.height = 20;
+        icon.style.cssText = 'display:inline-block;width:26px;height:20px;margin-left:8px';
+        const ic = icon.getContext('2d');
+        const colors = { K: '#23222b', R: '#f44755', W: '#ffffff' };
+        BROKEN_HEART.forEach((row, j) => {
+          [...row].forEach((ch, i) => {
+            if (!colors[ch]) return;
+            ic.fillStyle = colors[ch];
+            ic.fillRect(i * 2, j * 2, 2, 2);
+          });
+        });
+        $('over-title').appendChild(icon);
+      }
       $('final-bowls').textContent = bowls + ' 그릇';
       $('final-best').textContent = best + ' 그릇';
       const url = location.origin + location.pathname;
@@ -808,7 +824,7 @@
 
       if (eating) {
         streak += dt;
-        const eatRate = 18.5;
+        const eatRate = 22.2; // 약 4.5초 먹으면 한 그릇
         noodle -= eatRate * dt;
 
         slurpTimer -= dt;
@@ -837,7 +853,7 @@
       if (boil <= 0) {
         boil = 0;
         sfx.playMiss();
-        loseLife('면이 다 불었어요!', '면 불었음! ♥ -1');
+        loseLife('타임 오버', '타임 오버');
         if (state === 'PLAYING') newBowl();
       }
     }
@@ -969,11 +985,6 @@
         box(x, y + h - 3, w, 3, 'rgba(255, 233, 168, 0.65)');
         box(shX, y + h - 3, shW, 4, 'rgba(18, 16, 26, 0.92)');
       }
-
-      if (watch === 'CAUGHT') {
-        box(x + 8, y + 4, 5, 14, '#f44755');
-        box(x + 8, y + 21, 5, 5, '#f44755');
-      }
     }
 
     /* 일본 라멘 스타일 그릇: 원래의 자연스러운 상단 외곽선 + 크림색 바탕 & 빨간 뇌문 패턴 + 계란 고명 */
@@ -1029,6 +1040,45 @@
       ctx.restore();
     }
     
+    /* 깨진 하트 픽셀 아트 (K: 테두리, R: 빨강, W: 반짝임) */
+    const BROKEN_HEART = [
+      ".KKKK...KKK..",
+      "KRRRRK.KRRRK.",
+      "KRWRK..KRRRRK",
+      "KRRRRK..KRRRK",
+      "KRRRK..KRRRRK",
+      ".KRRRK..KRRK.",
+      "..KRK..KRRK..",
+      "...KRK.KRK...",
+      "....KK.KK....",
+      ".....K.K....."
+    ];
+
+    function drawBrokenHeart(x, y, p) {
+      const colors = { K: '#ffffff', R: '#f44755', W: '#ffd0d4' };
+      BROKEN_HEART.forEach((row, j) => {
+        [...row].forEach((ch, i) => { if (colors[ch]) box(x + i * p, y + j * p, p, p, colors[ch]); });
+      });
+    }
+
+    /* 앉은 자세: 빨간 옷이 넓게 퍼지고 발을 앞으로 내밀고 앉은 모습 */
+    function drawSit(cx) {
+      // [y, 반폭] 아래로 갈수록 옷자락이 퍼짐
+      const skirt = [[163, 15], [165, 15], [167, 17], [169, 19], [171, 20], [173, 21], [175, 22], [177, 22]];
+      skirt.forEach(([y, hw]) => box(cx - hw, y, hw * 2, 2, '#991b1b'));
+      skirt.forEach(([y, hw]) => box(cx - hw + 2, y, hw * 2 - 4, 2, '#ef4444'));
+      box(cx - 20, 179, 40, 2, '#991b1b');
+      [164, 170].forEach(y => box(cx - 3, y, 6, 3, '#fde047'));
+
+      // 정면으로 보이는 둥근 발바닥
+      [cx - 9, cx + 9].forEach(fx => {
+        box(fx - 4, 175, 8, 2, '#9a3412');
+        box(fx - 6, 177, 12, 6, '#9a3412');
+        box(fx - 4, 183, 8, 2, '#9a3412');
+        box(fx - 4, 177, 8, 6, '#ffb833');
+      });
+    }
+
     function render() {
       ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
       ctx.imageSmoothingEnabled = false;
@@ -1049,7 +1099,13 @@
       const isPretending = state === 'PLAYING' && !eating && (watch === 'LOOK' || watch === 'HALF_CLOSE');
       const ddoryExpr = eating ? 'YUM' : (isPretending ? 'GLANCE' : 'NORMAL');
       const bob = eating ? Math.round(Math.sin(clock * 22)) * 2 : 0;
-      drawDdory(ctx, 60, 190 + bob, 3, ddoryExpr);
+      // 얼굴 위치는 원래대로, 빨간 옷을 식탁까지 늘려서 앉은 모습으로
+      drawDdory(ctx, 60, 190 + bob, 3, ddoryExpr, 32);
+      // 먹을 때도, 뺏긴 뒤에도 같은 앉은 자세
+      ctx.save();
+      ctx.translate(0, bob);
+      drawSit(60);
+      ctx.restore();
 
       // 식탁
       box(2, 188, 122, 8, '#23222b');
@@ -1101,7 +1157,7 @@
 
       ctx.restore();
 
-      // 상단 중앙: ABURA 상태 바 + 14.0s 타이머
+      // 상단 중앙: ABURA 상태 바 + 11.21s 타이머
       const ratio = Math.max(0, Math.min(1, noodle / 100));
       const barW = Math.min(145, Math.max(115, Math.round(view.w * 0.36)));
       const barH = 15;
@@ -1129,9 +1185,9 @@
       }
 
       const sec = Math.max(0, boil);
-      const isUrgent = sec <= 4.0;
+      const isUrgent = sec <= 3.2;
       const blinkRed = isUrgent && Math.floor(clock * 8) % 2 === 0;
-      const timerText = `⏱ ${sec.toFixed(1)}s`;
+      const timerText = `⏱ ${sec.toFixed(2)}s`;
       ctx.font = 'bold 15px "DungGeunMo", "Press Start 2P", monospace';
       const tw = ctx.measureText(timerText).width;
       const badgeW = tw + 18;
@@ -1143,14 +1199,17 @@
       box(badgeX + 2, badgeY + 2, badgeW - 4, badgeH - 4, blinkRed ? '#7f1d1d' : '#181824');
 
       ctx.textAlign = 'center';
-      ctx.fillStyle = isUrgent ? '#ff5765' : (sec <= 7.0 ? '#ffca3a' : '#34d399');
+      ctx.fillStyle = isUrgent ? '#ff5765' : (sec <= 5.6 ? '#ffca3a' : '#34d399');
       ctx.fillText(timerText, Math.round(view.w / 2), badgeY + 16);
 
       // 목숨 잃을 때 뜨는 알림: 캐릭터와 겹치지 않도록 타이머 바로 아래 전용 배지 박스로 선명하게 표시
       if (lifeAlert) {
         ctx.font = 'bold 15px "DungGeunMo", "Press Start 2P", monospace';
-        const alertW = ctx.measureText(lifeAlert.text).width + 26;
-        const alertH = 28;
+        const textW = ctx.measureText(lifeAlert.text).width;
+        const heartW = 13 * 2;
+        const minusW = ctx.measureText('-1').width;
+        const alertW = textW + heartW + minusW + 42;
+        const alertH = 32;
         const alertX = Math.round((view.w - alertW) / 2);
         const alertY = badgeY + badgeH + 8;
 
@@ -1158,9 +1217,12 @@
         box(alertX + 2, alertY + 2, alertW - 4, alertH - 4, '#f44755');
         box(alertX + 4, alertY + 4, alertW - 8, alertH - 8, '#181824');
 
-        ctx.textAlign = 'center';
+        ctx.textAlign = 'left';
         ctx.fillStyle = '#ff6b78';
-        ctx.fillText(lifeAlert.text, Math.round(view.w / 2), alertY + 19);
+        ctx.fillText(lifeAlert.text, alertX + 13, alertY + 21);
+        drawBrokenHeart(Math.round(alertX + 21 + textW), alertY + 6, 2);
+        ctx.fillStyle = '#ff6b78';
+        ctx.fillText('-1', alertX + 29 + textW + heartW, alertY + 21);
       }
     }
 
@@ -1278,11 +1340,69 @@
       }, 'image/png');
     });
 
+    /* 시작 화면 썸네일: 라면 먹으며 좋아하는 또리 클로즈업 */
     (function preview() {
       const c = $('previewCanvas').getContext('2d');
       c.imageSmoothingEnabled = false;
-      drawDdory(c, 54, 96, 2.3, 'YUM');
-      drawWatcher(c, 132, 96, 2.3);
+      const px = (x, y, w, h, color) => { c.fillStyle = color; c.fillRect(x, y, w, h); };
+
+      px(0, 0, 160, 132, '#ffe9a8');
+      c.save();
+      c.translate(0, 0);
+      drawDdory(c, 80, 152, 4, 'YUM');
+      c.restore();
+      c.save();
+      c.translate(0, 20);
+
+      // 발그레한 볼
+      px(42, 62, 10, 4, '#ff9aa8');
+      px(108, 62, 10, 4, '#ff9aa8');
+
+      // 면발 후루룩
+      for (let k = 0; k < 4; k++) {
+        for (let y = 78; y < 94; y += 2) {
+          px(70 + k * 6 + Math.round(Math.sin(y / 3 + k)), y, 3, 2, k % 2 ? '#f4b41a' : '#ffd43b');
+        }
+      }
+
+      // 큰 라면 그릇
+      px(8, 91, 144, 8, '#23222b');
+      px(11, 93, 138, 4, '#e85d26');
+      for (let x = 30; x < 128; x += 6) px(x, 90 + (x / 6) % 2, 6, 4, x % 12 ? '#ffe066' : '#f4b41a');
+      px(108, 83, 24, 11, '#23222b');
+      px(110, 85, 20, 9, '#ffffff');
+      px(116, 87, 9, 6, '#ffb703');
+      px(12, 99, 136, 7, '#23222b');
+      px(15, 99, 130, 7, '#f7f3e8');
+      px(20, 106, 120, 6, '#23222b');
+      px(23, 106, 114, 6, '#e6dec8');
+      for (let x = 24; x < 132; x += 12) {
+        px(x, 101, 8, 2, '#c93b3b');
+        px(x + 6, 101, 2, 5, '#c93b3b');
+        px(x + 2, 104, 6, 2, '#c93b3b');
+      }
+
+      // 날개와 젓가락
+      px(132, 55, 4, 36, '#23222b');
+      px(141, 52, 4, 39, '#23222b');
+      [[6, 76], [128, 76]].forEach(([x, y]) => {
+        px(x, y, 26, 15, '#c9c5d6');
+        px(x + 3, y + 3, 20, 12, '#ffffff');
+      });
+
+      // 행복 하트와 반짝이
+      const heart = (x, y) => {
+        ['.##.##.', '#######', '#######', '.#####.', '..###..', '...#...'].forEach((row, j) => {
+          [...row].forEach((ch, i) => { if (ch === '#') px(x + i * 2, y + j * 2, 2, 2, '#f44755'); });
+        });
+      };
+      c.restore();
+      heart(3, 14);
+      heart(142, 26);
+      [[10, 48], [147, 8]].forEach(([x, y]) => {
+        px(x + 3, y, 2, 8, '#ffffff');
+        px(x, y + 3, 8, 2, '#ffffff');
+      });
     })();
 
     newBowl();

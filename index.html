@@ -379,9 +379,9 @@
       "..GGGGG.MRRRYYRRRM.GGGGG..",
       "........MRRRRRRRRM........",
       ".........MMMMMMMM.........",
-      ".........OBBO.OBBO........",
-      "........OBBBO.OBBBO.......",
-      ".........OOO...OOO........"
+      ".......OBBO....OBBO.......",
+      "......OBBBO....OBBBO.......",
+      ".......OOO......OOO........"
     ];
 
     function drawDuckCharacter(ctx, centerX, bottomY, pixelSize, maxRows = DUCK_BASE_GRID.length) {
@@ -1354,10 +1354,6 @@
       c.save();
       c.translate(0, 20);
 
-      // 발그레한 볼
-      px(42, 62, 10, 4, '#ff9aa8');
-      px(108, 62, 10, 4, '#ff9aa8');
-
       // 면발 후루룩
       for (let k = 0; k < 4; k++) {
         for (let y = 78; y < 94; y += 2) {
@@ -1381,14 +1377,6 @@
         px(x + 6, 101, 2, 5, '#c93b3b');
         px(x + 2, 104, 6, 2, '#c93b3b');
       }
-
-      // 날개와 젓가락
-      px(132, 55, 4, 36, '#23222b');
-      px(141, 52, 4, 39, '#23222b');
-      [[6, 76], [128, 76]].forEach(([x, y]) => {
-        px(x, y, 26, 15, '#c9c5d6');
-        px(x + 3, y + 3, 20, 12, '#ffffff');
-      });
 
       // 행복 하트와 반짝이
       const heart = (x, y) => {

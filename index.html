@@ -1243,7 +1243,7 @@
     document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
     window.addEventListener('resize', resize);
 
-         /* 결과 저장 카드: 2번 이미지와 동일한 앉은 포즈의 또리 + 감시자가 같은 크기로 나란히 배치 */
+             /* 결과 저장 카드: 또리와 감시자 나란히 배치 + 먹은 그릇 수만큼 양쪽 머리 위로 번갈아 쌓기 */
     $('btn-save-score').addEventListener('click', () => {
       const card = document.createElement('canvas');
       card.width = 600;
@@ -1276,17 +1276,18 @@
       c.font = '15px "DungGeunMo", monospace';
       c.fillText(window.location.href, 46, 286);
 
-      // 오른쪽: 2번 이미지와 동일한 앉은 포즈의 또리 + 감시자 나란히 배치 (동일한 높이/크기)
+      // 오른쪽: 또리(앉은 포즈)와 감시자 나란히 배치
       const baseBottomY = 286;
-
-      // 1) 또리 (2번 이미지와 같은 앉은 포즈 + 기본 표정 NORMAL)
       const ddoryX = 432;
+      const watcherX = 524;
+
+      // 1) 또리 (앉은 포즈 + 기본 표정 NORMAL)
       drawDdory(c, ddoryX, baseBottomY + 6, 3, 'NORMAL', 32);
       const sitBox = (x, y, w, h, color) => {
         c.fillStyle = color;
         c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
       };
-      const dy = baseBottomY + 6 - 190; // 인게임 기준(190)에서 카드 하단(292)으로 위치 보정
+      const dy = baseBottomY + 6 - 190;
       [
         [163, 15], [165, 15], [167, 15], [169, 16],
         [171, 17], [173, 18], [175, 18], [177, 18]
@@ -1305,8 +1306,84 @@
         sitBox(fx - 4, 177 + dy, 8, 6, '#ffb833');
       });
 
-      // 2) 감시자 (또리와 동일한 키와 픽셀 크기로 오른쪽에 나란히 배치)
-      drawWatcher(c, 524, baseBottomY, 4);
+      // 2) 감시자
+      drawWatcher(c, watcherX, baseBottomY, 4);
+
+      // 3) 먹은 그릇 수(bowls)만큼 또리 위 -> 감시자 위 번갈아가며 쌓기
+      if (bowls > 0) {
+        const maxDisplay = 32; // 각 머리 위 최대 16층씩 총 32그릇까지 표현
+        const displayCount = Math.min(bowls, maxDisplay);
+        const maxSideCount = Math.ceil(displayCount / 2);
+
+        const ddoryHeadTopY = 180;   // 또리 모자 상단 Y
+        const watcherHeadTopY = 186; // 감시자 머리 상단 Y
+        const availableH = 136;
+
+        const bowlScale = maxSideCount > 8 ? 1.0 : (maxSideCount > 4 ? 1.15 : 1.3);
+        const rawStep = maxSideCount <= 1 ? 0 : Math.min(12, Math.floor((availableH - 18) / (maxSideCount - 1)));
+        const stepHeight = Math.max(6, rawStep);
+
+        const drawMiniBowl = (cx, bottomY, isTop) => {
+          c.save();
+          c.scale(bowlScale, bowlScale);
+          const scx = Math.round(cx / bowlScale);
+          const oy = Math.round(bottomY / bowlScale) - 192;
+
+          // 그릇 상단 테두리
+          sitBox(scx - 30, 163 + oy, 60, 7, '#23222b');
+          sitBox(scx - 28, 165 + oy, 56, 5, '#e85d26');
+
+          // 각 탑의 맨 위 그릇만 면발 + 반숙 계란 고명 표시
+          if (isTop) {
+            for (let i = 0; i < 3; i++) {
+              const w = 46 - i * 7;
+              for (let x = 0; x < w; x += 4) {
+                sitBox(scx - w / 2 + x, 165 - i * 2 + ((x / 4 + i) % 2) + oy, 4, 2, (x / 4 + i) % 3 ? '#ffe066' : '#f4b41a');
+              }
+            }
+            sitBox(scx + 8, 157 + oy, 15, 9, '#ffffff');
+            sitBox(scx + 12, 159 + oy, 7, 5, '#ffb703');
+          }
+
+          // 크림색 그릇 몸통 + 빨간 뇌문 패턴
+          [[-34, 68], [-33, 66], [-31, 62], [-28, 56], [-23, 46]].forEach(([dx, w], rowIdx) => {
+            sitBox(scx + dx - 1, 169 + rowIdx * 4 + oy, w + 2, 4, '#23222b');
+            sitBox(scx + dx + 1, 169 + rowIdx * 4 + oy, w - 2, 4, rowIdx >= 3 ? '#e6dec8' : '#f7f3e8');
+          });
+          sitBox(scx - 32, 170 + oy, 64, 1, '#c93b3b');
+          for (let px = scx - 28; px <= scx + 22; px += 10) {
+            sitBox(px, 172 + oy, 6, 1, '#c93b3b');
+            sitBox(px + 5, 172 + oy, 1, 3, '#c93b3b');
+            sitBox(px + 2, 174 + oy, 4, 1, '#c93b3b');
+            sitBox(px + 2, 173 + oy, 1, 2, '#c93b3b');
+          }
+          sitBox(scx - 30, 176 + oy, 60, 1, '#c93b3b');
+          sitBox(scx - 14, 189 + oy, 28, 3, '#23222b');
+          c.restore();
+        };
+
+        const zigzag = [0, -2, 2, -1, 2];
+        for (let idx = 0; idx < displayCount; idx++) {
+          const isDdoryTurn = (idx % 2 === 0); // 짝수(1,3,5그릇째)는 또리 위 / 홀수(2,4,6그릇째)는 감시자 위
+          const tier = Math.floor(idx / 2);
+          const isTopOfThisStack = (idx + 2 >= displayCount);
+
+          const baseX = isDdoryTurn ? ddoryX : watcherX;
+          const baseTopY = isDdoryTurn ? ddoryHeadTopY : watcherHeadTopY;
+          const jitterX = zigzag[tier % zigzag.length] * (isDdoryTurn ? 1 : -1);
+          const bowlBottomY = baseTopY - tier * stepHeight;
+
+          drawMiniBowl(baseX + jitterX, bowlBottomY, isTopOfThisStack);
+        }
+
+        if (bowls > maxDisplay) {
+          c.fillStyle = '#f44755';
+          c.font = 'bold 14px "DungGeunMo", monospace';
+          c.textAlign = 'center';
+          c.fillText(`TOTAL ${bowls}그릇!`, Math.round((ddoryX + watcherX) / 2), 44);
+          c.textAlign = 'left';
+        }
+      }
 
       card.toBlob(async blob => {
         if (!blob) return;

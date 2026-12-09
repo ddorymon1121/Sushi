@@ -1407,21 +1407,19 @@
     (function preview() {
       const c = $('previewCanvas').getContext('2d');
       c.imageSmoothingEnabled = false;
-      const cw = 200, ch = 128;
+      const cw = 160, ch = 142;
 
       // 심플한 단색 배경 유지
       c.fillStyle = '#e8f4f8';
       c.fillRect(0, 0, cw, ch);
 
-      // 1) 뒤쪽에 또리와 감시자 나란히 배치 (큰 라면 그릇 위로 두 캐릭터의 얼굴이 온전히 보이도록 상향 배치)
-      const charBottomY = 82;
-      drawDdory(c, 68, charBottomY, 2.3, 'NORMAL');
-      // 감시자 머리 폭(27px)을 또리 머리 폭(22px * 2 = 44px)과 동일하게 맞추기 위해 p = 1.9 적용
-      drawWatcher(c, 134, charBottomY - 2, 1.9, false);
+      // 1) 뒤쪽에 또리와 감시자 나란히 배치 (160폭 중앙 정렬)
+      drawDdory(c, 52, 84, 2, 'NORMAL');
+      drawWatcher(c, 110, 76, 1.9, false);
 
-      // 2) 앞쪽 중앙에 큰 아부라소바 그릇 배치
-      const cx = 100;
-      const bowlScale = 2.15;
+      // 2) 앞쪽 정중앙(cx = 80)에 큰 아부라소바 그릇 배치 (좌우 대칭 완벽 정렬)
+      const cx = 80;
+      const bowlScale = 2.0;
       const pbox = (x, y, w, h, color) => {
         c.fillStyle = color;
         c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h));
@@ -1429,7 +1427,7 @@
 
       c.save();
       c.scale(bowlScale, bowlScale);
-      const scx = Math.round(cx / bowlScale);
+      const scx = Math.round(cx / bowlScale); // 40 (그릇 폭 70이므로 좌우 5px씩 깔끔한 여백!)
       const oy = Math.round((ch - 4) / bowlScale) - 192;
 
       // 그릇 상단 테두리

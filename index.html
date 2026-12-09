@@ -683,7 +683,7 @@
       $('final-bowls').textContent = bowls + ' 그릇';
       $('final-best').textContent = best + ' 그릇';
       const url = location.origin + location.pathname;
-      $('btn-share-x').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(`🍜 또리의 몰래 아부라소바 먹기 👀\n몰래 아부라소바 ${bowls}그릇 클리어!\n\n${url}`);
+      $('btn-share-x').href = 'https://x.com/intent/tweet?text=' + encodeURIComponent(`🍜 또리의 몰래 아부라소바 먹기 👀\n 아부라소바 ${bowls}그릇 클리어!\n\n#또부라소바_몰래먹기\n${url}`);
       $('save-status').textContent = '';
       setTimeout(() => { if (state === 'OVER') $('gameover-overlay').classList.remove('hidden'); }, 1050);
     }

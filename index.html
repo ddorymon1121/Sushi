@@ -418,7 +418,7 @@
       19: eye('WWEEEEWWWWWWEEEEWW')
     };
 
-    function drawDdory(c, cx, bottom, p, expr = 'NORMAL', maxRows) {
+        function drawDdory(c, cx, bottom, p, expr = 'NORMAL', maxRows) {
       const ps = Math.max(1, Math.round(p));
       drawDuckCharacter(c, cx, bottom, ps, maxRows);
       const patch = expr === 'YUM' ? YUM_PATCH : (expr === 'GLANCE' ? GLANCE_LEFT_PATCH : null);
@@ -434,8 +434,7 @@
         for (let i = 0; i < row.length; i++) {
           if (!DUCK_PALETTE[row[i]]) continue;
           c.fillStyle = DUCK_PALETTE[row[i]];
-          // drawWatcher 안쪽 fillRect 예시 (ps는 기존 ps 계산값)
-c.fillRect(x0 + cIdx * ps, py, ps + 0.6, ps + 0.6);
+          c.fillRect(x0 + i * ps, py, ps + 0.6, ps + 0.6);
         }
       });
     }

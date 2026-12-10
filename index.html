@@ -434,7 +434,8 @@
         for (let i = 0; i < row.length; i++) {
           if (!DUCK_PALETTE[row[i]]) continue;
           c.fillStyle = DUCK_PALETTE[row[i]];
-          c.fillRect(x0 + i * ps, py, ps, ps);
+          // drawWatcher 안쪽 fillRect 예시 (ps는 기존 ps 계산값)
+c.fillRect(x0 + cIdx * ps, py, ps + 0.6, ps + 0.6);
         }
       });
     }

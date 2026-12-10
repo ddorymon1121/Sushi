@@ -396,7 +396,7 @@
           const color = DUCK_PALETTE[rowStr[c]];
           if (!color) continue;
           ctx.fillStyle = color;
-          ctx.fillRect(startX + c * ps, py, ps, ps);
+         ctx.fillRect(startX + c * ps, py, ps + 0.5, ps + 0.5);
         }
       }
     }

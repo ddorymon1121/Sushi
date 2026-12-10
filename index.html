@@ -487,23 +487,22 @@
       "......KKKKKK...KKKKKK......"
     ];
 
-    function drawWatcher(c, cx, bottom, p) {
-      const ps = Math.max(1, Math.round(p * 0.85));
-      const rows = WATCH_GRID.length;
-      const cols = WATCH_GRID[0].length;
-      const x0 = Math.round(cx - (cols * ps) / 2);
-      const y0 = Math.round(bottom - rows * ps);
-      WATCH_GRID.forEach((row, r) => {
-        const py = y0 + r * ps;
-        for (let i = 0; i < row.length; i++) {
-          const color = WATCH_PAL[row[i]];
-          if (!color) continue;
-          c.fillStyle = color;
-          c.fillRect(x0 + i * ps, py, ps, ps);
-        }
-      });
+ function drawWatcher(c, cx, bottom, p) {
+  const ps = Math.max(1, Math.round(p * 0.85));
+  const rows = WATCH_GRID.length;
+  const cols = WATCH_GRID[0].length;
+  const x0 = Math.round(cx - (cols * ps) / 2);
+  const y0 = Math.round(bottom - rows * ps);
+  WATCH_GRID.forEach((row, r) => {
+    const py = y0 + r * ps;
+    for (let i = 0; i < row.length; i++) {
+      const color = WATCH_PAL[row[i]];
+      if (!color) continue;
+      c.fillStyle = color;
+      c.fillRect(x0 + i * ps, py, ps + 0.6, ps + 0.6);
     }
-
+  });
+}
     const $ = id => document.getElementById(id);
     const canvas = $('gameCanvas');
     const ctx = canvas.getContext('2d');

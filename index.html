@@ -541,17 +541,21 @@
 
     try { best = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0; } catch (e) {}
 
-    function resize() {
-      const dpr = window.devicePixelRatio || 1;
-      view.w = container.clientWidth;
-      view.h = container.clientHeight;
-      canvas.width = Math.round(view.w * dpr);
-      canvas.height = Math.round(view.h * dpr);
-      view.dpr = dpr;
-      view.s = Math.max(1, Math.floor(Math.min(view.w / W, (view.h - 58) / H)));
-      view.x = Math.round((view.w - W * view.s) / 2);
-      view.y = Math.round(58 + (view.h - 58 - H * view.s) * 0.65);
-    }
+  function resize() {
+  const dpr = window.devicePixelRatio || 1;
+  view.w = container.clientWidth;
+  view.h = container.clientHeight;
+  canvas.width = Math.round(view.w * dpr);
+  canvas.height = Math.round(view.h * dpr);
+  view.dpr = dpr;
+
+  const topHudReserve = Math.min(64, Math.max(48, Math.round(view.h * 0.11)));
+  const availH = Math.max(120, view.h - topHudReserve);
+
+  view.s = Math.max(1, Math.min(view.w / W, availH / H));
+  view.x = Math.round((view.w - W * view.s) / 2);
+  view.y = Math.round(topHudReserve + (availH - H * view.s) * 0.55);
+}
 
     function updateHeartsUI() {
       const el = $('hud-hearts');
@@ -641,6 +645,8 @@
       updateHeartsUI();
       ['start-overlay', 'pause-overlay', 'gameover-overlay'].forEach(id => $(id).classList.add('hidden'));
       if (document.activeElement) document.activeElement.blur();
+      resize();
+      requestAnimationFrame(resize);
       state = 'PLAYING';
     }
 
@@ -1241,6 +1247,15 @@
       e.currentTarget.blur();
     });
     document.addEventListener('visibilitychange', () => { if (document.hidden) pauseGame(); });
+    // 기존 window.addEventListener('resize', resize); 근처에 추가
+if (window.ResizeObserver) {
+  const ro = new ResizeObserver(() => resize());
+  ro.observe(container);
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener('resize', resize);
+  window.visualViewport.addEventListener('scroll', resize);
+}
     window.addEventListener('resize', resize);
 
              /* 결과 저장 카드: 또리와 감시자 나란히 배치 + 먹은 그릇 수만큼 양쪽 머리 위로 번갈아 쌓기 */
